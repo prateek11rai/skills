@@ -7,7 +7,7 @@ Read this at stage 5, to know what is possible, and again at stage 9, before unl
 - [What each maker allows](#what-each-maker-allows)
 - [The unlock itself](#the-unlock-itself)
 - [What unlocking costs](#what-unlocking-costs)
-- [When it can't be unlocked](#when-it-cant-be-unlocked)
+- [When the lock stays closed](#when-the-lock-stays-closed)
 
 ## What it is, for the person
 
@@ -100,9 +100,6 @@ Say these before, not after:
 | The maker's own updates stop | Rarely matters for an old device |
 | A thief could install anything on a lost, unlocked device | Everyone. It is the trade for being allowed to do so oneself |
 
-## When it can't be unlocked
+## When the lock stays closed
 
-- Check the chip's service mode (`references/research/which-chip.md`). Old MediaTek devices often have no secure boot, and then there is no lock to open.
-- If the maker offers nothing and the chip has no open mode: the device keeps its maker's Android. Route 5 in `references/choose/routes.md` makes the best of it.
-- **Which of the two holds?** An open service mode counts when the device answers it openly by itself: then nothing was closed. When the maker refused the unlock in writing, or the mode asks for signed files, the lock is closed on purpose. Stop there.
-- Don't go looking for ways around a lock that the maker closed on purpose, and don't pay code-selling sites. Say plainly that this maker doesn't allow it for this model.
+Never the end of the search. `references/protect/when-the-lock-is-closed.md` has the list to work through: devices that have no lock after all, waiting times, saved codes, archived pages of services that have closed, the chip's own mode, and what works meanwhile.

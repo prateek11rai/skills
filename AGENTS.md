@@ -13,15 +13,16 @@ Agent skills, one folder each in `skills/`. Everything in a skill's folder is in
 | Code style | `uv run ruff check .` |
 | Format | `uv run agentskills validate skills/<skill-name>` |
 | Evals, check only | `uv run skillevaluator tier3 validate skills/<skill-name> --strict` |
-| Evals, for real | `uv run skillevaluator tier3 evaluate skills/<skill-name> --agents claude-code --env-mode docker` |
+| Does the skill help | `uv run python -B tests/does_it_help.py <skill-name> --cases <pattern>` |
 
-The last one costs money: ask first. Run the others before a commit; `faults.py` when a script or test changed. Keep the `-B`: it stops Python from leaving files in a skill.
+The last one asks a model: free with OpenCode, and part of the person's limits with `--agent claude` or `codex`, so ask before you use those. Run the others before a commit; `faults.py` when a script or test changed. Keep the `-B`: it stops Python from leaving files in a skill.
 
 ## Rules
 
 - A new reference page goes in the folder of the moment it is needed, and on the map in `references/README.md`. The rules for pages are there.
 - An eval case asks for a decision and says what a good answer contains, never which of the skill's files was read: the run without the skill must be able to pass it.
 - Skill scripts use only Python's standard library.
+- Every test must run without an API key.
 - Pictures go in `docs/images/`, never in a skill.
 - No private data anywhere: serial numbers, names, e-mail addresses, home folder paths, employers.
 - Raise `metadata.version` in `SKILL.md` with each change a user would notice. It stays at 0.0.x until the first release.

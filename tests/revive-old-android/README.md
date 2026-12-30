@@ -17,13 +17,14 @@ This runs every test class at the same time, in under a minute. `-B` keeps `__py
 | | `test_copy_partitions.py` | The storage copy: root, both layouts, lost connections, wrong reads, reruns, missing names |
 | | `test_folders_and_tools.py` | Where the folder goes, creating and sealing it, and finding adb |
 | | `test_kernel_facts.py` | Reading a maker's kernel file: every way of packing, settings, hardware description |
-| | `test_sharing.py` | Repository names, the search for private things in files and history, the problem report |
+| | `test_sharing.py` | The two repositories of a port and their starter test bed, the search for private things in files and history, the problem report |
 | | `test_code_rules.py` | Standard library only, exact types, read-only commands |
 | `simulated_devices/` | `test_many_devices.py` | Every device of the sheet, in every situation: is it read right, is the state right, is the version limit honest |
 | | `refresh_devices.py` | No test: rebuilds the sheet from LineageOS's device pages |
 | `evals/` | `test_evals.py` | The eval cases, their evidence and simulated desks, and the grader. Asks no model |
 | | `trigger-queries.json` | Sentences that should, and shouldn't, make an agent pick this skill |
 | `support/` | `helpers.py` | Two detailed made-up devices: an old MediaTek one (Android 4, `dumchar_info`, CR LF line ends) and a newer one (`by-name` links) |
+| | `case_as_text.py` | Writes down what a simulated device answers, for `tests/does_it_help.py`: its agents only read files |
 | | `faults.py` | Tests the tests: plants one fault at a time in a copy and expects a test to fail |
 
 What holds for every skill, such as format, map and links, is in `tests/every_skill/`.

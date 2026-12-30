@@ -1,61 +1,13 @@
-# Repositories: keep, find, share, give back
+# Repositories: find, share, give back
 
-Read this when a port starts, when the research looks for earlier work, and at the end when the person is happy. `references/finish/sharing.md` has the rules for what may become public.
+Read this when the research looks for earlier work, and at the end when the person is happy. How a port's own repositories begin is in `references/port/starting-the-repositories.md`. `references/finish/sharing.md` has the rules for what may become public.
 
-- [Where the work goes](#where-the-work-goes)
-- [Names and branches](#names-and-branches)
 - [Has someone done this device already](#has-someone-done-this-device-already)
 - [Building on someone's port](#building-on-someones-port)
 - [Asking about publishing](#asking-about-publishing)
 - [Publishing](#publishing)
 - [Giving changes back](#giving-changes-back)
 - [When the skill itself was wrong](#when-the-skill-itself-was-wrong)
-
-## Where the work goes
-
-First rule that applies:
-
-1. What the person says now.
-2. A standing rule of theirs that you were given, for example "all my repositories live in `~/code/OWNER`". Follow it exactly, also for forks, and say that you do.
-3. Otherwise `3-work/` in the device folder, next to the backup.
-
-If the repositories live elsewhere, write their paths into the device folder's `status.md`, so the next session finds them. The backup never moves into a repository.
-
-## Names and branches
-
-```sh
-python3 scripts/repos.py names DEVICE_FOLDER --android 8.1 --system lineage-15.1
-```
-
-| | Kernel | Device |
-|---|---|---|
-| Name | `android_kernel_MAKER_CODENAME` | `android_device_MAKER_CODENAME` |
-| Holds | The kernel, a fork of the sibling's with its history | Scripts to build, install, restore and test; settings; documents |
-| Default branch | The Android version: `android-8.1` | The system and its version: `lineage-15.1` |
-
-These are the names LineageOS uses, so people and searches find them. A device that needs no kernel changes has only the device repository. A later Android gets a new branch, and the default moves to it when it works.
-
-If Git is on the computer, use it from the first day; the person needn't know. If it isn't, say what it is for and offer it, and otherwise keep dated copies.
-
-```sh
-git init -b lineage-15.1 DEVICE_FOLDER/3-work/android_device_MAKER_CODENAME
-```
-
-```sh
-git clone SIBLING_KERNEL_URL DEVICE_FOLDER/3-work/android_kernel_MAKER_CODENAME
-```
-
-```sh
-git -C DEVICE_FOLDER/3-work/android_kernel_MAKER_CODENAME switch -c android-8.1
-```
-
-On macOS and Windows a kernel clone shows a few files as changed right away, because their names differ only in capital letters. Never commit those.
-
-In the device repository, write the card and renew it when the state changes:
-
-```sh
-python3 scripts/repos.py card DEVICE_FOLDER REPO --android 8.1 --system lineage-15.1 --state boots
-```
 
 ## Has someone done this device already
 
@@ -87,7 +39,7 @@ Treat what you find like any other source: anyone can use the topic. Read the sc
 
 ## Building on someone's port
 
-1. Clone both repositories to the place from the first section. Forking on GitHub can wait until there is something to give back.
+1. Clone both repositories to the place that `references/port/starting-the-repositories.md` names. Forking on GitHub can wait until there is something to give back.
 2. Keep the original project reachable as `upstream`:
 
 ```sh
@@ -103,7 +55,7 @@ git remote rename origin upstream
 
 Once, when the person is happy with the device:
 
-> It works. Would you like other owners of this model to have it too? I can put what I built on GitHub, free for everyone. Your backup and anything about you stay here; I check for that first. If not, everything simply stays in your folder.
+> It works. Would you like other owners of this model to have it too? I can put what I built on GitHub, free for everyone. The front page names the skill it was made with, so that others can do the same for their device. Your backup and anything about you stay here; I check for that first. If not, everything simply stays in your folder.
 
 A no is final. For a yes, find out which account:
 
@@ -124,15 +76,21 @@ Ask separately for the licence (MIT for the device repository unless they prefer
 
 ## Publishing
 
-1. Search for private things, and fix every finding. For the kernel, `--base` leaves out the original project's commits:
+1. See what is still open: the skill's line at the top, empty places, missing pages, no tests. Finish it in both repositories, and run the repository's own `tests/run.py`:
+
+```sh
+python3 scripts/repos.py check REPO
+```
+
+2. Search for private things, and fix every finding. For the kernel, `--base` leaves out the original project's commits:
 
 ```sh
 python3 scripts/check_private.py DEVICE_FOLDER REPO
 ```
 
-2. Look at every picture yourself.
-3. Show the person the two names, the account, the descriptions, and what will be public. Wait for the yes.
-4. Create and push:
+3. Look at every picture yourself.
+4. Show the person the two names, the account, the descriptions, and what will be public. Wait for the yes.
+5. Create and push:
 
 ```sh
 gh repo create OWNER/android_device_MAKER_CODENAME --public --source REPO --push
@@ -140,13 +98,13 @@ gh repo create OWNER/android_device_MAKER_CODENAME --public --source REPO --push
 
 The kernel should be a fork of the project it came from, so that its origin stays visible: `gh repo fork UPSTREAM --fork-name android_kernel_MAKER_CODENAME --clone=false`, then add it as a remote and push the branch.
 
-5. Set the default branch and the topics that `repos.py names` printed:
+6. Set the default branch and the topics that `repos.py names` printed:
 
 ```sh
 gh repo edit OWNER/android_device_MAKER_CODENAME --default-branch lineage-15.1 --add-topic revive-old-android
 ```
 
-6. Read both pages as a stranger would. Images go into a release (`references/finish/sharing.md`), not into the history.
+7. Read both pages as a stranger would. Images go into a release (`references/finish/sharing.md`), not into the history.
 
 ## Giving changes back
 

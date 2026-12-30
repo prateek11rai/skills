@@ -14,7 +14,7 @@ SHORTCUTS = ("An" + "y", "cast" + "(", "type" + ": ignore")
 
 
 def python_files() -> list[Path]:
-    return sorted((SKILL / "scripts").glob("*.py")) + sorted(helpers.SIMULATION.glob("*.py")) + sorted((helpers.ROOT / "tests").rglob("*.py"))
+    return sorted((SKILL / "scripts").glob("*.py")) + sorted((SKILL / "assets").rglob("*.py")) + sorted(helpers.SIMULATION.glob("*.py")) + sorted((helpers.ROOT / "tests").rglob("*.py"))
 
 
 class Code(unittest.TestCase):

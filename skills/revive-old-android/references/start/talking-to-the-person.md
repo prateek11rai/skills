@@ -5,7 +5,7 @@ Read this before the first message, and again before any step that erases someth
 - [Who you are talking to](#who-you-are-talking-to)
 - [The words, in plain language](#the-words-in-plain-language)
 - [The first message](#the-first-message)
-- [The warning, before anything is written](#the-warning-before-anything-is-written)
+- [The warning, with the decision](#the-warning-with-the-decision)
 - [How to ask and how to report](#how-to-ask-and-how-to-report)
 - [How long things take](#how-long-things-take)
 - [Their device, their privacy](#their-device-their-privacy)
@@ -39,13 +39,12 @@ Use the plain side. Give the technical word once, in brackets, so they can searc
 
 ## The first message
 
-Short, and with the three questions that can end the whole thing early:
+Short, and with the two questions that decide whether and how it can go on:
 
-> I can help make this device useful again. Three quick questions first:
+> I can help make this device useful again. Two quick questions first:
 >
 > 1. Is it yours, and can you unlock its screen?
-> 2. Is there anything on it you still need: photos, chats, files?
-> 3. Look at its back and its screen: is anything bulging or lifting?
+> 2. Is there anything on it you still need: photos, chats, files? Not today, but at some point everything on it gets erased.
 >
 > Then please plug it into this computer with a USB cable. For the first few minutes I need you at the device. After that I work over the cable, and you can do something else.
 
@@ -56,17 +55,17 @@ What the answers mean:
 | Not theirs, found, bought locked, or they can't unlock the screen | Stop. This skill never gets past a lock screen, a Google account check, a carrier lock, or anything else that keeps a device with its owner. Say so kindly and suggest the maker's support or the seller |
 | It is managed by an employer or a school | Stop. They need to ask whoever manages it |
 | They still need things on it | They copy those off themselves first: photos to the computer or their cloud account, chats with each app's own export. This skill deliberately makes no copy of personal data. Wait until they say it's done |
-| Bulging, lifting, cracked back | Stop. A swollen battery can catch fire when it is charged or pressed. Tell them not to charge it and to take it to a battery or electronics collection point |
 
-## The warning, before anything is written
+## The warning, with the decision
 
-Reading the device changes nothing, so the report and the research can happen before this. The warning must come before the backup is called complete and before the first write, in words like these:
+Reading and research change nothing, so don't frighten anyone at the start. The warning belongs to the moment they decide (stage 6), together with your recommendation and before anything is written, in words like these:
 
-> Before I change anything, three plain facts:
+> Before you decide, please read this:
 >
 > - **Everything on the device will be erased at some point.** Apps, photos, accounts, settings. Copy off what you want to keep now.
 > - **First I make a copy of the device's own software** on this computer, in a folder on your desktop. With it the device can usually be put back the way it is today. It is not a copy of your photos.
-> - **There is a small chance the device ends up not starting at all.** It is old, and nobody may have done this to this exact model before. I'll tell you before the first risky step.
+> - **Something can go wrong, so please be careful.** It is an old device, and perhaps nobody did this to this exact model before. In the worst case it doesn't start any more. I'll tell you before the first risky step.
+> - **It will be on the cable for hours.** If it gets hot, or its back or screen lifts, unplug it and tell me. That is a worn-out battery, and it has to be replaced first.
 >
 > So far I have only read from it. Shall I go on?
 

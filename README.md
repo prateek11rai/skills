@@ -1,126 +1,66 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="A drawing: the author at a workbench, a wrench in one hand and a book of steps in the other" width="100%">
+  <img src="docs/images/banner.jpg" alt="A drawing: the author at a workbench by a sunny window, a screwdriver in one hand and an open book in the other" width="100%">
 </p>
 
 # skills
 
 Agent skills that help anyone do one hard job well, step by step and in plain words.
 
-A skill is a folder of instructions and small scripts that a coding agent (Claude Code, Codex, Gemini CLI, Cursor and [many others](https://agentskills.io)) reads when a job calls for it.
+A skill is a folder of instructions and small scripts. A coding agent, such as Claude Code, Codex, Gemini CLI or [many others](https://agentskills.io), reads it when a job calls for it.
 
-| Skill | What it does |
-|---|---|
-| [revive-old-android](skills/revive-old-android/) | Makes an old Android phone or tablet usable again: reads the device, finds a newer system that fits it, or adapts one that was made for a similar device |
+## The skills
 
-## Install a skill
+- **[revive-old-android](skills/revive-old-android/)** makes an old Android phone or tablet usable again.
+
+## Install
 
 ```sh
 npx skills add prateek11rai/skills --skill <skill-name>
 ```
 
-Put a name from the table in place of `<skill-name>`. To see the list without installing anything:
+`npx` comes with [Node.js](https://nodejs.org/en/download), version 22.20 or newer. Without it, copy the folder `skills/<skill-name>/` to where your agent keeps its skills.
 
-```sh
-npx skills add prateek11rai/skills --list
-```
-
-<details>
-<summary><b>First you need Node.js 22.20 or newer</b>, which brings <code>npx</code>. How to get it</summary>
-
-<br>
-
-See what you have with `node --version`. If it is missing or older:
-
-| System | Command |
-|---|---|
-| macOS, with [Homebrew](https://brew.sh) | `brew install node` |
-| Windows | `winget install OpenJS.NodeJS.LTS` |
-| Linux, or without a package manager | The installer for your system on [nodejs.org](https://nodejs.org/en/download) |
-
-A skill's own page says what else that skill needs.
-
-</details>
-
-<details>
-<summary><b>Without Node.js</b>: copy the folder</summary>
-
-<br>
-
-Copy `skills/<skill-name>/` into the folder where your agent looks for skills, for example `~/.claude/skills/` for Claude Code. Each skill stands alone: nothing in it needs a file outside its folder.
-
-</details>
-
-Skills run commands on your computer through your agent. Read one before you use it, here or anywhere.
+A skill runs commands on your computer through your agent. Read it before you use it, here or anywhere.
 
 ## What is where
 
-| Folder | Holds | Installed with a skill |
-|---|---|---|
-| `skills/<skill-name>/` | The skill | Yes, all of it |
-| &nbsp;&nbsp;`SKILL.md` | What the agent reads first: the promises, the stages, and which page to open when | |
-| &nbsp;&nbsp;`references/` | The knowledge, in folders by the moment it is needed. `references/README.md` is the map | |
-| &nbsp;&nbsp;`scripts/`, `assets/` | Programs the agent runs, and templates it fills in | |
-| &nbsp;&nbsp;`evals/` | Questions with known good answers, to measure whether the skill helps | |
-| `tests/every_skill/` | Checks that hold for each skill: format, map, links, nothing private | No |
-| `tests/<skill-name>/` | Tests of that skill's scripts, simulators and evals | No |
-| `docs/images/` | Pictures for the READMEs | No |
-
-## Work on a skill
-
-Using a skill needs none of this.
-
-<details>
-<summary><b>First you need uv</b>, which brings Python 3.12 and everything else. How to get it</summary>
-
-<br>
-
-| System | Command |
-|---|---|
-| macOS, with [Homebrew](https://brew.sh) | `brew install uv` |
-| Windows | `winget install astral-sh.uv` |
-| Linux | See [uv's own page](https://docs.astral.sh/uv/getting-started/installation/) |
-
-Then, in this folder:
-
-```sh
-uv sync
+```text
+.
+├── skills/
+│   └── <skill-name>/      one skill; this folder is what gets installed
+│       ├── SKILL.md       what the agent reads first
+│       ├── references/    what it looks up on the way
+│       ├── scripts/       programs it runs
+│       ├── assets/        templates it fills in
+│       └── evals/         questions that show whether the skill helps
+├── tests/
+│   ├── run.py             every test, in under a minute
+│   ├── does_it_help.py    an agent with the skill against one without
+│   ├── every_skill/       what must hold for each skill
+│   └── <skill-name>/      what only that skill needs
+└── docs/
+    └── images/            pictures for the READMEs
 ```
 
-It fetches Python 3.12 or newer if you don't have it, and the exact versions in `uv.lock`. The scripts inside a skill are held to an older Python (3.9 for revive-old-android), because they run on the computers of people who only have what came with it.
+## Test
 
-</details>
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which brings everything else. All of it is free.
 
-**Is it well made?** Free, offline, under a minute:
+**Is it well made?** Needs no agent and no internet:
 
 ```sh
 uv run python -B tests/run.py
 ```
 
-```sh
-uv run agentskills validate skills/<skill-name>
-```
-
-The first runs our own tests. The second is the [format's official validator](https://github.com/agentskills/agentskills).
-
-**Does it help?** That is what [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) measures. It gives real agents the cases in `evals/evals.json`, once with the skill and once without, each in its own container, and a judge compares the answers with what the case expects. A skill that doesn't beat its own absence isn't worth installing.
+**Does it help?** An agent answers each question twice, with the skill and without, and a judge compares:
 
 ```sh
-uv run skillevaluator tier3 validate skills/<skill-name> --strict
+uv run python -B tests/does_it_help.py <skill-name>
 ```
 
-```sh
-uv run skillevaluator tier3 evaluate skills/<skill-name> --agents claude-code --env-mode docker
-```
+This uses [OpenCode](https://opencode.ai) with a free model. Add `--agent claude` or `--agent codex` to use a subscription you have, or `--command` for any other agent. No API key is needed.
 
-The first only checks that the cases are complete, and is free. The second asks models: it needs Docker and `ANTHROPIC_API_KEY` in your environment, and costs money.
-
-**Is it safe to install?** [Cisco's skill scanner](https://github.com/cisco-ai-defense/skill-scanner) looks for hidden instructions, leaks and dangerous commands:
-
-```sh
-uvx --python 3.12 --from cisco-ai-skill-scanner==2.3.4 skill-scanner scan skills/<skill-name> --use-behavioral
-```
-
-[CONTRIBUTING.md](CONTRIBUTING.md) says how to report a gap or send a change.
+More checks, and how to send a change: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

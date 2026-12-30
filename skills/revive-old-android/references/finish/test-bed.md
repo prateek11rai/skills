@@ -38,6 +38,8 @@ Update it in the same step as the change. Faults that are known and open belong 
 
 ## Checks on the device
 
+The starter files of a port (`references/port/starting-the-repositories.md`) bring a first test bed with ten checks that only say "it answers". For a ready-made ROM, run `assets/repository/device/tests/device/check.py` as it is. Grow it part by part.
+
 One command runs them all; a word after it runs only the checks with that word in their name. The format that worked:
 
 - **Each check is one small function** that returns what it measured, as a short text, or raises an error. "Decoded 120 pictures in 2.1 s, all equal to the software decoder's" is a result; "OK" is not.

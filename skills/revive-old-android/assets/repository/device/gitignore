@@ -1,0 +1,5 @@
+# Backups and builds stay on this computer.
+local/
+__pycache__/
+*.img
+.DS_Store

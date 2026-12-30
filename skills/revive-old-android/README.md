@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../docs/images/revive-old-android/banner.svg" alt="A drawing: at a workbench at night, someone holds an old tablet that has just come back to life" width="100%">
+  <img src="../../docs/images/revive-old-android/banner.jpg" alt="A drawing: at a workbench by moonlight, the author looks at an old tablet whose screen has just lit up" width="100%">
 </p>
 
 # revive-old-android
@@ -21,7 +21,12 @@ Then say something like *"I have an old Samsung tablet in a drawer, can you make
 5. **Do it.** Install, or port, then test every part.
 6. **Finish.** A lighter version for what you use it for, and, if you like, share it so the next owner has it easier.
 
-Your data on the device will be erased along the way. The skill says so clearly before it happens.
+> [!WARNING]
+> **Everything on the device gets erased** once you have decided to go ahead. Copy off what you want to keep.
+>
+> **Something can go wrong.** These are old devices, and the skill may be the first to try yours. It makes a checked copy of the original software first, but a device can still end up not starting. Please be careful, and only use one you can do without.
+>
+> Looking, searching and choosing change nothing. You get this warning again with the decision, and once more before the first write.
 
 ## How it chooses
 
@@ -53,5 +58,7 @@ A computer with macOS, Linux or Windows, a USB cable that carries data, and for 
 ## How far it is tested
 
 It comes from a real port, [a 2014 tablet](https://github.com/prateek11rai/android_device_iball_7271hd70) taken from Android 4.2 to 8.1. The scripts are tested on macOS and Linux against simulated devices. Windows, and other real devices, are not tested yet. If yours goes wrong, the agent can prepare a report for you.
+
+Ports made with it can be shared: two repositories, for the system and the kernel, that start with a line pointing here.
 
 Licence: [MIT](LICENSE).

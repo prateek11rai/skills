@@ -19,7 +19,7 @@ Go through this list in order, one item per message, or a few together when the 
 
 | # | The person does | Why | You check |
 |---|---|---|---|
-| 1 | Looks at the battery: nothing bulging; charge above half | Safety; long steps follow | `adb shell dumpsys battery`, once adb works |
+| 1 | Charges it to above half | Long steps follow | `adb shell dumpsys battery`, once adb works |
 | 2 | Unlocks the screen, turns on Developer options and USB debugging | The cable connection | `doctor.py --wait 300` keeps looking for five minutes, so you needn't ask them to say when. It only helps when they can read your message while it runs; otherwise ask for a "done" |
 | 3 | Answers "Allow USB debugging?" with **Always allow from this computer** ticked, then Allow | So the question doesn't come back at every connection | `adb devices` says `device` |
 | 4 | In Developer options, turns on **OEM unlocking** if that switch exists | Needed for a later unlock; it erases nothing by itself. See below | `adb shell getprop sys.oem_unlock_allowed` |
@@ -85,7 +85,7 @@ A switch in Developer options on many devices from about 2015 on (`ro.oem_unlock
 
 - It does not unlock anything and erases nothing. It only permits a later unlock command from the bootloader.
 - It may be greyed out until the device has been online once, so let it join Wi-Fi first. Still grey? On Google's devices, typing `*#*#2432546#*#*` in the dialer makes it check in, without a SIM.
-- Greyed out for good usually means a carrier model whose lock can't be opened.
+- Greyed out for weeks usually means a carrier model. `references/protect/when-the-lock-is-closed.md` has what to check then.
 - Some makers start a waiting period here that can last days. Find out in `references/protect/bootloader.md` before promising a date.
 - Older devices have no such switch. That says nothing about their lock.
 

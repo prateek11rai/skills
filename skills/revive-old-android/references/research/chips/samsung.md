@@ -33,7 +33,7 @@ Look at the chip, not the year or the price: the cheaper 7880 got four versions 
 | Entering it | `adb reboot download`, or a key combination |
 | Tools | Samsung's Odin on Windows; the open Heimdall, github.com/Benjamin-Dobell/Heimdall, which is old and may have to be built from source |
 | Limits | It writes; it doesn't read the storage back. A backup needs root or a recovery |
-| Typical | Devices before 2015 mostly have no lock. Later ones have the "OEM unlocking" switch. Many models sold by US carriers can't be unlocked at all |
+| Typical | Devices before 2015 mostly have no lock. Later ones have the "OEM unlocking" switch. For many models sold by US carriers Samsung offers no unlock |
 | Lasting effect | Starting unofficial software sets the Knox bit for good; some Samsung features stop working. See `references/protect/bootloader.md` |
 | Identity areas | `efs`, on newer ones also `sec_efs` |
 Model numbers matter more than names with Samsung: a "Galaxy Tab" exists in a dozen hardware variants, and a build for one bricks another.

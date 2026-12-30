@@ -61,6 +61,89 @@ class Sharing(unittest.TestCase):
         self.assertEqual((card["system"], card["state"], card["device"]["chip"], card["made_with"]), ("lineage-18.1", "boots", "MT8312", "revive-old-android"))
         self.assertEqual(self.check()[0], 0)
 
+    def start(self, repo: Path, role: str) -> subprocess.CompletedProcess[str]:
+        repo.mkdir(parents=True, exist_ok=True)
+        return helpers.run_script("repos.py", "start", str(self.folder), str(repo), "--role", role, "--android", "8.1", "--system", "lineage-15.1")
+
+    def test_both_repositories_name_the_skill_first(self) -> None:
+        for role, front in (("device", "README.md"), ("kernel", ".github/README.md")):
+            repo = self.home / f"android_{role}_examplebrand_tab73g"
+            self.assertEqual(self.start(repo, role).returncode, 0)
+            first = (repo / front).read_text().splitlines()[0]
+            self.assertIn("github.com/prateek11rai/skills/tree/main/skills/revive-old-android", first)
+            self.assertIn("npx skills add prateek11rai/skills --skill revive-old-android", first)
+            self.assertIn("ExampleBrand Tab 7", (repo / front).read_text())
+            self.assertIn("revive-old-android", (repo / "AGENTS.md").read_text())
+            self.assertFalse([path for path in repo.rglob("*") if path.is_file() and "{{" in path.read_text()], "every place is filled in")
+            said = helpers.run_script("repos.py", "check", str(repo))
+            self.assertEqual(said.returncode, 1, "a starter still has open places")
+            self.assertIn("TODO", said.stdout)
+            self.assertNotIn("doesn't name the skill", said.stdout)
+            (repo / front).write_text("# My port\n")
+            self.assertIn("doesn't name the skill", helpers.run_script("repos.py", "check", str(repo)).stdout)
+
+    def test_a_finished_repository_passes(self) -> None:
+        repo = self.home / "android_device_examplebrand_tab73g"
+        self.start(repo, "device")
+        helpers.run_script("repos.py", "card", str(self.folder), str(repo), "--android", "8.1", "--system", "lineage-15.1", "--state", "boots")
+        for page in repo.rglob("*.md"):
+            page.write_text(page.read_text().replace("TODO", "Done"))
+        done = helpers.run_script("repos.py", "check", str(repo))
+        self.assertEqual(done.returncode, 0, done.stdout)
+        shutil.rmtree(repo / "tests")
+        self.assertIn("tests/ holds no test", helpers.run_script("repos.py", "check", str(repo)).stdout)
+
+    def test_starting_twice_keeps_what_was_written(self) -> None:
+        (self.repo / "README.md").write_text("mine\n")
+        said = self.start(self.repo, "device").stdout
+        self.assertEqual((self.repo / "README.md").read_text(), "mine\n")
+        self.assertIn("Put this line at its top", said)
+
+    def test_the_test_bed_works_from_the_first_day(self) -> None:
+        """tests/run.py passes on a fresh repository, and notices a broken link, a broken script and a lost credit."""
+        repo = self.home / "android_device_examplebrand_tab73g"
+        self.start(repo, "device")
+        run = [sys.executable, "-B", str(repo / "tests" / "run.py")]
+        fresh = subprocess.run(run, capture_output=True, text=True, check=False)
+        self.assertEqual(fresh.returncode, 0, fresh.stdout + fresh.stderr)
+        self.assertIn("SKIP  tests/simulated", fresh.stdout)
+        for name, text, wanted in (("docs/building.md", "[a](gone.md)\n", "links to nothing: gone.md"), ("install/backup.py", "def x(:\n", "install/backup.py"), ("README.md", "# My port\n", "isn't named")):
+            before = (repo / name).read_text() if (repo / name).is_file() else ""
+            (repo / name).write_text(text)
+            broken = subprocess.run(run, capture_output=True, text=True, check=False)
+            self.assertEqual(broken.returncode, 1, name)
+            self.assertIn(wanted, broken.stdout)
+            (repo / name).write_text(before)
+
+    def test_the_test_bed_on_a_simulated_device(self) -> None:
+        repo, tools = self.home / "android_device_examplebrand_tab73g", self.home / "bin"
+        self.start(repo, "device")
+        (repo / "revival.json").write_text('{"android": "8.1"}')
+        tools.mkdir()
+        answers = {"get-state": "device", "getprop sys.boot_completed": "1", "cat /proc/uptime": "600.1 1.0", "getprop ro.build.version.release": "8.1.0", "uname -r": "3.10.108", "wm size": "Physical size: 800x1280", "getevent -p": "0035  : value 0", "dumpsys battery": "level: 71\n voltage: 3950\n temperature: 270", "cat /proc/asound/cards": " 0 [card]: x"}
+        (tools / "adb").write_text(f"#!{sys.executable}\nimport sys\nprint({answers!r}.get(sys.argv[-1], ''))\n")
+        (tools / "adb").chmod(0o755)
+        env = {**os.environ, "PATH": str(tools)}
+        run = [sys.executable, "-B", str(repo / "tests" / "run.py"), "device"]
+        good = subprocess.run([*run, "started", "system", "screen", "battery", "sound", "crashes"], env=env, capture_output=True, text=True, check=False)
+        self.assertEqual((good.returncode, good.stdout.count("PASS")), (0, 7), good.stdout)
+        bad = subprocess.run([*run, "camera", "wifi"], env=env, capture_output=True, text=True, check=False)
+        self.assertEqual((bad.returncode, bad.stdout.count("FAIL"), bad.stdout.count("SKIP")), (1, 1, 1), bad.stdout)
+        (tools / "adb").unlink()
+        self.assertEqual(subprocess.run(run, env=env, capture_output=True, check=False).returncode, 2, "no device")
+
+    def test_the_kernel_check_compares_values(self) -> None:
+        repo = self.home / "android_kernel_examplebrand_tab73g"
+        self.start(repo, "kernel")
+        folder = repo / "tools" / "tab73g"
+        run = [sys.executable, "-B", str(folder / "check.py")]
+        self.assertEqual(subprocess.run(run, capture_output=True, check=False).returncode, 1, "no value compared yet")
+        (repo / "battery.h").write_text("#define V_CHARGE_MAX 4350000\n")
+        row = {"what": "highest charging voltage", "file": "battery.h", "find": r"V_CHARGE_MAX\s+(\d+)", "original": "4200000", "read_from": "boot.img"}
+        for change, code in (({}, 1), ({"original": "4350000"}, 0), ({"ours": "4350000"}, 1), ({"ours": "4350000", "because": "tested"}, 0), ({"find": "V_OTHER (.)"}, 1)):
+            (folder / "values.json").write_text(json.dumps([{**row, **change}]))
+            self.assertEqual(subprocess.run(run, capture_output=True, check=False).returncode, code, change)
+
     def test_finds_the_devices_numbers_in_files(self) -> None:
         (self.repo / "README.md").write_text("A tablet\n")
         self.assertEqual(self.check()[0], 0)

@@ -121,7 +121,7 @@ When a newer Android isn't realistic, the device can still become pleasant for o
 
 These end the work before any route, and no route leads around them:
 
-- the battery is swollen, or the device gets hot while charging;
+- the device gets hot while charging, or its back lifts: a worn-out battery, which can catch fire. It goes on after a new one;
 - the device isn't the person's, or they can't unlock it, or an employer or school manages it;
 - the only way forward gets past a lock that its maker or owner closed on purpose;
 - the next step would write to an area that can't be backed up first, or there is no way back at all. Here the way back is the task: firmware, a copy, a second owner's copy. Only the write stops, not the search.

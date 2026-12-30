@@ -9,7 +9,7 @@
 
 ## Two kinds of no
 
-**A stop for safety or ownership is immediate.** A swollen battery, a device that isn't theirs, a lock that its maker or owner put there on purpose, a write without any way back. No ladder, no search for a way around. Say it and stop.
+**A stop for safety or ownership is immediate.** A device that isn't theirs, a lock that keeps it with its owner, a write without any way back. No ladder, no search for a way around. Say it and stop.
 
 **Everything else is a question of work.** "No system for this model", "no kernel source", "nobody did it", "the link is dead" describe what you found so far. They say how much work is left, not that there is no way.
 
@@ -21,7 +21,7 @@ Climb it from the top and take the first step that holds. Write each step into `
 |---|---|---|---|
 | 1 | A ready system for the exact model | A build matches board and hardware version | Every list in `references/research/what-exists.md` was looked up by model, code name **and** board name |
 | 2 | The same hardware under another name | A rebadged model, or another brand from the same factory, has a build or firmware | Board name, factory's build machine and firmware project name were searched |
-| 3 | A generic system image | It came with Android 9 or newer, and unlocks. With Android 8, or Treble by an update, it is worth a test | `ro.treble.enabled` isn't `true`, or its maker allows no unlock |
+| 3 | A generic system image | It came with Android 9 or newer, and unlocks. With Android 8, or Treble by an update, it is worth a test | `ro.treble.enabled` isn't `true`, or the lock's own list is worked through |
 | 4 | A port from a device with the same chip | A sibling runs something newer, with driver files | No relative of the chip has anything newer (`references/research/which-chip.md`) |
 | 5 | A port from the chip maker's own kit | The chip's maker, or a maker of small computers with the chip, published one | The chip's page names none and a search found none |
 | 6 | A newer Android on **this device's own kernel** | The kernel starts on it already, so screen and touch work. Only Android changes, by one to three versions as a rule | The kernel lacks what that Android needs and can't be extended |
@@ -46,7 +46,7 @@ Each step also needs what every write needs: an unlocked or open bootloader, and
 | "The new kernel only shows black" | A fault with a cause. `references/port/failed-starts.md` |
 | "It has only 1 GB of memory" | It limits the version, and it is a reason for the lighter build |
 | "Nobody in the thread got the camera to work" | Ask the person whether they need the camera |
-| "It can't be unlocked today" | A waiting time, an account or an update may be what's missing. If the maker really allows none, steps 9 and 10 remain |
+| "It can't be unlocked today" | Work through `references/protect/when-the-lock-is-closed.md`: a waiting time, a saved code, a page in an archive, or no lock at all. Until it opens, steps 9 and 10 are the offer |
 
 ## How to say it when it is one
 

@@ -30,6 +30,12 @@ Then propose a list and let them strike things from it:
 
 Go through open points one by one until none is left: wallpaper, keyboard, sounds, screen timeout, what sits on the home screen.
 
+Then the warning, before the yes, because the device works now and this changes it again:
+
+> This replaces the system once more. I keep the full version next to it, so we can go back. [Your apps and files stay. / Everything on it is erased, so copy off what you added since.] It is still an old device and something can go wrong; please leave it on the cable until I say it's done. Shall I?
+
+Say only the half that is true for this build. When nothing gets rebuilt and apps are only switched off, one line is enough: "I can switch each of them back on."
+
 ## What can go and what must stay
 
 | Usually safe to remove | Check first |

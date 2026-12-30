@@ -1,6 +1,6 @@
 # What may become public
 
-Read this before anything goes online. Where repositories live, their names, publishing and pull requests are in `references/finish/repositories.md`.
+Read this before anything goes online. Where repositories live and how they begin is in `references/port/starting-the-repositories.md`; publishing and pull requests are in `references/finish/repositories.md`.
 
 - [What a good device repository has](#what-a-good-device-repository-has)
 - [Before anything becomes public](#before-anything-becomes-public)
@@ -10,14 +10,17 @@ Read this before anything goes online. Where repositories live, their names, pub
 
 ## What a good device repository has
 
-- a front page that says what it is, for which exact model, what works, and how to install, in words for owners, not developers;
+- **this skill named in the first line of the front page,** in the device and the kernel repository, with its link and the install command. Someone who finds the port then knows how it was made, and that their own old device can have the same;
+- a front page that says what it is, for which exact model, what works, and how to install, in words for owners, not developers. It warns before the install steps: only this model, everything is erased, something can go wrong;
 - `revival.json`, the card that lets others find and compare it;
 - one page each for: how it is made, hardware, status, installing, building, development traps;
 - a guide for coding agents: what can't be undone first, then the checks, then where things go;
-- one command that runs every test;
+- a test bed: one command that runs every test, checks for each part of the device, simulated tests for the scripts that write to it, and in the kernel repository a comparison with the original values;
 - the exact kernel commit it was tested with, and only ever a published one;
 - a licence. A kernel is GPL 2.0, as Linux is, and whoever gets the built kernel, friends included, has a right to its source. For the device repository MIT is a good default;
 - nothing private, see next section.
+
+`python3 scripts/repos.py start` puts all of this into a repository as starter files, and `python3 scripts/repos.py check REPO` says what is still open.
 
 ## Before anything becomes public
 

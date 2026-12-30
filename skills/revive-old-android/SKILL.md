@@ -50,13 +50,13 @@ Go in this order. Read the named page before each stage; it holds the details an
 
 | # | Stage | The person | The device | Read first |
 |---|---|---|---|---|
-| 1 | **Meet:** three questions, what to expect | Answers | Untouched | `references/start/talking-to-the-person.md` |
+| 1 | **Meet:** two questions, what to expect | Answers | Untouched | `references/start/talking-to-the-person.md` |
 | 2 | **Computer:** find or install adb | Says yes to an install | Untouched | `references/start/computer-setup.md` |
 | 3 | **Connect:** USB debugging and the hands-on list | At the device, 5 to 10 minutes | Settings only | `references/start/usb-debugging.md` |
 | 4 | **Read:** the device report | Free | Read only | `references/start/reading-the-device.md` |
 | 5 | **Research:** what exists for this device and its chip | Free | Untouched | `references/research/what-exists.md`, then the chip's page by `references/research/which-chip.md` |
-| 6 | **Choose** together, with reasons | Decides | Untouched | `references/choose/routes.md` |
-| 7 | **Backup:** copy, check, second copy | Hears the warning, says yes | Read only | `references/protect/backup.md` |
+| 6 | **Choose** together, with reasons | Hears the warning, decides | Untouched | `references/choose/routes.md` |
+| 7 | **Backup:** copy, check, second copy | Free | Read only | `references/protect/backup.md` |
 | 8 | **Rehearse:** prove writing and the way back | Free | Changed and restored | `references/protect/installing-safely.md` |
 | 9 | **Unlock**, if needed | One key press | **Erased** | `references/protect/bootloader.md` |
 | 10 | **Install or port** | Free; a look now and then | Changed | `references/protect/installing-safely.md`; for a port `references/port/porting.md` |
@@ -72,7 +72,7 @@ A first session often ends after stage 6 or 7, with a report and a decision. Tha
 
 ### 1. Meet
 
-Ask the three questions from `references/start/talking-to-the-person.md`: is it yours and can you unlock it, is anything on it you still need, is anything bulging. A swollen battery, a device that isn't theirs, or one managed by an employer ends the job here. If it came to you not starting, or shows only a menu or a logo, read `references/start/when-it-doesnt-start.md` first; if it stops starting after a write of yours, `references/port/failed-starts.md`. If they bring a file to install, `references/protect/installing-safely.md` says how to check it. Tell them roughly how long things take and that you need them at the device only at the beginning.
+Ask the two questions from `references/start/talking-to-the-person.md`: is it yours and can you unlock its screen, and is anything on it you still need. A device that isn't theirs, or one managed by an employer, ends the job here. If it came to you not starting, or shows only a menu or a logo, read `references/start/when-it-doesnt-start.md` first; if it stops starting after a write of yours, `references/port/failed-starts.md`. If they bring a file to install, `references/protect/installing-safely.md` says how to check it. Tell them roughly how long things take and that you need them at the device only at the beginning.
 
 ### 2. Computer
 
@@ -86,7 +86,7 @@ With Python this one check does it all. It changes nothing, and it ends with a s
 
 ### 3. Connect
 
-Work through the hands-on list in `references/start/usb-debugging.md` in one sitting: battery check, Developer options, USB debugging with "Always allow from this computer", the OEM unlocking switch if there is one, stay awake, accounts removed. Check each from the computer; `python3 scripts/doctor.py --wait 300` watches for the device while the person is in its settings. When the state is `ready`, tell the person they can put it down.
+Work through the hands-on list in `references/start/usb-debugging.md` in one sitting: charge, Developer options, USB debugging with "Always allow from this computer", the OEM unlocking switch if there is one, stay awake, accounts removed. Check each from the computer; `python3 scripts/doctor.py --wait 300` watches for the device while the person is in its settings. When the state is `ready`, tell the person they can put it down.
 
 If debugging can't be turned on, the same file lists the modes that don't need it. If none is reachable, that is a stop.
 
@@ -127,11 +127,11 @@ python3 scripts/ceiling.py --report DEVICE_FOLDER/1-original/report/summary.json
 4. Tempted to say it can't be done? `references/choose/before-saying-no.md` first.
 5. Fill in `2-research/decision.md`: what was chosen, the runner-up and why it lost, what is not proven yet.
 
-Then say it in their words: one recommendation, why it fits this device and their use, time, risk, what may not work, and the second best. Let them decide. Don't promise before this stage.
+Then say it in their words: one recommendation, why it fits this device and their use, time, risk, what may not work, and the second best. Give the warning from `references/start/talking-to-the-person.md` with it: everything gets erased, something can go wrong, nothing has happened yet. Then let them decide, and wait for a clear yes. Don't promise before this stage.
 
 ### 7. Backup
 
-Give the warning from `references/start/talking-to-the-person.md` and wait for a clear yes. Then copy the firmware by the first way in `references/protect/backup.md` that works on this device; with root that is:
+Only after the yes to the decision and its warning. Copy the firmware by the first way in `references/protect/backup.md` that works on this device; with root that is:
 
 ```sh
 python3 scripts/copy_partitions.py --serial SERIAL --out DEVICE_FOLDER/1-original --list
@@ -162,7 +162,7 @@ For a ready system, the project's own install page is the instruction; follow it
 - A part to bring to work, or a value to compare: `references/port/hardware-checks.md`.
 - A start that failed: get the log and read `references/port/failed-starts.md` before trying again.
 
-The kernel and device repositories go into `3-work/`, or where the person keeps theirs. Log every write with `scripts/device_folder.py log`.
+The kernel and device repositories go into `3-work/`, or where the person keeps theirs. Start both with `scripts/repos.py start`: it brings the layout, a test bed, and a front page that names this skill first (`references/port/starting-the-repositories.md`). Log every write with `scripts/device_folder.py log`.
 
 ### 11. Test
 
@@ -170,7 +170,7 @@ Check every part of the device and write `status.md` in the four words of promis
 
 ### 12. Lighter build
 
-When everything works, ask what they use the device for, and offer a version without the rest. `references/finish/small-build.md`.
+When everything works, ask what they use the device for, and offer a version without the rest. It is a new decision with its own short warning. `references/finish/small-build.md`.
 
 ### 13. Hand over
 
