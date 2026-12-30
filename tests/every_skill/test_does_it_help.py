@@ -58,6 +58,15 @@ class Comparison(unittest.TestCase):
         self.assertFalse(good, "one case is missing")
         self.assertIn("Not measured: 1", text)
 
+    def test_a_used_up_plan_ends_the_run(self) -> None:
+        said = "import sys; print('Error: Free usage limit reached. Connect a provider.', file=sys.stderr); sys.exit(1)"
+        command = shlex.join([sys.executable, "-c", said])
+        run = [sys.executable, "-B", "-c", f"import sys, pathlib; sys.path.insert(0, {str(ROOT / 'tests')!r}); import does_it_help as d; d.write = lambda *_: pathlib.Path('nowhere'); sys.exit(d.main())", SKILL.name, "--command", command, "--cases", "choose-*"]
+        done = subprocess.run(run, capture_output=True, text=True, check=False)
+        self.assertEqual(done.returncode, 1, done.stderr)
+        self.assertIn("Stopped early: Error: Free usage limit reached", done.stdout)
+        self.assertIn("--cases choose-proven-over-newest choose-sibling", done.stdout)
+
     def test_the_same_result_twice_is_no_win(self) -> None:
         same = compare.Verdict(CASES[0], {}, {"with": [True, False], "without": [True, False]}, "same", "", "")
         self.assertFalse(compare.summary("x", self.agent, self.agent, [same])[1])

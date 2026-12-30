@@ -46,7 +46,7 @@ Only official ways, as of December 2026. "Yes" means the maker offers a way toda
 | Sony Xperia | Depends on model and carrier | A code from Sony's developer site for the IMEI, then `fastboot oem unlock CODE` | |
 | Motorola | Depends on model and carrier | A code from Motorola's site, with a Motorola account | Some newer models must be online for days first; for one of 2026 the press reports a seven-day wait and no code at all |
 | LG | No. LG's developer service ended on 31 December 2021 | | |
-| HTC | Not from 2027 on. HTC says its unlock site ends on 31 December 2026 | A code fetched before that date belongs to one device; look for a saved one | |
+| HTC | Not from 2027 on. HTC says its unlock site ends on 31 December 2026 | A code belongs to one device. Before that date: fetch it today. After it: look for a saved one | |
 | OnePlus | Depends. Global models: `fastboot oem unlock` after the switch. China: an application. Press reports for newer software name an ID check, days of review and a yearly limit | | |
 | Asus | No. The unlock program's servers have been offline since 2023 | | |
 | Lenovo | Depends on model | An application on Lenovo's site with IMEI and serial number | Account, yearly limit |

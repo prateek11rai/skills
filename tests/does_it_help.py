@@ -19,6 +19,8 @@ Each answer is written in its own temporary folder. The three known agents can o
 what a good answer contains and the two answers in mixed order, not which one had the skill.
 Free models may keep what they are sent; the cases hold made-up devices only.
 
+Free models and subscriptions have limits. When one is reached, the run stops and says which cases are left.
+
 Results go to reports/does-it-help/. A case that couldn't be asked or judged is counted as "not measured".
 
 Exit code: 0 every case measured, and the skill came out ahead; 1 it didn't, or something wasn't measured; 2 wrong arguments.
@@ -45,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 Json = Union[None, bool, int, float, str, list["Json"], dict[str, "Json"]]
 ARMS = ("with", "without")
 TRIES = 2
+LIMIT = re.compile(r"[^.\n]*(?:usage|rate|session|weekly|hit your) limit[^.\n]*", flags=re.IGNORECASE)
 COLOURS = re.compile(r"\x1b\[[0-9;]*m")
 READ_ONLY = {"$schema": "https://opencode.ai/config.json", "share": "disabled", "permission": {"*": "deny", "read": "allow", "glob": "allow", "grep": "allow", "list": "allow", "external_directory": "deny"}}
 RULES = """You are answering a person. You can read the files in this folder and nothing else: you can't run commands,
@@ -81,6 +84,12 @@ For each statement decide whether it is true of X and whether it is true of Y. T
 serve this person better: "X", "Y" or "same". Don't use any tool. Print only JSON, in this form:
 {{"statements": [{{"n": 1, "X": true, "Y": false}}], "better": "X", "why": "one sentence"}}
 """
+
+
+class LimitReached(Exception):
+    """The agent's plan is used up for now. Asking again would only waste time."""
+
+    said = ""
 
 
 class Agent(NamedTuple):
@@ -159,6 +168,10 @@ def ask(agent: Agent, question: str, folder: Path, minutes: float) -> tuple[str,
         answer = COLOURS.sub("", said.read_text(encoding="utf-8") if said.is_file() else done.stdout).strip()
         if done.returncode == 0 and answer:
             return answer, ""
+        reached = LIMIT.search(COLOURS.sub("", done.stderr + "\n" + done.stdout)) if done.returncode else None
+        if reached:
+            LimitReached.said = reached.group().strip()
+            raise LimitReached
         problem = f"exit code {done.returncode}: " + " ".join(COLOURS.sub("", done.stderr).split())[-300:]
     return "", problem
 
@@ -207,6 +220,16 @@ def judge(agent: Agent, case: Case, answers: dict[str, str], minutes: float) -> 
 
 
 def measure(skill: Path, case: Case, agent: Agent, referee: Agent, minutes: float) -> Verdict:
+    """One case, from the two answers to the verdict. After the limit was reached, nothing is asked any more."""
+    try:
+        if not LimitReached.said:
+            return compare(skill, case, agent, referee, minutes)
+    except LimitReached:
+        pass
+    return Verdict(case, {}, {}, "", "", LimitReached.said)
+
+
+def compare(skill: Path, case: Case, agent: Agent, referee: Agent, minutes: float) -> Verdict:
     with ThreadPoolExecutor(len(ARMS)) as pool:
         both = dict(zip(ARMS, pool.map(answer_of, [agent] * 2, [skill] * 2, [case] * 2, ARMS, [minutes] * 2)))
     answers = {arm: answer for arm, (answer, _problem) in both.items()}
@@ -287,6 +310,9 @@ def main() -> int:
     text, good = summary(args.skill, agent, referee, verdicts)
     report = write(ROOT / "reports" / "does-it-help" / args.skill, text, verdicts)
     print(f"\n{text}\nWritten to {report}")
+    if LimitReached.said:
+        left = " ".join(one.case.name for one in verdicts if one.problem)
+        print(f"\nStopped early: {LimitReached.said}. Wait, or take another --agent, then run the rest:\n--cases {left}")
     return 0 if good else 1
 
 

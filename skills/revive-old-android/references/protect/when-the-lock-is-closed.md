@@ -55,6 +55,23 @@ Copies from the years when the device was sold say most. What an archive can giv
 | A code worked out by the maker's server from the device's number | The steps and the model list, not the code. The code needs the server, or one that was saved |
 | A tool that asks the maker's server | The conditions. It stays silent while the server is off |
 
+Pages that were opened on 30 December 2026. Put `https://web.archive.org/web/DATE/` in front of an old address:
+
+| Maker | What there is | What it still does |
+|---|---|---|
+| HTC | `www.htcdev.com/bootloader`, copies from 2011 to December 2026; the site says it ends on 31 December 2026 and names no successor, only HTC's support | The code came as a file, `Unlock_code.bin`, by e-mail. Without the site a new one can't be made. **While the site answers, get the code first and do everything else later.** A saved file should go on working on its own device, because the device checks it, not the site; HTC doesn't say so anywhere we looked |
+| HTC, built for Google | Nexus 9: LineageOS's page unlocks it with `fastboot oem unlock` | Never needed HTC's site |
+| LG | `developer.lge.com/resource/mobile/RetrieveBootloader.dev`, copies from 2017 on; date `20211207051100` with `?categoryId=CTULRS0702` has the steps | Steps and conditions. The key, `unlock.bin`, came by e-mail; LG makes no new ones since 2022 |
+| Huawei | `emui.huawei.com/en/plugin.php?id=unlock&mod=detail`, date `20151104115250` | Only the agreement. The code page led to an advert from 2016 on |
+| Sony | `developer.sony.com`, "Unlock bootloader" | Nothing closed: the page still gives codes. Read "Rooting status" in the service menu first |
+| Lenovo, ZUK | `www.zui.com/iunlock`, copies from 2019 to October 2026 | The file `sn.img` comes from Lenovo's server. Try the live page first |
+| Motorola | `motorola-global-portal.custhelp.com/app/standalone/bootloader/unlock-your-device-a`, date `20230203090926` | Steps and model list. The live page refuses programs; the person opens it in a browser |
+| Xiaomi | `en.miui.com/unlock/`, date `20180903074452` | Conditions of that time. The tool needs Xiaomi's server, which still runs |
+
+For Asus, Oppo, Vivo, Nokia, OnePlus and Amazon nothing was confirmed: search yourself, and note what you find.
+
+LineageOS's page for the exact model is the quickest check of all: it says how that model opens, or that its maker offers no way. It keeps pages for devices it no longer builds for, at `https://wiki.lineageos.org/devices/CODENAME/install/`.
+
 ## What works while the lock is closed
 
 - **A system beside the maker's own.** From Android 11, Developer options may have "DSU Loader". It starts one of Google's test systems from a spare area and goes back at the next restart. It takes images signed by Google or the maker, and starts them with a closed lock only if the maker put Google's key into the device. A test of an hour, good for finding out what a newer Android would do here; not a system to live in. It wants about 10 GB of free room. Do it after the person copied off what they need, like any other try.

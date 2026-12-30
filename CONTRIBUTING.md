@@ -47,6 +47,7 @@ Use what you have:
 - `--judge` lets another agent compare. A judge from another maker is fairer than an agent judging itself.
 - The three known agents may only read. They answer in temporary folders.
 - Free models may keep what they are sent. The cases hold made-up devices only; keep it that way.
+- Free models have a limit; when we reached it, it was to be free again after an hour. All cases of revive-old-android ask 120 questions. At the limit the run stops and prints which cases are left. Start with `--cases` and the part you changed.
 - One run is a hint, not proof. Say in your pull request which agent and model you used.
 
 ## Sending it
