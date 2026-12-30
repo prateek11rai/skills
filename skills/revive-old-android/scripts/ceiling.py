@@ -9,7 +9,7 @@ Usage:
 first, and a sibling's newer one if the research finds it: run it again with that number.
 
 It changes nothing and needs neither device nor network. The answer is an upper limit, not a promise:
-driver files, storage and a person who ports it decide the rest. See references/choosing-a-system.md.
+driver files, storage and a person who ports it decide the rest. See references/choose/choosing-a-system.md.
 
 Exit code: 0 an answer was printed; 2 wrong arguments or no kernel version known.
 """

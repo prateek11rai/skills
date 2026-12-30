@@ -137,12 +137,12 @@ def root_wrap(adb: str, serial: str, adb_root: bool, use_su: bool) -> tuple[str 
                 return wrap, ""
         return None, "`su` didn't give root. If the device asked on its screen, the person has to allow it; then run this again."
     tried = " `adb root` was refused, as on every normal (user) build." if adb_root else ""
-    return None, f"adb doesn't run as root on this device.{tried} Options: --adb-root on a userdebug or eng build, --su on a rooted device, or another way from references/backup.md."
+    return None, f"adb doesn't run as root on this device.{tried} Options: --adb-root on a userdebug or eng build, --su on a rooted device, or another way from references/protect/backup.md."
 
 
 def carries_binary(adb: str, serial: str) -> bool:
     try:
-        done = subprocess.run([adb, "-s", serial, "exec-out", f"echo {PROBE}"], check=False, capture_output=True, timeout=20, stdin=subprocess.DEVNULL)
+        done = subprocess.run([adb, "-s", serial, "exec-out", "echo", PROBE], check=False, capture_output=True, timeout=20, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.TimeoutExpired):
         return False
     return done.stdout == f"{PROBE}\n".encode()
@@ -423,7 +423,7 @@ def run(args: argparse.Namespace) -> tuple[int, dict[str, shared.Json]]:
         return 2, {"state": "unknown-areas", "note": "No area with this name: " + ", ".join(unknown), "areas": listing(areas, [])}
     picked = [one for one in chosen(areas, only, args.with_data) if not one.skip]
     if not picked:
-        return 1, {"state": "no-layout", "note": "The device named no storage areas. Try --whole, or see references/backup.md.", "areas": listing(areas, [])}
+        return 1, {"state": "no-layout", "note": "The device named no storage areas. Try --whole, or see references/protect/backup.md.", "areas": listing(areas, [])}
     if not named and not args.whole and not only:
         return 1, {"state": "no-names", "note": "The names of the storage areas couldn't be read, so a copy by name would miss almost everything. Nothing was copied. Use --whole: one image of everything, the person's files included.", "areas": listing(areas, [])}
     if args.list:
@@ -463,7 +463,7 @@ def run(args: argparse.Namespace) -> tuple[int, dict[str, shared.Json]]:
         write_records(out, device, access, copies, failed)
     write_records(out, device, access, copies, failed)
     missed = [entry for entry in failed if entry["name"] in targets]
-    note = "Some areas are not copied; the backup is not complete." if missed else "Every area asked for is copied and checked. Next: check that the copy makes sense (references/backup.md), then device_folder.py seal."
+    note = "Some areas are not copied; the backup is not complete." if missed else "Every area asked for is copied and checked. Next: check that the copy makes sense (references/protect/backup.md), then device_folder.py seal."
     result: dict[str, shared.Json] = {"state": "incomplete" if missed else "copied", "folder": str(out), "copied": len(copies), "bytes": sum(one.size for one in copies), "not_copied": list(failed), "note": note}
     return (1 if missed else 0), result
 

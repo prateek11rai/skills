@@ -38,7 +38,7 @@ import _shared as shared  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 FOLDERS = ("1-original/report", "1-original/partitions", "1-original/private", "2-research/downloads", "3-work", "4-installed")
-STARTERS = {"README.txt": "folder-readme.txt", "status.md": "status.md", "2-research/sources.md": "sources.md", "2-research/hardware.md": "hardware.md"}
+STARTERS = {"README.txt": "folder-readme.txt", "status.md": "status.md", "2-research/sources.md": "sources.md", "2-research/decision.md": "decision.md", "2-research/hardware.md": "hardware.md"}
 LOG_HEAD = "# {device}: log\n\nEvery step that changed the device, oldest first. Reading and research don't belong here.\n\n"
 SUMS = "SHA256SUMS"
 

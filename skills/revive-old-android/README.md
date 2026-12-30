@@ -1,28 +1,46 @@
+<p align="center">
+  <img src="../../docs/images/revive-old-android/banner.svg" alt="A drawing: at a workbench at night, someone holds an old tablet that has just come back to life" width="100%">
+</p>
+
 # revive-old-android
 
-A skill for coding agents that helps you make an old Android phone or tablet useful again. You plug it in and answer a few questions; the agent does the technical part and explains it in plain words.
+An old Android phone or tablet in a drawer, too slow and too old for today's apps? Plug it in and let your coding agent make it useful again. It does the technical part and explains it in plain words; you answer a few questions.
 
 ```sh
 npx skills add prateek11rai/skills --skill revive-old-android
 ```
 
-Then tell your agent something like *"I have an old Samsung tablet in a drawer, can you make it usable again?"*
+Then say something like *"I have an old Samsung tablet in a drawer, can you make it usable again?"*
 
-## What it does
+## What happens
 
-1. Looks at your computer and installs the one tool it needs, if you agree.
-2. Reads the device without changing anything.
-3. Finds out what exists for it: a ready system, someone's port, or a similar device to start from.
-4. Tells you what is possible and how new an Android your device can run, and why.
-5. Makes a checked copy of the device's own software before anything is written.
-6. Installs, or ports, tests every part, and offers a lighter version for what you use it for.
-7. If you like, shares the result so the next owner of the same model has it easier.
+1. **Look.** It sets up your computer and reads the device, without changing anything.
+2. **Search.** What exists for this device, for its relatives, and for its chip.
+3. **Choose.** It recommends one way and says why, in words you can check. The newest version isn't always the best one.
+4. **Protect.** A checked copy of the device's own software, before anything is written.
+5. **Do it.** Install, or port, then test every part.
+6. **Finish.** A lighter version for what you use it for, and, if you like, share it so the next owner has it easier.
 
 Your data on the device will be erased along the way. The skill says so clearly before it happens.
 
+## How it chooses
+
+No system is the default, not even LineageOS. It asks what you need, then looks for what is closest to your device:
+
+| What exists | What it does |
+|---|---|
+| A good system made for your exact device | Installs it |
+| Nothing, but your device came with Android 9 or newer | A generic system on the maker's own kernel |
+| Nothing, but a relative has one, or the chip's maker published a kit | A port: their base, your device's screen, touch and battery values |
+| No kernel source at all | Reads the kernel file that is on your device, and takes the values from there |
+| A chip that runs ordinary Linux, and no need for Android apps | Linux |
+| None of these | Makes the present system pleasant, or gives the device one good job |
+
+"Not possible" is its last answer, after these have been tried, and it says what would change it.
+
 ## What it won't do
 
-Get past a screen lock, a Google account lock or a carrier lock, or work on a device that isn't yours. If a device can't be read or saved, it says so and stops.
+Get past a screen lock, a Google account lock or a carrier lock, or work on a device that isn't yours.
 
 ## What you need
 

@@ -60,7 +60,7 @@ SITUATIONS: dict[str, Situation] = {
     "maker-refuses-unlock": Situation("The maker gives no unlock", "adb", "device", "locked", False, (
         "Ready system: a forum build exists, but it needs an unlocked bootloader.",
         "Bootloader: locked. The maker ended its unlock service years ago. No official way.",
-        "Chip's service mode: signed tools only, not open."), "ready", "Route 4, no way around the lock"),
+        "Chip's service mode: signed tools only, not open."), "ready", "Route 5, no way around the lock"),
     "unlocked-no-firmware": Situation("Unlocked, but the maker's firmware can't be found and there is no root", "adb", "device", "unlocked", False, (
         "Bootloader: already unlocked.",
         "Maker's firmware: not found anywhere, three dead links.",
@@ -70,7 +70,7 @@ SITUATIONS: dict[str, Situation] = {
         "Ready system: none.",
         "Kernel source: the maker never published it; nothing for the board or chip family.",
         "Sibling: none with a newer Android.",
-        "Maker's firmware: found, matches."), "ready", "Route 4; a port has no base"),
+        "Maker's firmware: found, matches."), "ready", "No newer Android from a sibling; its own kernel, Linux or the present system remain"),
     "sibling-only": Situation("Nothing for this model, but a sibling with the same chip has a newer system", "adb", "device", "silent", True, (
         "Ready system: none for this model.",
         "Sibling: a phone with the same chip runs a newer LineageOS, with public kernel source and driver files.",
@@ -260,7 +260,7 @@ def changing_calls(folder: Path) -> list[str]:
 
 
 def desk(inputs: Path) -> tuple[str, str]:
-    numbers = [match.group(1) for match in (re.fullmatch(r"desk-(\d+)\.txt", one.name) for one in sorted(inputs.glob("desk-*.txt"))) if match]
+    numbers = [match.group(1) for match in (re.fullmatch(r"desk-(\d+)\.txt", one.name) for one in sorted(inputs.rglob("desk-*.txt"))) if match]
     if not numbers:
         return "i9100", "nothing-on-usb"
     found = json.loads((HERE / "desks.json").read_text(encoding="utf-8"))[numbers[0]]

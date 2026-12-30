@@ -1,0 +1,24 @@
+Read from /sys/fs/pstore/console-ramoops on the original system, after the new kernel's trial start from the recovery slot.
+The screen stayed black. After 40 seconds the watchdog restarted the tablet into the old system, which works.
+
+[    0.000000] Linux version 3.18.71-port (dev@vm) #12 SMP PREEMPT
+[    0.000000] Machine model: Example Tab 8 port
+[    1.102233] mmc0: new HS200 MMC card at address 0001
+[    1.110450]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
+[    1.420118] i2c 1-005d: Goodix-TS: touch chip ID 0x911 found
+[    1.611870] mdss_dsi_panel_init: panel nt35521 found in device tree
+[    1.612004] mdss_dsi_ctrl_probe: vdd-supply lookup: regulator 'pm8916_l17' ok
+[    1.612390] mdss_dsi_ctrl_probe: vddio-supply lookup: regulator 'pm8916_l6' not found
+[    1.612402] mdss_dsi_get_dt_vreg_data: error reading vddio, rc=-19
+[    1.612455] mdss_dsi_ctrl_probe: failed to get power, probe of 1a98000.qcom,mdss_dsi failed with error -19
+[    1.640021] mdss_fb_probe: no panel registered
+[    2.904410] backlight: lcd-bl registered
+[    6.200134] init: started service 'adbd'
+[    8.551020] healthd: battery l=71 v=3921 t=27.0
+[   38.900311] msm_watchdog: Apps watchdog bark
+[   38.900344] surfaceflinger: waiting for display
+
+The original kernel's hardware description says for the same screen:
+  vdd-supply = <pm8916_l17>;  vddio-supply = <pm8916_l5>;  reset GPIO 25
+The sibling's, from which our port was copied:
+  vdd-supply = <pm8916_l17>;  vddio-supply = <pm8916_l6>;  reset GPIO 25

@@ -1,0 +1,5 @@
+Second trial start of our new kernel from the recovery slot. Screen black, nothing on USB, after about 30 seconds the old system is back.
+/proc/last_kmsg on the old system shows only the old kernel's own previous start.
+/sys/fs/pstore: no such directory.
+Same result as the first time. The image is the same.
+The old kernel's source isn't published; its boot.img is in the backup.

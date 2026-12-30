@@ -78,20 +78,20 @@ WINDOWS_USB = (
     "Select-Object InstanceId, FriendlyName, Class, Status | ConvertTo-Json -Compress"
 )
 ADVICE = {
-    "no-adb": "adb is not on this computer. Say what it is, ask, then install it{how}. Without a package manager: Google's zip, by the commands in references/computer-setup.md.",
+    "no-adb": "adb is not on this computer. Say what it is, ask, then install it{how}. Without a package manager: Google's zip, by the commands in references/start/computer-setup.md.",
     "ready": "The device answers; the person can put it down. Make its folder: python3 scripts/device_folder.py create --brand \"{brand}\" --model \"{model}\". Then read it: python3 scripts/read_device.py --serial {serial} --out DEVICE_FOLDER/1-original/report",
     "several": "More than one device is attached. Unplug the others, or name the serial in every command (adb -s SERIAL).",
-    "unauthorized": "The device asks on its screen whether to allow this computer. The person unlocks the screen, ticks 'Always allow from this computer' and taps Allow. See references/usb-debugging.md.",
+    "unauthorized": "The device asks on its screen whether to allow this computer. The person unlocks the screen, ticks 'Always allow from this computer' and taps Allow. See references/start/usb-debugging.md.",
     "offline": "The device is connected but doesn't answer yet. Wait a few seconds and look again; then 'adb kill-server' and 'adb devices'; then replug the cable.",
-    "no-permissions": "This user may not open the USB device. See 'Linux: permissions' in references/computer-setup.md. Don't run adb as root.",
+    "no-permissions": "This user may not open the USB device. See 'Linux: permissions' in references/start/computer-setup.md. Don't run adb as root.",
     "recovery": "The device is in its recovery system and answers adb. Reading works here; 'adb reboot' returns to Android.",
     "sideload": "The device waits for a file in its recovery's sideload mode. 'adb reboot' returns to Android.",
-    "bootloader": "The device is in its bootloader (fastboot). 'fastboot reboot' returns to Android. If it comes back here, see references/when-it-doesnt-start.md. See references/bootloader.md before any other fastboot command.",
-    "service-mode": "A device in {what} is attached. That is a factory mode below Android, often shown by a device that can't start. Read references/when-it-doesnt-start.md first, and references/chip-families.md before any tool touches it.",
-    "driver-missing": "Windows sees the device but has no working driver for it ({what}). See 'Windows: drivers' in references/computer-setup.md.",
+    "bootloader": "The device is in its bootloader (fastboot). 'fastboot reboot' returns to Android. If it comes back here, see references/start/when-it-doesnt-start.md. See references/protect/bootloader.md before any other fastboot command.",
+    "service-mode": "A device in {what} is attached. That is a factory mode below Android, often shown by a device that can't start. Read references/start/when-it-doesnt-start.md first, and references/research/which-chip.md before any tool touches it.",
+    "driver-missing": "Windows sees the device but has no working driver for it ({what}). See 'Windows: drivers' in references/start/computer-setup.md.",
     "not-listed": "{what} offers USB debugging, but adb doesn't list it. Run 'adb kill-server', then 'adb devices'. If it stays away: replug the cable, or try another port.",
-    "debugging-off": "{what} is on USB but doesn't offer debugging. USB debugging is off, or the USB mode hides it. Work through references/usb-debugging.md with the person.",
-    "nothing": "Nothing that looks like a phone or tablet is on the USB ports. Cable (many only charge), port, and whether the device is on: see 'When the device isn't seen' in references/computer-setup.md.",
+    "debugging-off": "{what} is on USB but doesn't offer debugging. USB debugging is off, or the USB mode hides it. Work through references/start/usb-debugging.md with the person.",
+    "nothing": "Nothing that looks like a phone or tablet is on the USB ports. Cable (many only charge), port, and whether the device is on: see 'When the device isn't seen' in references/start/computer-setup.md.",
 }
 
 

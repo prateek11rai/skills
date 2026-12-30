@@ -10,7 +10,8 @@ KEEP IT. Don't delete it, don't put it in a cloud drive, and don't send it to an
                  only in this one device: its IMEI and its radio settings. Nobody can download
                  those for you if they are lost, and anyone who has them can pretend to be your
                  device. It is not a copy of your photos or messages.
-  2-research/    What was found online about this device, with every source.
+  2-research/    What was found online about this device, with every source, and why this way
+                 was chosen (decision.md).
   3-work/        Where new software for the device is put together. The kernel and device
                  repositories are here, unless status.md names another place.
   4-installed/   What was written to the device, by date.

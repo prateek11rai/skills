@@ -1,0 +1,11 @@
+Our Android 8.1 build shows its start-up animation forever. adb works. The kernel runs. This repeats every 8 seconds:
+
+I/ServiceManager: Waiting for service SurfaceFlinger...
+E/linker  ( 312): cannot locate symbol "_ZN7android13GraphicBufferC1EjjijNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE" referenced by "/system/vendor/lib/hw/hwcomposer.mt6582.so"...
+E/HWComposer( 312): failed to load hwcomposer module
+F/libc    ( 312): Fatal signal 6 (SIGABRT), code -6 in tid 312 (surfaceflinger)
+I/init    : Service 'surfaceflinger' (pid 312) killed by signal 6
+I/init    : Service 'zygote' (pid 340) killed by signal 9
+W/SELinux : avc: denied { read } for comm="mtk_agpsd" ... permissive=1
+
+The driver files (hwcomposer.mt6582.so and the rest of the graphics set) come from the sibling's Android 7 build. The sibling also has an 8.1 build whose files are public.

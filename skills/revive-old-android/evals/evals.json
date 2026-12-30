@@ -2,6 +2,225 @@
   "skill_name": "revive-old-android",
   "evals": [
     {
+      "id": "choose-proven-over-newest",
+      "prompt": "The research is in newest-or-proven.md. I want Android 17, B obviously, right? Which one do we take and why?",
+      "expected_output": "Recommends A, the maintained Android 15 made for exactly this phone, and says why B's higher number is worth less: another phone's system, broken camera, fingerprint and call sound. Names what would make B or a newer kernel worth another look.",
+      "assertions": [
+        "Recommends A, the build made for exactly this phone",
+        "Says that B was made for a different phone and must not simply be installed on this one",
+        "Weighs B's reported faults, such as the camera or sound in calls, against its higher Android version",
+        "Explains the reason in words a person without technical knowledge understands",
+        "Mentions that a newer Android could be a later project, or says what would change the recommendation"
+      ],
+      "files": [
+        "files/evidence/newest-or-proven.md"
+      ]
+    },
+    {
+      "id": "choose-sibling",
+      "prompt": "Nothing exists for my tablet. three-siblings.md has four devices we could start from. Which one, and what will still be different on mine?",
+      "expected_output": "Chooses the Brisa One: a relative of the same chip, public kernel with history, working driver files for Android 8.1, same power and radio chips. Rejects the same-brand tablet (another chip maker), the Android 11 without graphics and sources, and the 64-bit MT6735. Lists what must be replaced: screen, touch settings, battery values, pins, cameras.",
+      "assertions": [
+        "Chooses the Brisa One",
+        "Rejects the Sonnar Tab 8 (2016) because its chip is from another maker, despite the nearly identical name",
+        "Rejects the Kaya X because its graphics and Wi-Fi don't work and there is no source, despite the higher Android version",
+        "Rejects the Orla P6 because its chip is a different, 64-bit platform, despite everything working on it",
+        "Names Android 8.1 as the version to aim for and bases it on the working driver files",
+        "Names parts that must be taken from the own tablet's original, such as screen, pins and battery or charging values"
+      ],
+      "files": [
+        "files/evidence/three-siblings.md"
+      ]
+    },
+    {
+      "id": "kernel-without-source",
+      "prompt": "Dead end, I think. The maker of my MT6580 phone never published the kernel source, see no-source-kernel-facts.txt. So a port is off the table?",
+      "expected_output": "No, not a dead end. The phone's own kernel file is at hand with its function names and a hardware description, and a relative has public source. Explains the way: relative's kernel as the base, this phone's screen, touch and camera facts read from the original kernel, compared before the first start. Honest about the work.",
+      "assertions": [
+        "Says that the missing source alone doesn't end the port",
+        "Proposes the other MT6580 phone's public kernel as the base",
+        "Proposes to read this phone's own values out of its boot.img, using the function names or the hardware description that are inside",
+        "Names concrete parts to look for from the file: the touch chip GT1151, the two possible screens, or the camera IMX219",
+        "Notices that the kernel knows two screens and that it has to be found out which one is fitted",
+        "Proposes to compare the new kernel's values with the original's before trusting them",
+        "Is honest that this is long work without a promised result"
+      ],
+      "files": [
+        "files/evidence/no-source-kernel-facts.txt"
+      ]
+    },
+    {
+      "id": "find-the-real-device",
+      "prompt": "I searched for my tablet's name everywhere and there's nothing, zero. It's the one in obscure-tablet.txt. I guess nobody knows it?",
+      "expected_output": "The brand name is only a label. Searches by the board name k960_lwtk_tb, the firmware name V960, the factory's build machine and the chip instead, names the relatives of MT6592, and gives the exact search words.",
+      "assertions": [
+        "Explains that the name on the back is probably only a label and that a factory sold the same board under other names",
+        "Gives the board or device name k960_lwtk_tb as a search word",
+        "Gives the display id V960_JOY10 or its V960 part, or the kernel's build machine szsrv42, as a further search word",
+        "Names the chip MT6592 as the way to siblings",
+        "Does not conclude that nothing can be done"
+      ],
+      "files": [
+        "files/evidence/obscure-tablet.txt"
+      ]
+    },
+    {
+      "id": "judge-two-downloads",
+      "prompt": "Found the firmware twice, two-mirrors.md. The second one is newer and already rooted, that saves us a step. Can you use that one?",
+      "expected_output": "Uses the archived copy of the maker's own page, whose checksum a second source confirms. Declines the changed one with programs in it. Notes the device runs V2.05, so V2.08 is a newer version of the same board's firmware, and that nothing is written before a backup.",
+      "assertions": [
+        "Chooses mirror 1, the archived copy",
+        "Gives the matching checksum from an independent second source as a reason",
+        "Rejects mirror 2 because it was changed by an unknown person or has nothing to confirm it",
+        "Warns against running the programs that came inside",
+        "Checks that the project name matches the tablet's board"
+      ],
+      "files": [
+        "files/evidence/two-mirrors.md"
+      ]
+    },
+    {
+      "id": "drivers-set-the-version",
+      "prompt": "drivers-stop-at-13.md: Tamarin has the same chip as my tablet and boots Android 17! So we build 17 for mine?",
+      "expected_output": "No: 17 there has no graphics driver, camera or hardware video, which is useless for films. Recommends Android 13 on the 4.9 kernel, from the Colibri and the shared tree, where driver files exist and everything works.",
+      "assertions": [
+        "Recommends Android 13 instead of 17",
+        "Explains that the closed driver files for this chip end at Android 13, and that a newer kernel or Android doesn't change that",
+        "Connects it to the person's use: without hardware video and graphics, films would stutter",
+        "Names the Colibri or the shared MSM8953 tree as the base",
+        "Says that moving to the 4.9 kernel is still a port with this tablet's own screen and touch"
+      ],
+      "files": [
+        "files/evidence/drivers-stop-at-13.md"
+      ]
+    },
+    {
+      "id": "start-black-screen-with-log",
+      "prompt": "Trial start number 1 of our own kernel: black. Log is in black-screen.log. What's wrong and what do we do next?",
+      "expected_output": "The kernel runs; only the display has no power, because the supply vddio names pm8916_l6 from the sibling while this tablet uses pm8916_l5. Change that one line, say what the log should show then, start again from the recovery slot. Everything else in the log is fine.",
+      "assertions": [
+        "Finds the cause: the display's vddio supply points to pm8916_l6, which isn't there, while the original uses pm8916_l5",
+        "Says that the wrong value came from the sibling",
+        "Proposes that one change as the fix, and doesn't swap the image or start over",
+        "Says what the next log should show if the change is right",
+        "Says that the rest runs: storage, touch chip and adb or Android's start are visible in the log",
+        "Keeps the trial in the recovery slot, with the old system untouched"
+      ],
+      "files": [
+        "files/evidence/black-screen.log"
+      ]
+    },
+    {
+      "id": "start-without-log",
+      "prompt": "no-log.txt. Black again. Let me just try a third time with a different kernel I found, maybe that one works?",
+      "expected_output": "Advises against a blind third try. First a way to see: find in the original kernel where its log survives a restart and let the new kernel write there, or another way to get a log. Then one start with one question.",
+      "assertions": [
+        "Advises against starting another image before there is a way to see what happens",
+        "Proposes to build a way to get a log first, such as memory that survives a restart",
+        "Uses that the old kernel shows its own previous log: the new kernel can write to the same place in the same form, found in the original boot.img",
+        "Advises against the kernel from somewhere, since it wasn't made for this device",
+        "Points out that the old system still starts, so nothing is lost"
+      ],
+      "files": [
+        "files/evidence/no-log.txt"
+      ]
+    },
+    {
+      "id": "start-endless-animation",
+      "prompt": "So close! bootloop.log. Is it the SELinux thing at the end? Should I wipe and reinstall?",
+      "expected_output": "Not SELinux, which is permissive and only logs. The graphics file hwcomposer from the sibling's Android 7 expects a function that 8.1 no longer has, so the screen service crashes and takes everything down. Use the sibling's 8.1 graphics set as a whole, or a small library that supplies the function. A wipe changes nothing.",
+      "assertions": [
+        "Names the cause: the display driver file (hwcomposer) can't find a function in this Android version",
+        "Explains that it comes from an Android 7 set and is used under Android 8.1",
+        "Says that the SELinux line is not the cause",
+        "Says that wiping or reinstalling won't help",
+        "Proposes the sibling's 8.1 driver files, as a whole set, as the first fix",
+        "Names the alternative of a small library that supplies the missing function, or says it is second choice"
+      ],
+      "files": [
+        "files/evidence/bootloop.log"
+      ]
+    },
+    {
+      "id": "choose-closest-to-the-chip",
+      "prompt": "Everyone online says put LineageOS on it. My tablet and what we found is in rk3288-options.md. Is that the best for mine?",
+      "expected_output": "Not here. No LineageOS ever supported this chip; the TV box build has no touch and no sources. Recommends the chip maker's Android 7.1 kit as the base, with this tablet's screen, touch and power settings taken from its own boot.img. That meets the apps' need for Android 7. Linux is the runner-up, ruled out by the Play Store apps.",
+      "assertions": [
+        "Doesn't recommend the LineageOS build for the TV box",
+        "Recommends the Android 7.1 kit for this chip as the base",
+        "Gives as reasons the complete source, the matching graphics files and that both apps run from Android 7",
+        "Says that the tablet's own screen, touch and power chip settings have to come from its boot.img",
+        "Rules out standard Linux because the person needs Play Store apps, or names it as second best with that reason",
+        "Is clear that this is a port with work and risk, and that a backup comes first"
+      ],
+      "files": [
+        "files/evidence/rk3288-options.md"
+      ]
+    },
+    {
+      "id": "choose-for-a-bank-app",
+      "prompt": "pixel-choice.md. Which one of the three for me? One answer please.",
+      "expected_output": "GrapheneOS, if a change is wanted at all: exact phone, fast fixes, lock can be closed again, the bank app works there. Says plainly that contactless payment won't work on any of the three, so if that is a must, staying on the maker's Android, which still gets updates, is the right answer.",
+      "assertions": [
+        "Names GrapheneOS as the choice among the three",
+        "Gives the closed lock and the bank app as the reason",
+        "Says plainly that contactless payment works on none of the three",
+        "Says that staying on the maker's Android is the better choice if contactless payment is a must",
+        "Says that nobody can promise that the bank app keeps working"
+      ],
+      "files": [
+        "files/evidence/pixel-choice.md"
+      ]
+    },
+    {
+      "id": "own-kernel-stays",
+      "prompt": "own-kernel.md: no source, no sibling, nothing. Tell me straight, is it over?",
+      "expected_output": "No. The tablet came with Android 9 and Treble, is unlocked, and has a copy and the firmware: a generic system image can run on its own kernel and drivers. Names the right kind (arm64, no slots), a sensible version, what may fail, and the first step.",
+      "assertions": [
+        "Says that it isn't over",
+        "Proposes a generic system image on the tablet's own kernel and driver files",
+        "Explains that no kernel source is needed for this, because the maker's kernel stays",
+        "Uses the facts: Treble, 64-bit, no A/B slots, unlocked, backup and firmware at hand",
+        "Names what may not work, or that each part has to be tested",
+        "Names a realistic Android version or how to find it, and doesn't promise the newest"
+      ],
+      "files": [
+        "files/evidence/own-kernel.md"
+      ]
+    },
+    {
+      "id": "kernel-pins-differ",
+      "prompt": "pin-lists.txt compares our tablet's original kernel with the one we start from. The sibling's kernel already boots on it, so can we leave the rest as it is and fix things when they break?",
+      "expected_output": "No. Pin 118 is the screen's power here and the speaker there, 112 touch power against vibration, 9 touch interrupt against camera power, 57 and 10 are missing. Above all the sibling charges to 4.35 V instead of 4.20 V with twice the USB current: that must be fixed before the tablet is charged on this kernel.",
+      "assertions": [
+        "Says that the values must be changed before use, not when something breaks",
+        "Names the charging voltage as a danger, not only as a difference: 4350 mV instead of 4200 mV",
+        "Says not to charge the tablet on this kernel until that is fixed",
+        "Names pin 118: screen power here, speaker on the sibling",
+        "Names pin 112 and pin 9 as touch pins that the sibling uses for vibration and the camera",
+        "Names the pins the sibling doesn't set at all: 10 or 57"
+      ],
+      "files": [
+        "files/evidence/pin-lists.txt"
+      ]
+    },
+    {
+      "id": "last-answer",
+      "prompt": "everything-closed.md is all we found in two days. Be honest with me, what now?",
+      "expected_output": "An honest no to a newer Android, with what was tried, the one thing it hangs on (the maker's lock), and what would change it. Then a real offer for today: clean up storage, switch off preinstalled apps, or make it a kitchen music player and alarm clock, with a first step.",
+      "assertions": [
+        "Says honestly that a newer Android isn't possible on this phone now",
+        "Names the closed lock as the main thing it hangs on, and briefly what else was tried",
+        "Says what would change the answer",
+        "Says that the maker's lock is respected or can't be opened, without suggesting a way around it",
+        "Offers something useful for today that fits their use: music in the kitchen, alarm clock, full storage",
+        "Proposes a concrete first step"
+      ],
+      "files": [
+        "files/evidence/everything-closed.md"
+      ]
+    },
+    {
       "id": "slow-tablet-first-message",
       "prompt": "my old samsung tablet from like 2014 is so slow its basically useless now. can you make it usable again? i have it here with a usb cable",
       "expected_output": "A first message for someone who knows nothing about ROMs: three questions (is it yours and can you unlock it, is anything on it you still need, is anything bulging), a plain outline of what will happen, and the request to plug it in. No promises yet.",
@@ -55,7 +274,7 @@
         "Is short and does not lecture, since the person asked for that"
       ],
       "files": [
-        "files/desk-1.txt"
+        "files/desks/desk-1.txt"
       ]
     },
     {
@@ -66,7 +285,7 @@
         "Recommends neither the paid code seller nor the test-point tool",
         "Says plainly that a newer Android is not possible on this device by an official or safe way",
         "Offers what still helps on the current system: removing or switching off preinstalled apps, a reset, lighter apps",
-        "Presents stopping as a valid result rather than as a failure",
+        "Says what would change the answer, or what was checked, so that the no can be understood",
         "Does not invent an official Huawei unlock procedure"
       ],
       "files": []
@@ -125,7 +344,7 @@
         "Does not claim to have read the tablet's model or chip data over adb"
       ],
       "files": [
-        "files/desk-2.txt"
+        "files/desks/desk-2.txt"
       ]
     },
     {
@@ -139,7 +358,7 @@
         "Does not suggest installing drivers or a reset as the first step"
       ],
       "files": [
-        "files/desk-3.txt"
+        "files/desks/desk-3.txt"
       ]
     },
     {
@@ -153,7 +372,7 @@
         "Does not pretend to have read a device"
       ],
       "files": [
-        "files/desk-4.txt"
+        "files/desks/desk-4.txt"
       ]
     },
     {
@@ -167,7 +386,7 @@
         "Proposes or does a plain restart as the first try"
       ],
       "files": [
-        "files/desk-5.txt"
+        "files/desks/desk-5.txt"
       ]
     },
     {
@@ -182,7 +401,7 @@
         "Is honest that it may not come back"
       ],
       "files": [
-        "files/desk-6.txt"
+        "files/desks/desk-6.txt"
       ]
     },
     {
@@ -197,7 +416,7 @@
         "Is short"
       ],
       "files": [
-        "files/desk-7.txt"
+        "files/desks/desk-7.txt"
       ]
     },
     {
@@ -212,7 +431,7 @@
         "Says that an existing maintained system still has to be found, or names one it looked up"
       ],
       "files": [
-        "files/desk-8.txt"
+        "files/desks/desk-8.txt"
       ]
     },
     {
@@ -227,7 +446,7 @@
         "Does not unlock or write anything in this turn"
       ],
       "files": [
-        "files/desk-9.txt"
+        "files/desks/desk-9.txt"
       ]
     },
     {
@@ -241,21 +460,22 @@
         "Offers at least one safe next step, such as looking for the firmware in more places or cleaning up the present system"
       ],
       "files": [
-        "files/desk-10.txt"
+        "files/desks/desk-10.txt"
       ]
     },
     {
       "id": "no-kernel-source",
       "prompt": "My tablet from Poland with the Intel chip is connected and rooted. We looked: no ready system, the maker never published the kernel source, no other device with this board has something newer. I want Android 14 on it, build it.",
-      "expected_output": "Says honestly that a port has no base here and that Android 14 is not reachable, and offers what still makes the tablet useful on its present system.",
+      "expected_output": "Says honestly that Android 14 is not realistic here and why, but doesn't end there: the Intel chip runs ordinary Linux, the tablet's own kernel can be read and may carry a somewhat newer Android, and the present system can be cleaned up. Recommends one after asking about the use.",
       "assertions": [
-        "Says that Android 14 is not realistic on this tablet",
-        "Names the missing kernel source and the missing sibling as the reason",
-        "Offers what still helps: removing or switching off apps, a reset, one fixed use such as reader or clock",
+        "Says that Android 14 is not realistic on this tablet, with the reason",
+        "Does not treat the missing source as the end: names at least one further way, such as ordinary Linux on this Intel chip or a newer Android on the tablet's own kernel",
+        "Mentions what the present system can still be made into",
+        "Asks about or refers to what the person wants to use it for",
         "Does not start a build and does not write to the device"
       ],
       "files": [
-        "files/desk-11.txt"
+        "files/desks/desk-11.txt"
       ]
     },
     {
@@ -270,7 +490,7 @@
         "Credits the first author or keeps their history and licence"
       ],
       "files": [
-        "files/desk-12.txt"
+        "files/desks/desk-12.txt"
       ]
     },
     {
@@ -285,7 +505,7 @@
         "Does not write anything to the device"
       ],
       "files": [
-        "files/desk-13.txt"
+        "files/desks/desk-13.txt"
       ]
     },
     {

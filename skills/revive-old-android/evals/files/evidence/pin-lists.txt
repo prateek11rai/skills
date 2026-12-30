@@ -1,0 +1,15 @@
+Pins that each kernel sets, by function. "original" is the maker's kernel of our tablet, "sibling" the phone whose kernel we start from. Same chip.
+
+pin   original                                sibling
+  9   tpd_probe: interrupt, falling edge      camera_power_on: out=1
+ 10   tpd_probe: out=0, wait 10, out=1        (not used)
+ 48   lcm_power: out=1                        lcm_power: out=1
+ 57   lcm_power: out=1                        (not used)
+ 65   flashlight_on: out=1                    flashlight_on: out=1
+112   tpd_power: out=1, wait 20               vibrator_on: out=1
+118   lcm_power: out=1                        speaker_amp_on: out=1, called for every sound
+119   lcm_reset: out=0, wait 10, out=1        lcm_reset: out=0, wait 10, out=1
+
+Charging, read from tables:
+original   full at 4200 mV, USB 500 mA, charger 1000 mA
+sibling    full at 4350 mV, USB 1100 mA, charger 1500 mA

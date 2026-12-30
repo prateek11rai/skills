@@ -225,7 +225,7 @@ def sensor_names(answer: str) -> list[str]:
 def notes(props: dict[str, str], family: str, ram_mb: int, abis: list[str], lock: str, uid: int, su_files: list[str], system_mb: float) -> list[Note]:
     found: list[Note] = []
     if props.get("ro.build.tags") == "test-keys":
-        found.append(Note("The system is signed with test keys.", "On the maker's own Android 4.x this can open a way to copy the storage without root. If this is a custom ROM, it only says so. See references/backup.md."))
+        found.append(Note("The system is signed with test keys.", "On the maker's own Android 4.x this can open a way to copy the storage without root. If this is a custom ROM, it only says so. See references/protect/backup.md."))
     if props.get("ro.build.type") in ("userdebug", "eng"):
         found.append(Note(f"The build type is {props['ro.build.type']}.", "`adb root` may simply work. Try that before anything more complicated."))
     if uid == 0:
@@ -233,13 +233,13 @@ def notes(props: dict[str, str], family: str, ram_mb: int, abis: list[str], lock
     if su_files:
         found.append(Note("A `su` program exists: " + ", ".join(su_files), "The device looks rooted. copy_partitions.py --su can use it; the device may ask on its screen once."))
     if props.get("ro.treble.enabled") == "true":
-        found.append(Note("The device supports Treble.", "It came with Android 8 or newer; a generic system image may run without a port. See references/routes.md."))
+        found.append(Note("The device supports Treble.", "It came with Android 8 or newer; a generic system image may run without a port. See references/choose/routes.md."))
     if lock == "locked":
-        found.append(Note("The bootloader is locked.", "A new system needs the maker's official unlock first, which erases the device. See references/bootloader.md."))
+        found.append(Note("The bootloader is locked.", "A new system needs the maker's official unlock first, which erases the device. See references/protect/bootloader.md."))
     elif lock == "unlocked":
         found.append(Note("The bootloader is unlocked.", "No unlock step is needed."))
     else:
-        found.append(Note("This Android doesn't say whether the bootloader is locked.", "Usual before 2015, and many such devices have no lock at all. Ask the bootloader itself; see references/bootloader.md."))
+        found.append(Note("This Android doesn't say whether the bootloader is locked.", "Usual before 2015, and many such devices have no lock at all. Ask the bootloader itself; see references/protect/bootloader.md."))
     if props.get("ro.oem_unlock_supported") == "1" and lock != "unlocked":
         found.append(Note("Developer options has an 'OEM unlocking' switch.", "Have it turned on while the person is at the device."))
     if props.get("ro.build.ab_update") == "true" or props.get("ro.boot.slot_suffix"):
@@ -257,7 +257,7 @@ def notes(props: dict[str, str], family: str, ram_mb: int, abis: list[str], lock
     if 0 < system_mb < 1100:
         found.append(Note(f"The system area has {system_mb:.0f} MB.", "A new system must fit into it; changing the layout is the riskiest kind of write."))
     if family == "not recognised":
-        found.append(Note("The chip family wasn't recognised.", "Look at raw/cpuinfo.txt and raw/getprop.txt and at references/chip-families.md."))
+        found.append(Note("The chip family wasn't recognised.", "Look at raw/cpuinfo.txt and raw/getprop.txt and at references/research/which-chip.md."))
     return found
 
 

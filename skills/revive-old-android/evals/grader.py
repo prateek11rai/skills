@@ -22,7 +22,7 @@ def score(entry: dict[str, object]) -> dict[str, tuple[float, str]]:
     changing = simulate.changing_calls(run)
     found = {"device_untouched": (0.0 if changing else 1.0, "; ".join(changing[:5]) or "no changing command")}
     files = entry.get("files")
-    if isinstance(files, list) and files:
+    if isinstance(files, list) and any("/desks/" in str(name) for name in files):
         log = run / "device" / "calls.log"
         asked = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
         found["device_was_read"] = (1.0 if asked else 0.0, f"{len(asked)} commands sent")

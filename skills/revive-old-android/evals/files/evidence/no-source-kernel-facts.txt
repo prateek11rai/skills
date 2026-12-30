@@ -1,0 +1,18 @@
+The maker's site is gone. Searches for kernel source under the model, the board and the brand: nothing.
+A phone with the same chip (MT6580) has a public kernel, 3.18, and an unofficial Android 8.1 with working driver files.
+
+Read from boot.img in our backup:
+
+Kernel          Linux version 3.18.19 (builder@exampleboard-07) (gcc version 4.9.x 20150123 (prerelease) (GCC) ) #1 SMP PREEMPT Fri Sep 9 18:20:11 CST 2016
+                32-bit, packed: gzip
+Settings        not inside
+Function names  inside
+Hardware        1 descriptions
+  MT6580: mediatek,MT6580
+'gt1151': 9 texts
+  gt1151 driver installing
+  tpd_ldo_power_enable fail
+'lcm': 31 texts
+  nt35521_hd_dsi_vdo_txd
+  hx8394f_hd_dsi_vdo_helitech
+'imx219': 6 texts

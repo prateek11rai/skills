@@ -9,7 +9,7 @@ It collects the skill's version, the computer's system, the device's model, chip
 report, and the last lines of log.md. The device's own numbers, addresses, names and home folders are
 taken out. The text goes to DEVICE_FOLDER/3-work/problem-report.md.
 
-It sends nothing. Show the person the text; references/repositories.md says how to file it.
+It sends nothing. Show the person the text; references/finish/repositories.md says how to file it.
 
 Exit code: 0 written; 1 a private value was still in it, nothing written; 2 wrong arguments.
 """
