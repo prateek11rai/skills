@@ -166,7 +166,7 @@ The kernel and device repositories go into `3-work/`, or where the person keeps 
 
 ### 11. Test
 
-Check every part of the device and write `status.md` in the four words of promise 8. Sleep is tested without the cable. End with one list of what only the person can confirm. See `references/finish/test-bed.md`.
+Check every part of the device and write `status.md` in the four words of promise 8. Sleep is tested without the cable, and charging in all its forms: on, off, empty, from a computer and from the wall (`references/finish/off-empty-and-charging.md`). End with one list of what only the person can confirm. See `references/finish/test-bed.md`.
 
 ### 12. Lighter build
 

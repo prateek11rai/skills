@@ -20,7 +20,7 @@ Read this when the person's device shows a black screen, a menu with small text,
 
 Harmless things, in this order:
 
-1. Charge it from a wall charger for an hour, on a hard surface, in sight. An empty old battery may show nothing for the first half hour.
+1. Charge it from a wall charger for an hour, on a hard surface, in sight. An empty old battery may show nothing for the first half hour, and a device that is started too early switches off again at once: leave the power key alone in that time. Still nothing? Try another charger and cable, or a computer's port. `references/finish/off-empty-and-charging.md` has the reasons.
 2. Hold the power key for 15 to 30 seconds, let go, then press it normally.
 3. The same with another cable and charger.
 4. If the battery can be taken out: out for a minute, back in.

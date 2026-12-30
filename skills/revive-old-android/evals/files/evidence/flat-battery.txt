@@ -1,0 +1,18 @@
+From the tablet's battery history (dumpsys batterystats), shortened. Its new system runs on the maker's old bootloader.
+
+10:22:00  level 1   SHUTDOWN
+18:52:28  START
+18:52:31  level 1   status=not-charging plug=none volt=3599
+18:53:39  level 1   volt=3522
+18:54:39  level 1   volt=3469
+18:55:59  level 1   volt=3390
+18:56:00  SHUTDOWN
+21:45:33  START
+21:45:36  level 67  status=charging plug=usb volt=3655
+
+End of the kernel log from before the start at 21:45 (tablet switched off, on the computer):
+[ 8472.5] boot_mode=8 (charging while off)  charger type 1 (computer)  charger 4569 mV  battery 3944 mV  current 470 mA
+[ 8483.2] power key pressed
+
+The bootloader's limit, read from its code: at 3449 mV or less it doesn't start Android.
+Battery: 2900 mAh, no current sensor.

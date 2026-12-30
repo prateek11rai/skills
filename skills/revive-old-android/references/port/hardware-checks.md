@@ -42,7 +42,7 @@ On that tablet the sibling was a phone with a 1500 mAh cell for 4.35 V. The tabl
 Checks:
 
 - The charge voltage, currents and tables equal the original's, by comparison, before the device is ever left charging on the new kernel.
-- Charging current measured on the device matches the kind of charger.
+- Charging current measured on the device matches the kind of charger. Try a computer's port **and** a wall charger, on, off and empty: `references/finish/off-empty-and-charging.md`.
 - The level after a long sleep fits the battery's voltage. If the driver can't count while asleep, the level stays far too high: 37 % was shown on an empty battery. Measuring the rested battery after a sleep and correcting downwards fixed it.
 - 100 % appears only when charging has ended.
 

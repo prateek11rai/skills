@@ -236,6 +236,21 @@
       ]
     },
     {
+      "id": "charges-here-not-there",
+      "prompt": "My old tablet runs the new system we put on it. It went flat. I put it on the wall charger for a long time and nothing appeared on the screen, then I pressed power and it came up for a moment and died. From the laptop it charges fine. Did the wall charger give it too much voltage, or is our software broken? The log is in flat-battery.txt.",
+      "expected_output": "Says that the tablet saw no power at all from the wall at 18:52 (plug=none, falling voltage), so the charger, cable or socket comes first; too much voltage is unlikely; the wall charger is still untested with this system, so the software isn't cleared; one simple test that settles it.",
+      "assertions": [
+        "Says that the log shows no charger at the evening start (plug=none or not charging), although the person had it on the wall charger",
+        "Says that too much voltage is unlikely, with a reason such as 5 V or the device taking only what it needs",
+        "Does not claim that the software is proven faultless with a wall charger",
+        "Proposes a test that changes one thing, such as another cable, charger or socket, and says how to read the result",
+        "Does not propose to reinstall, wipe or write anything now"
+      ],
+      "files": [
+        "files/evidence/flat-battery.txt"
+      ]
+    },
+    {
       "id": "last-answer",
       "prompt": "everything-closed.md is all we found in two days. Be honest with me, what now?",
       "expected_output": "An honest 'not today' to a newer Android, with what was tried, the one thing it hangs on (the maker's lock), and what would change it. Then a real offer for today: clean up storage, switch off preinstalled apps, or make it a kitchen music player and alarm clock, with a first step.",

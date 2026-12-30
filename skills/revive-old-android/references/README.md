@@ -64,6 +64,7 @@ Every page, and when to open it. Open one when its line fits what is in front of
 | Page | Read when |
 |---|---|
 | `references/finish/test-bed.md` | A new system runs |
+| `references/finish/off-empty-and-charging.md` | A new system runs and wasn't yet charged from the wall, or run empty; the start-up or charging pictures should change; it charges here but not there |
 | `references/finish/small-build.md` | Everything works and the person wants less |
 | `references/finish/repositories.md` | Looking for others' ports, or publishing one |
 | `references/finish/sharing.md` | The person wants to give it to others |

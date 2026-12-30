@@ -26,7 +26,10 @@ Other states: **Not tested** (say what was missing), **Doesn't work** (say what 
 | Video playback | | |
 | Back camera | | |
 | Front camera | | |
-| Charging and battery level | | |
+| Charging while on: computer, wall charger | | |
+| Charging while off: picture, computer, wall charger | | |
+| Run empty, then charged and started again | | |
+| Battery level | | |
 | Sleep, unplugged | | |
 | Storage: apps, files, memory card | | |
 | USB: file transfer, debugging | | |
