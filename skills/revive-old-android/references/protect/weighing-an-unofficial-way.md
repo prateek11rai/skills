@@ -20,7 +20,7 @@ You weigh what others have published and explained. You don't look for new holes
 
 ## First: is it worth it
 
-Before any risk: **what would run on it afterwards?** Name the system or the port, with its state (`references/choose/routes.md`). An open lock with nothing to install is a risk for nothing. If route 5 gives the person what they want, that is the better way.
+Before any risk: **what would run on it afterwards?** Name the system or the port, with its state (`references/choose/routes.md`). An open lock with nothing to install is a risk for nothing. If route 5 gives the person what they want, that is the better way. In any case, offer in your first answer what you can improve on the present system without an unlock: the person has something to say yes to while you look.
 
 ## Nine questions
 
