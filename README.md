@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="A drawing: the author at a workbench by a sunny window, a screwdriver in one hand and an open book in the other" width="100%">
+  <img src="docs/images/banner.png" alt="A drawing: the author at a workbench by a sunny window, a screwdriver in one hand and an open book in the other" width="100%">
 </p>
 
 # skills

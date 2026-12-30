@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../docs/images/revive-old-android/banner.jpg" alt="A drawing: at a workbench by moonlight, the author looks at an old tablet whose screen has just lit up" width="100%">
+  <img src="../../docs/images/revive-old-android/banner.png" alt="A drawing: at a workbench by moonlight, the author looks at an old tablet whose screen has just lit up" width="100%">
 </p>
 
 # revive-old-android
@@ -46,6 +46,20 @@ No system is the default, not even LineageOS. It asks what you need, then looks 
 | None of these | Makes the present system pleasant, or gives the device one good job |
 
 "Not possible" is its last answer, after these have been tried, and it says what would change it.
+
+## What gets built, and what doesn't
+
+Nobody compiles Android here. That needs a big computer and days, and it isn't necessary.
+
+- **A ready or generic system** is installed as its project published it.
+- **A port** takes a finished Android that was made for another device, unpacks it, takes that device's drivers out, puts yours in, and packs it again. A laptop does that in seconds; finding out what to change is the work, and takes days to weeks.
+- **The kernel** is the only big part that may be compiled, from the published source of a related device. It takes minutes. If your device's own kernel can stay, not even that.
+
+So the two repositories a port can end in hold a changed, finished system and its kernel. They aren't a custom ROM built from source, and their front pages say so.
+
+## When the lock is closed
+
+Many makers lock their devices. The skill looks for the official way first, then through a list: saved codes, archived pages, devices that never had a lock. An unofficial tool is neither banned nor trusted. The skill checks what it does, whether its source is public, who used it on exactly your model, and what happens if it fails. Then it tells you the risk, and you decide.
 
 ## What it won't do
 

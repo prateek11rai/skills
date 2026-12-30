@@ -105,7 +105,7 @@ A device that came with Android 9 or newer is built for exactly this: a generic 
 | The most famous system | It may never have seen this chip family |
 | The sibling from the same brand | Brands change chip makers between two models |
 | The kernel with the higher number | Without driver files made for it there is no screen |
-| Building Android from source first | It answers no open question and costs days. A finished build does the same job |
+| Building Android from source first | It answers no open question, needs hundreds of gigabytes and costs days. A finished build does the same job; `references/port/porting.md` says what is compiled and what isn't |
 | Installing the sibling's system "just to see" | Its kernel carries the sibling's voltages and pins |
 
 ## Write the decision down

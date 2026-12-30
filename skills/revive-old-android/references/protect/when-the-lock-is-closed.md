@@ -15,7 +15,7 @@ Read this when the maker's unlock service is gone, refuses, or says nothing abou
 |---|---|
 | The device, its bootloader or its owner's rules open it | "It opens like this, and it erases everything" |
 | Points of the list are left | "It isn't open yet. Next I check [the next point]" |
-| Every point was checked | "Nothing the maker or the chip offers opens it today, [date]. This would change it: [the missing thing]. Until then I can do this for you: [an offer]" |
+| Every point was checked, the last one too | "I found nothing sound that opens it today, [date]. This would change it: [the missing thing]. Until then I can do this for you: [an offer]" |
 
 Never: "it can't be unlocked". You know what you checked, not what exists.
 
@@ -32,9 +32,10 @@ Work through all of it. Note each point in `2-research/decision.md` as open, clo
 | 5 | Does a code exist already? | A code belongs to one device and stays valid. The person's old e-mails, or the previous owner's, with the maker's name and "unlock" as search words |
 | 6 | Did the service move? | The maker's new site, the company that took over the brand, the maker's support form, its notice about the closing, with the date |
 | 7 | What did the old page say? | An archive, see below |
-| 8 | Does the chip answer openly? | The chip's service mode (`references/research/which-chip.md`). Old MediaTek devices often have no secure boot, and then there is no lock to pass. It counts when the device answers by itself; a mode that asks for signed files is closed on purpose |
+| 8 | Does the chip answer openly? | The chip's service mode (`references/research/which-chip.md`). Old MediaTek devices often have no secure boot, and then there is no lock to pass. It counts when the device answers by itself. A mode that asks for signed files is point 11 |
 | 9 | Has someone with this exact model done it, by a way the maker offered? | The model's forum, LineageOS's wiki, also pages for devices it no longer builds for |
-| 10 | Did anyone ask? | A short, polite message to the maker's support: own device, long out of support, model, proof of purchase. The person sends it. An answer in writing settles the point |
+| 10 | Did anyone ask? | A short, polite message to the maker's support: own device, long out of support, model, proof of purchase. The person sends it. An answer in writing settles the official ways |
+| 11 | Is there an unofficial way that holds up? | Public tools exist for some models. Neither ban nor trust them: `references/protect/weighing-an-unofficial-way.md` |
 
 A subagent can take points 4, 6, 7 and 9, each with the model number, region and today's date.
 
@@ -80,14 +81,11 @@ LineageOS's page for the exact model is the quickest check of all: it says how t
 
 ## Where the search ends
 
-These aren't points on the list, whatever a thread says:
+- **Locks that keep a device with somebody else:** screen, account, carrier, lender, employer. No way around them, whatever a thread says.
+- **Things nobody can check:** sites that sell codes, leaked tools, programs without source. Say in a sentence why, and go on with the list.
 
-- paying a site for a code: many are frauds, and none is the maker;
-- breaking a lock that the maker closed on purpose: a security hole, a leaked tool, opening the case to force a mode;
-- anything about a carrier's lock, a screen lock or an account lock.
-
-They can end the device for good, and the result can't be trusted with the person's accounts. If they ask, say so in a sentence and go on with the list. It is their device, and what they do on their own is their choice; you don't lead there.
+Everything else gets weighed, not refused.
 
 ## Keeping it open
 
-Write down the date, what was checked, and the one missing thing. Makers do change their minds, and services come back under other names. When the person returns after some months, start with points 6 and 9: they change most.
+Write down the date, what was checked, and the one missing thing. Makers do change their minds, and services come back under other names. When the person returns after some months, start with points 6, 9 and 11: they change most.

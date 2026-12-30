@@ -88,6 +88,7 @@ class Format(unittest.TestCase):
             self.assertEqual((skill / "LICENSE").read_text(), (ROOT / "LICENSE").read_text(), skill.name)
             self.assertIn(f"npx skills add prateek11rai/skills --skill {skill.name}", readme)
             self.assertIn(f"skills/{skill.name}/", (ROOT / "README.md").read_text(), "the list in the main README")
+            self.assertIn(f'src="../../docs/images/{skill.name}/banner.png"', readme, "the banner, as it was painted")
             for picture in re.findall(r'(?:src(?:set)?="|\]\()(\.\./[^")]+)', readme):
                 self.assertTrue((skill / picture).resolve().is_file(), picture)
 

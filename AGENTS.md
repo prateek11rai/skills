@@ -24,6 +24,7 @@ The last one asks a model: free with OpenCode, and part of the person's limits w
 - Skill scripts use only Python's standard library.
 - Every test must run without an API key.
 - Pictures go in `docs/images/`, never in a skill.
+- Every README starts with a banner, `banner.png`, painted in the same style as the others. The owner supplies it. Only rename it: no text on it, no cropping, no other format.
 - No private data anywhere: serial numbers, names, e-mail addresses, home folder paths, employers.
 - Raise `metadata.version` in `SKILL.md` with each change a user would notice. It stays at 0.0.x until the first release.
 - Ask before a push, a new dependency or a workflow file.

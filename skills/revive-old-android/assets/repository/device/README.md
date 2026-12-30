@@ -2,7 +2,9 @@
 
 # {{SYSTEM}} for the {{DEVICE}}
 
-Android {{ANDROID}} for a device that came with Android {{CAME_WITH}}. TODO: one or two sentences for owners: what it is good for now, and what it was made from.
+Android {{ANDROID}} for a device that came with Android {{CAME_WITH}}. TODO: one or two sentences for owners: what it is good for now.
+
+**This is a port, not a ROM built from source.** Android comes from a finished build, TODO: its name, date and link. It was unpacked, that device's drivers were taken out, this one's were put in, and it was packed again. TODO: was the kernel compiled, or is it the device's own? [How it is made](docs/how-it-is-made.md).
 
 > [!WARNING]
 > - **Only for this model.** Board `{{BOARD}}`, chip {{CHIP}}. Another board in the same case can stop working for good.

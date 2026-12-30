@@ -102,4 +102,4 @@ Say these before, not after:
 
 ## When the lock stays closed
 
-Never the end of the search. `references/protect/when-the-lock-is-closed.md` has the list to work through: devices that have no lock after all, waiting times, saved codes, archived pages of services that have closed, the chip's own mode, and what works meanwhile.
+Never the end of the search. `references/protect/when-the-lock-is-closed.md` has the list to work through: devices that have no lock after all, waiting times, saved codes, archived pages of services that have closed, the chip's own mode, an unofficial way when it holds up, and what works meanwhile.

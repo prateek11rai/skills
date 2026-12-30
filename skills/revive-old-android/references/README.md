@@ -43,6 +43,7 @@ Every page, and when to open it. Open one when its line fits what is in front of
 |---|---|
 | `references/protect/backup.md` | Before the first write, and when a copy is incomplete |
 | `references/protect/bootloader.md` | The lock comes into question |
+| `references/protect/weighing-an-unofficial-way.md` | An unlock tool that isn't the maker's comes up, or every official way is closed |
 | `references/protect/when-the-lock-is-closed.md` | The maker's unlock is gone, refused or unknown, or you are about to say "it can't be unlocked" |
 | `references/protect/installing-safely.md` | Before every write, and when the person brings a file |
 
@@ -53,7 +54,7 @@ Every page, and when to open it. Open one when its line fits what is in front of
 | `references/port/porting.md` | A port was chosen |
 | `references/port/starting-the-repositories.md` | The first day of a port: where the work goes, names, starter files with a test bed |
 | `references/port/reading-a-kernel.md` | There is no source for this device, or a value has to be compared with the original |
-| `references/port/build-environment.md` | Something has to be compiled |
+| `references/port/build-environment.md` | A kernel or a small library has to be compiled (Android itself never is) |
 | `references/port/hardware-checks.md` | A part of the hardware has to be compared or brought to work |
 | `references/port/failed-starts.md` | A trial start failed |
 | `references/port/worked-example.md` | You want to see how all of it went once, start to end |

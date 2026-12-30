@@ -1,10 +1,17 @@
 # How it is made
 
-| Part | From | Version | Changed here |
-|---|---|---|---|
-| Kernel | TODO | | |
-| Driver files | TODO | | |
-| Android | TODO | | |
+Android itself was not compiled. A finished build was unpacked, changed and packed again:
+
+```text
+finished build → unpack → take out → put in → edit → pack
+```
+
+| Part | From | Version | Changed here | Compiled |
+|---|---|---|---|---|
+| Android | TODO | | | No |
+| Driver files | TODO | | | No |
+| Kernel | TODO | | | TODO |
+| Small helper libraries | Written here | | | TODO |
 
 ## Why these
 

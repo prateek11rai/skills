@@ -15,6 +15,7 @@ Open an issue titled `<skill-name>: <what was wrong>`, with the skill's version 
 | Do something exactly the same each time | A script in `scripts/`, with a test in `tests/<skill-name>/scripts/` |
 | Show that the agent now decides better | A case in `evals/evals.json`, with its evidence in `evals/files/` |
 | Add a picture to a README | `docs/images/<skill-name>/`, so that it isn't installed with the skill |
+| Add a banner | `docs/images/<skill-name>/banner.png`: a painting in the same style as the others, 3 to 1, without any text, used exactly as it was made |
 | Add a skill | `skills/<skill-name>/` with `SKILL.md`, `README.md`, `LICENSE` and `references/README.md`; `tests/<skill-name>/`; a row in the main README. `tests/every_skill/` tells you what is missing |
 
 ## Checks
@@ -62,6 +63,6 @@ Written by an agent is fine here. Nobody having read it is not.
 ## What isn't accepted
 
 - Ways past a screen lock, an account lock, a carrier lock, or an administrator's rule, and anything that changes an IMEI.
-- Links to leaked programs, paid unlock sellers or unofficial driver packs.
+- Links to leaked programs, paid unlock sellers or unofficial driver packs. A public unlock tool may be named with its own page, the models it is for and the risk, never as a recommendation for all.
 - Private data of any device or person, also in tests.
 - For revive-old-android: scripts that need more than Python's standard library, or that use the network.

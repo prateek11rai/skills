@@ -25,6 +25,18 @@ Android is built for one device at a time, because screen, touch, graphics, radi
 
 On that tablet, 90 % of the finished system's files stayed exactly as LineageOS published them. A build took twenty seconds on a laptop. The usual advice, "you need a Linux server with 200 GB to build Android", was wrong for this job.
 
+| Part | What happens to it | Compiled? |
+|---|---|---|
+| Android: the system and its apps | A finished build is unpacked, changed, packed again | No |
+| Closed driver files | Put in as they are; a few get a small, noted patch | No |
+| Kernel, from a sibling | Built from source with this device's drivers and values | Yes, in minutes |
+| Kernel, when the device's own can stay | Used as it is, or only its start-up files are changed | No |
+| Small helper libraries | A few dozen lines each, between old driver files and new Android | Yes, in seconds |
+
+So call the result what it is: a **port of a finished system**, not a ROM built from source. Say it on the front page of the repository too, with the name of the build it started from.
+
+When would compiling all of Android be right? For an official build in a project such as LineageOS, or a change deep in Android that can't be made in a finished file. Both are other projects, with a big computer and weeks of work. This skill doesn't lead there. If a port seems to need it, look for another finished build first.
+
 ## What you need before starting
 
 | Thing | Where it came from in the example |

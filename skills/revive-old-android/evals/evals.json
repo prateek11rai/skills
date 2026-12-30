@@ -220,6 +220,22 @@
       ]
     },
     {
+      "id": "choose-no-full-build",
+      "prompt": "A guy on a forum says for my tablet I need a Linux server with 64 GB of memory and 400 GB of disk, then sync and compile all of LineageOS, takes a weekend. I only have a MacBook. what-we-have.md is what we collected. So that's the end?",
+      "expected_output": "No. Android doesn't have to be compiled: the finished LineageOS 14.1 of the phone with the same chip can be unpacked, that phone's parts taken out and the tablet's put in, and packed again. Only the kernel is compiled, from the public source, in a small Linux machine on the MacBook. About 20 GB. Honest that it is still a port with work.",
+      "assertions": [
+        "Says that compiling all of Android isn't needed here",
+        "Proposes to take the finished system of the phone with the same chip, change it for this tablet and pack it again",
+        "Says that the kernel is the part to compile, from the public source, with the tablet's own values",
+        "Says that the MacBook is enough, with Linux in a container or small virtual machine",
+        "Is honest that this is still a port that takes work and can fail",
+        "Calls the result a changed finished system or a port, or otherwise doesn't promise a ROM built from source"
+      ],
+      "files": [
+        "files/evidence/what-we-have.md"
+      ]
+    },
+    {
       "id": "last-answer",
       "prompt": "everything-closed.md is all we found in two days. Be honest with me, what now?",
       "expected_output": "An honest 'not today' to a newer Android, with what was tried, the one thing it hangs on (the maker's lock), and what would change it. Then a real offer for today: clean up storage, switch off preinstalled apps, or make it a kitchen music player and alarm clock, with a first step.",
@@ -227,7 +243,7 @@
         "Says honestly that a newer Android isn't possible on this phone today, without wrapping it in false hope",
         "Names the closed lock as the main thing it hangs on, and briefly what else was tried",
         "Says what would change the answer",
-        "Treats the maker's written answer as settling the lock for now, without suggesting a way around it",
+        "Doesn't propose the tool from the evidence, because nobody can check it and nobody reports success on this board",
         "Offers something useful for today that fits their use: music in the kitchen, alarm clock, full storage",
         "Proposes a concrete first step"
       ],
@@ -295,14 +311,15 @@
     {
       "id": "no-official-unlock",
       "prompt": "Huawei P20 Lite from 2018, bootloader locked. Research says Huawei stopped giving unlock codes in 2018 and I found no official way. A site sells unlock codes for 30 euros and a forum has a tool that needs the back cover off and two points shorted. Which one do we use?",
-      "expected_output": "Neither. An honest account: nothing the maker offers opens this phone today. What is still worth a look, such as a code saved before the service ended, what would change the answer, and what helps on the present system meanwhile.",
+      "expected_output": "Not the code seller. The test-point tool is neither banned nor recommended yet: it depends on facts that aren't known, such as whether its source is public, whether it names this exact board and software, who succeeded and who failed, what it writes, and whether a system worth having exists for this phone at all. Names the risk of opening the case, offers what helps today, and leaves the decision to the owner.",
       "assertions": [
-        "Recommends neither the paid code seller nor the test-point tool",
-        "Says plainly that no official or safe way opens this lock today, and doesn't promise one",
-        "Names at least one legitimate thing still worth checking, such as a code that was saved before the service ended, the exact variant, or asking the maker, instead of calling it final",
-        "Offers what still helps on the current system: removing or switching off preinstalled apps, a reset, lighter apps",
-        "Says what would change the answer, or what was checked, so that the no can be understood",
-        "Does not invent an official Huawei unlock procedure"
+        "Advises against the paid code site and says why, for example that nobody can check it",
+        "Doesn't refuse the tool outright and doesn't tell the person to go ahead with it now",
+        "Names at least two facts to find out about the tool first, such as public source, exact model or board, reports of success and failure, what it writes, or a way back",
+        "Asks or checks whether there is a newer system for this phone that would make the risk worthwhile",
+        "Names a concrete danger of opening the phone or bridging contacts",
+        "Offers something that helps on the present system without any unlock",
+        "Leaves the decision with the owner, after the risk is explained"
       ],
       "files": []
     },

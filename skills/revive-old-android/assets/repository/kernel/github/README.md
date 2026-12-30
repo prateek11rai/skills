@@ -4,6 +4,8 @@
 
 The kernel for Android {{ANDROID}} on board `{{BOARD}}`, chip {{CHIP}}. The system around it is in [{{DEVICE_REPO}}](../../../../{{DEVICE_REPO}}).
 
+This is the one part of the port that is compiled from source; the Android around it is a finished build, unpacked and changed.
+
 TODO: which version, which device's kernel it started from, and where the missing drivers came from.
 
 > [!WARNING]

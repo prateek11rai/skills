@@ -11,7 +11,7 @@ Read this before anything goes online. Where repositories live and how they begi
 ## What a good device repository has
 
 - **this skill named in the first line of the front page,** in the device and the kernel repository, with its link and the install command. Someone who finds the port then knows how it was made, and that their own old device can have the same;
-- a front page that says what it is, for which exact model, what works, and how to install, in words for owners, not developers. It warns before the install steps: only this model, everything is erased, something can go wrong;
+- a front page that says what it is, for which exact model, what works, and how to install, in words for owners, not developers. It says that Android was not built from source: which finished build was unpacked, changed and packed again, and that the kernel was compiled, if it was. It warns before the install steps: only this model, everything is erased, something can go wrong;
 - `revival.json`, the card that lets others find and compare it;
 - one page each for: how it is made, hardware, status, installing, building, development traps;
 - a guide for coding agents: what can't be undone first, then the checks, then where things go;

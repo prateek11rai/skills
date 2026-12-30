@@ -3,7 +3,7 @@ name: revive-old-android
 description: >-
   Guides a person, step by step and in plain words, through making an old Android phone or tablet
   usable again: sets up adb on Mac, Linux or Windows, gets USB debugging on, reads the device
-  without changing it, makes a checked copy of its firmware, opens the bootloader the official way,
+  without changing it, makes a checked copy of its firmware, opens the bootloader,
   recommends the custom ROM that fits its chip and explains why, or ports one, reading the maker's
   kernel when no source exists, finds out why a new system doesn't start, tests it, and offers a
   lighter build. Use this skill whenever
@@ -151,14 +151,14 @@ Prove on the current system that you can restart into each mode and back without
 
 ### 9. Unlock
 
-Only if the route needs it, only the maker's official way, only after the backup. It erases the device and needs one key press from the person. Have the next step ready, so that the maker's Android doesn't start again with debugging off.
+Only if the route needs it, and only after the backup. The maker's official way comes first. Without one, work through `references/protect/when-the-lock-is-closed.md`; an unofficial tool is neither banned nor trusted, but weighed (`references/protect/weighing-an-unofficial-way.md`), and the person decides. It erases the device and needs one key press from the person. Have the next step ready, so that the maker's Android doesn't start again with debugging off.
 
 ### 10. Install or port
 
-For a ready system, the project's own install page is the instruction; follow it exactly. For a port, `references/port/porting.md` is the method. On the way:
+For a ready system, the project's own install page is the instruction; follow it exactly. For a port, `references/port/porting.md` is the method: a finished Android is unpacked, changed and packed again. **Never set out to compile Android.** Only the kernel may need compiling, and not in every port. On the way:
 
 - No source for this device: `references/port/reading-a-kernel.md`.
-- Something to compile: `references/port/build-environment.md`.
+- A kernel to compile: `references/port/build-environment.md`.
 - A part to bring to work, or a value to compare: `references/port/hardware-checks.md`.
 - A start that failed: get the log and read `references/port/failed-starts.md` before trying again.
 
