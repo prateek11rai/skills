@@ -50,7 +50,7 @@ Keep the chip names you find here: touch, sensors, cameras, radio. They are the 
 | `ro.build.tags` is `test-keys` on the maker's own build | The maker signed the system with the public test keys from Android's source. On Android 4.x that opens a way to copy the storage without root: an app signed with the same public keys may run as the `system` user. See `references/protect/backup.md` |
 | `ro.build.type` is `userdebug` or `eng` | `adb root` may simply work. Try it before anything more complicated |
 | A `su` program exists | Already rooted. Partitions can be copied directly |
-| `ro.treble.enabled` is `true` | The maker's driver files are kept apart from the system, so a generic system image may run without a port. Usual on devices that came with Android 8 or newer; a few got it by an update, so it doesn't prove their first version (`ro.product.first_api_level` does: 26 is Android 8). See `references/choose/routes.md` |
+| `ro.treble.enabled` is `true` | The maker's driver files are kept apart from the system, so a generic system image may run without a port. `ro.product.first_api_level` tells the Android it came with: 28 (Android 9) or more is Google's condition for generic images; 26 and 27, or Treble by an update, are worth a test. See `references/choose/routes.md` |
 | `ro.boot.verifiedbootstate` is `green`, `ro.boot.flash.locked` is `1` | Bootloader locked. `orange` or `0`: unlocked |
 | None of the lock properties exist | Usual on devices from before 2015. It says nothing; many of them have no lock at all. Ask the bootloader itself, see `references/protect/bootloader.md` |
 | `ro.oem_unlock_supported` is `1` | Developer options has an "OEM unlocking" switch. Turn it on in the hands-on window |

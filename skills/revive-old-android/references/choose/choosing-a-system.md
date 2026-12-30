@@ -43,7 +43,7 @@ Counted from the 814 device pages in LineageOS's wiki. "Reached" is the best dev
 | 1 GB | Android 11 and 12 |
 | 2 GB | Android 13 |
 
-These are the least, not comfort. Google published no number of this kind for later versions; press reports name 2 to 4 GB. A processor that is 32-bit only ends at Android 15, because Android 16 needs a 64-bit kernel. Some cheap phones have a 64-bit processor with 32-bit software; the report's `kernel_bits` tells.
+These are the least, not comfort. Google published no number of this kind for later versions; press reports name 2 to 4 GB. The legal floor in Google's compatibility rules is lower still and no guide to comfort. A processor that is 32-bit only ends at Android 15, because Android 16 needs a 64-bit kernel. Some cheap phones have a 64-bit processor with 32-bit software; the report's `kernel_bits` tells.
 
 ## Why the kernel decides
 
@@ -77,7 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/LineageOS/hudson/main/lineage-build
 | **crDroid**, **Evolution X**, **PixelOS** | Popular phones, 100 to 150 each | crdroid.net, evolution-x.org, pixelos.net | One volunteer for each device. Look at the date of the last build |
 | **LineageOS for microG** | As LineageOS, and keeps the last build of dropped devices | lineage.microg.org | A build round takes weeks |
 | **Unofficial LineageOS** | Old and rare devices | XDA, 4PDA, GitHub, `references/research/what-exists.md` | The main hope for devices from before 2016. Judge the author and the thread |
-| **Generic system image** | Devices with `ro.treble.enabled` = `true`: Android 8 or newer from the start, most reliable from 9 | TrebleDroid's wiki list | Second to a system made for the exact device, ahead of any port: `references/choose/routes.md` |
+| **Generic system image** | Devices that came with Android 9 or newer. With 8, or updated to 9: worth a test | TrebleDroid's wiki list | Second to a system made for the exact device, ahead of any port: `references/choose/routes.md` |
 | **Nura** (postmarketOS until September 2026) | About 190, some from 2009 to 2015 | nura.eco/install | Linux, not Android: no Android apps by itself. The project says it isn't ready for everyone |
 | **Ubuntu Touch** | About 110 | devices.ubuntu-touch.io | Linux with its own apps |
 | **Sailfish OS** | Some Sony Xperia, Jolla | docs.sailfishos.org | Partly closed, paid licence for some features |
@@ -101,7 +101,7 @@ Also look for ports made with this skill, `references/finish/repositories.md` sa
 
 **A must that no system meets,** such as contactless payment: say so in the first sentence, and recommend the maker's own system as long as it still gets updates. No change is a full answer. Name the custom system that comes closest, for the day the maker's updates end or the must goes away.
 
-**Google's store on a system built by hand** may refuse with "device isn't certified". Google lets owners register their own device for that, at google.com/android/uncertified, for free. It opens the store, not the bank apps. Without Google's apps, F-Droid and Aurora Store are the usual ways.
+**Google's store on a system built by hand** may refuse with "device isn't certified". Google has a page where owners register their own device after signing in, google.com/android/uncertified. What it asks for at the moment is only visible there. It opens the store, not the bank apps. Without Google's apps, F-Droid and Aurora Store are the usual ways.
 
 Offer one, with the reason, and name the second best. If a project says a device's bootloader can be locked again with its system, that is worth having; never lock it again otherwise, because a locked bootloader with a foreign system can leave the device unable to start.
 

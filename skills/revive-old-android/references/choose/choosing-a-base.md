@@ -95,7 +95,7 @@ Often forgotten, and sometimes the shortest way. The maker's kernel already runs
 - the kernel has what that Android asks for: `python3 scripts/kernel_facts.py boot.img` lists the settings it lacks, if the kernel carries them;
 - driver files exist that work with this kernel version: the device's own, or a sibling's with the same kernel version.
 
-A device that came with Android 8 or newer is built for exactly this: a generic system image on the maker's kernel and drivers. On older ones expect one to three Android versions, small libraries between old driver files and new Android, and no fixes for the kernel. Say that last part to the person.
+A device that came with Android 9 or newer is built for exactly this: a generic system image on the maker's kernel and drivers. On older ones expect one to three Android versions, small libraries between old driver files and new Android, and no fixes for the kernel. Say that last part to the person.
 
 ## Tempting and wrong
 

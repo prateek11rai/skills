@@ -21,12 +21,12 @@ Go through this list in order, one item per message, or a few together when the 
 |---|---|---|---|
 | 1 | Looks at the battery: nothing bulging; charge above half | Safety; long steps follow | `adb shell dumpsys battery`, once adb works |
 | 2 | Unlocks the screen, turns on Developer options and USB debugging | The cable connection | `doctor.py --wait 300` keeps looking for five minutes, so you needn't ask them to say when. It only helps when they can read your message while it runs; otherwise ask for a "done" |
-| 3 | Answers "Allow USB debugging?" with **Always allow from this computer** ticked, then Allow | So the question never comes again | `adb devices` says `device` |
+| 3 | Answers "Allow USB debugging?" with **Always allow from this computer** ticked, then Allow | So the question doesn't come back at every connection | `adb devices` says `device` |
 | 4 | In Developer options, turns on **OEM unlocking** if that switch exists | Needed for a later unlock; it erases nothing by itself. See below | `adb shell getprop sys.oem_unlock_allowed` |
 | 5 | In Developer options, turns on **Stay awake** | The screen stays on while charging, so nothing locks mid-step | |
 | 6 | Sets the screen lock to None or Swipe, for the duration | A locked screen hides questions and blocks some commands | |
 | 7 | Says whether a memory card and a SIM are in it, and takes out what they want to keep safe | Cards can be erased or confused with internal storage | |
-| 8 | Removes their Google account and the maker's account: Settings > Accounts | After a reset, a device still tied to an account asks for that account before it can be used again | Ask them to confirm |
+| 8 | Removes their Google account and the maker's account: Settings > Accounts | After a reset, a device still tied to an account asks for its old screen lock or that account before it can be used again. Have them check that they know the password before removing it | Ask them to confirm |
 | 9 | Chooses "File transfer" if the device asks what USB is for | Some devices hide adb otherwise | |
 | 10 | Leaves the device plugged in, directly at the computer, lying flat with the back camera down | Camera tests then see the table | |
 
@@ -75,16 +75,16 @@ Makers move these between versions. If a path doesn't match, ask the person to r
 With debugging on and the cable in, the device asks: "Allow USB debugging?" and shows the computer's key fingerprint.
 
 - The screen must be unlocked, or the question doesn't appear.
-- **Always allow from this computer** has to be ticked. Without it the question returns after every restart, at moments when nobody is looking at the device.
+- **Always allow from this computer** has to be ticked. Without it the question returns after every restart, at moments when nobody is looking at the device. Android 11 and newer may still forget a computer it hasn't seen for seven days; during a long job, connect at least that often, or turn off the timeout in Developer options if the switch is there.
 - If it never appears: unplug and replug, or switch USB debugging off and on. "Revoke USB debugging authorisations" in Developer options clears old answers and makes it ask again.
 - `adb devices` changes from `unauthorized` to `device`.
 
 ## OEM unlocking
 
-A switch in Developer options on devices from about 2015 on (`ro.oem_unlock_supported` is `1`).
+A switch in Developer options on many devices from about 2015 on (`ro.oem_unlock_supported` is `1`).
 
 - It does not unlock anything and erases nothing. It only permits a later unlock command from the bootloader.
-- It may be greyed out until the device has been online once, so let it join Wi-Fi first.
+- It may be greyed out until the device has been online once, so let it join Wi-Fi first. Still grey? On Google's devices, typing `*#*#2432546#*#*` in the dialer makes it check in, without a SIM.
 - Greyed out for good usually means a carrier model whose lock can't be opened.
 - Some makers start a waiting period here that can last days. Find out in `references/protect/bootloader.md` before promising a date.
 - Older devices have no such switch. That says nothing about their lock.

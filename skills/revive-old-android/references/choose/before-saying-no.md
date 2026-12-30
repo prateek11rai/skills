@@ -21,7 +21,7 @@ Climb it from the top and take the first step that holds. Write each step into `
 |---|---|---|---|
 | 1 | A ready system for the exact model | A build matches board and hardware version | Every list in `references/research/what-exists.md` was looked up by model, code name **and** board name |
 | 2 | The same hardware under another name | A rebadged model, or another brand from the same factory, has a build or firmware | Board name, factory's build machine and firmware project name were searched |
-| 3 | A generic system image | It came with Android 8 or newer, and unlocks | It is older, or its maker allows no unlock |
+| 3 | A generic system image | It came with Android 9 or newer, and unlocks. With Android 8, or Treble by an update, it is worth a test | `ro.treble.enabled` isn't `true`, or its maker allows no unlock |
 | 4 | A port from a device with the same chip | A sibling runs something newer, with driver files | No relative of the chip has anything newer (`references/research/which-chip.md`) |
 | 5 | A port from the chip maker's own kit | The chip's maker, or a maker of small computers with the chip, published one | The chip's page names none and a search found none |
 | 6 | A newer Android on **this device's own kernel** | The kernel starts on it already, so screen and touch work. Only Android changes, by one to three versions as a rule | The kernel lacks what that Android needs and can't be extended |

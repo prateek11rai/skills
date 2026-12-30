@@ -16,7 +16,7 @@ Read this when the device report and the research are done. Pick the best route 
 | # | Route | When | Work | Risk |
 |---|---|---|---|---|
 | 1 | **A ready system** | A project, a well-used forum build, or a port someone published exists for this exact model and hardware version | Hours | Low, if their guide is followed exactly |
-| 2 | **A generic system image** | `ro.treble.enabled` is `true` (as a rule it came with Android 8 or newer) and it can be unlocked | Hours to a day | Low to medium; some parts may not work |
+| 2 | **A generic system image** | It came with Android 9 or newer and can be unlocked. With Android 8, or `ro.treble.enabled` = `true` by an update, it may work | Hours to a day | Low to medium; some parts may not work |
 | 3 | **A port** | Nothing fits this model, but something fits its chip: a sibling, the chip maker's own kit, or this device's own kernel under a newer Android | Days to weeks, many sessions | Medium; it can end without a result |
 | 4 | **Linux instead of Android** | The chip runs on the standard Linux kernel, and the person's use needs no Android apps | Hours to days | Low to medium |
 | 5 | **The present system, made pleasant** | What the person wants already works on it, or nearly; or they don't want the risk or the time; or everything above is closed | An hour | None to low |
@@ -65,7 +65,9 @@ Old builds that a project no longer hosts are in archives (`references/research/
 
 ## Route 2: a generic system image
 
-Devices that shipped with Android 8 or newer, and a few that got it by an update, keep the hardware's files in their own partition and can start a generic Android on top of them. The maker's kernel and driver files stay; only the system changes.
+Devices that shipped with Android 9 or newer have to keep the hardware's files in their own partition and can start a generic Android on top of them. The maker's kernel and driver files stay; only the system changes. Devices from Android 8, and those that got Treble by an update, are built the same way but nobody had to test them: try, don't promise.
+
+Google makes its own generic images for testing apps, and warns that a failed attempt can leave a device that doesn't start and that they can't roll back by themselves. So this route starts only with the original `system` and `vbmeta` in the backup and the way back rehearsed.
 
 - Find out what the device needs: its architecture (`arm`, `arm64`, or 64-bit hardware with 32-bit Android), and whether it has A/B slots.
 - Good starting points are the project wikis for generic images, such as TrebleDroid's.

@@ -22,7 +22,7 @@ Many devices from before 2015, and most no-name ones, have no such lock at all.
 | In Android | `getprop ro.boot.verifiedbootstate`: `green` or `yellow` is locked, `orange` unlocked. `getprop ro.boot.flash.locked`: `1` locked, `0` unlocked | Only on devices from about 2015 on. Missing properties say nothing |
 | In Android | `getprop ro.oem_unlock_supported`, `getprop sys.oem_unlock_allowed` | Whether the "OEM unlocking" switch exists and is on |
 | In the bootloader | `fastboot getvar unlocked`, `fastboot flashing get_unlock_ability` (`1`: an unlock would be accepted) | The answer that counts. Reach it with `adb reboot bootloader`, leave with `fastboot reboot` |
-| In the bootloader, older devices | `fastboot getvar all`, `fastboot oem device-info` | Each maker has its own words; read all of it |
+| In the bootloader, older devices | `fastboot getvar all`, `fastboot oem device-info` | Not standard commands: each maker has its own words, or none; read all of it |
 | Samsung | The download mode screen names the lock and the Knox state | Samsung has no fastboot |
 | Sony | The service menu shows "Bootloader unlock allowed: Yes" or "No" | "No" is final for that unit |
 | MediaTek no-name devices | The chip's service mode reports whether secure boot is on at all | See `references/research/which-chip.md` |
@@ -35,7 +35,7 @@ An old bootloader can be odd: few commands, an unusual USB number, trouble with 
 
 ## What each maker allows
 
-Only official ways. "Yes" means the maker offers a way today for at least some models.
+Only official ways, as of December 2026. "Yes" means the maker offers a way today for at least some models. Read on the maker's own pages: Google, Sony, LG, HTC, Lenovo, Fairphone. The other rows rest on LineageOS's pages, the community list below and press reports, because the maker says nothing or its page couldn't be opened. Check those again before telling the person yes or no.
 
 | Maker | Today | How | Waiting, accounts |
 |---|---|---|---|
@@ -44,16 +44,16 @@ Only official ways. "Yes" means the maker offers a way today for at least some m
 | Xiaomi, Redmi, Poco | Depends on region and software | Bind the device to a Xiaomi account in Developer options > Mi Unlock status, then Xiaomi's Mi Unlock program on Windows | Days of waiting, an account of some age, a SIM, and a limit of devices per year. Stricter under HyperOS and in China |
 | Huawei, Honor | No. Huawei stopped giving out codes in 2018 | | |
 | Sony Xperia | Depends on model and carrier | A code from Sony's developer site for the IMEI, then `fastboot oem unlock CODE` | |
-| Motorola | Depends on model and carrier | A code from Motorola's site, with a Motorola account | Some newer models must be online for days first |
+| Motorola | Depends on model and carrier | A code from Motorola's site, with a Motorola account | Some newer models must be online for days first; for one of 2026 the press reports a seven-day wait and no code at all |
 | LG | No. LG's developer service ended on 31 December 2021 | | |
-| HTC | HTC's unlock site announced its closing for 31 December 2026. Treat it as gone | | |
-| OnePlus | Depends. Global models: `fastboot oem unlock` after the switch. China: an application with waiting time | | |
+| HTC | Not from 2027 on. HTC says its unlock site ends on 31 December 2026 | A code fetched before that date belongs to one device; look for a saved one | |
+| OnePlus | Depends. Global models: `fastboot oem unlock` after the switch. China: an application. Press reports for newer software name an ID check, days of review and a yearly limit | | |
 | Asus | No. The unlock program's servers have been offline since 2023 | | |
 | Lenovo | Depends on model | An application on Lenovo's site with IMEI and serial number | Account, yearly limit |
 | Nokia (HMD) | No, for most models | | |
 | Oppo, Realme, Vivo | Mostly no. Realme has an application app for some models | | Quotas |
 | Amazon Fire | No official way | | |
-| Fairphone | Yes | A switch, or a code from Fairphone's site | |
+| Fairphone | Yes | A switch in Developer options, which checks online; on older software a code from Fairphone's site | Online once |
 | No-name devices with MediaTek or Allwinner chips | Usually yes, or there is no lock | `fastboot flashing unlock`, older: `fastboot oem unlock` | |
 | No-name devices with Unisoc chips | Usually no | | |
 
@@ -74,7 +74,7 @@ Then:
 
 1. `adb reboot bootloader`.
 2. The unlock command for this maker.
-3. The device shows a question. **This is the one press that can't be done over the cable**: the person chooses "unlock" with the volume keys and confirms with the power key. Tell them exactly which keys, before the screen appears.
+3. The device shows a question. **This is the one press that can't be done over the cable**: the person chooses "unlock" with the volume keys and confirms with the power key. Tell them exactly which keys, before the screen appears: on standard devices "Don't unlock" is selected first, and after 30 seconds without a key the question goes away and the command fails. Nothing is lost then; send it again.
 4. The device erases itself.
 
 After:
@@ -93,9 +93,9 @@ Say these before, not after:
 |---|---|
 | Everything on the device is erased | Everyone |
 | A warning screen at every start | Devices from about 2015 on |
-| The warranty may end | Makers say so; for an old device it has ended anyway |
-| Samsung's Knox bit is set for good the first time unofficial software starts. Samsung's secure folder and payment features never work again on that unit | Samsung |
-| Sony removes keys that some camera and video features need; on models before 2017 for good | Sony |
+| The warranty may end | Most makers say so, Fairphone doesn't in general; for an old device it has ended anyway |
+| Samsung's Knox bit is set for good when a kernel starts that isn't Samsung's. Secure Folder and Samsung's payment service don't work on that unit any more, also after going back | Samsung |
+| Sony removes keys that some camera and video features need, on models before 2017 for good; it may charge for repairs, and sends no more updates | Sony |
 | Some banking, payment and streaming apps refuse to run on an unlocked device | Everyone, depending on the app |
 | The maker's own updates stop | Rarely matters for an old device |
 | A thief could install anything on a lost, unlocked device | Everyone. It is the trade for being allowed to do so oneself |

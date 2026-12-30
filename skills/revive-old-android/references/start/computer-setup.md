@@ -96,13 +96,13 @@ The program is now `tools/platform-tools/adb`, on Windows `adb.exe`. The scripts
 ./platform-tools/adb version
 ```
 
-Google publishes no checksums for these files, so the address itself is the check: take them only from `dl.google.com`, never from a firmware site or a "driver pack". The official page is `developer.android.com/tools/releases/platform-tools`.
+The download page names no checksums. Google's package list, `dl.google.com/android/repository/repository2-3.xml`, has a SHA-1 for each numbered version, not for the `latest` links. In practice the address is the check: take them only from `dl.google.com`, never from a firmware site or a "driver pack". The official page is `developer.android.com/tools/releases/platform-tools`.
 
 Google's Linux zip doesn't run on ARM computers such as a Raspberry Pi. Use the distribution's package there.
 
 ## Windows: drivers
 
-Windows needs a driver before adb can talk to most devices; macOS and Linux need none.
+Windows needs a driver before adb can talk to most devices. macOS needs nothing. Linux needs no driver, but sometimes a permission; see the next section.
 
 - Often Windows fetches one by itself after the device is plugged in with USB debugging on. Wait a minute and look again.
 - Otherwise the maker's own driver is the right one. Google lists the makers' pages at `developer.android.com/studio/run/oem-usb`. For Google's own devices it is the Google USB Driver, `developer.android.com/studio/run/win-usb`. Amazon has its own for Fire tablets.

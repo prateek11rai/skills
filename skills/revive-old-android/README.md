@@ -34,7 +34,7 @@ No system is the default, not even LineageOS. It asks what you need, then looks 
 | What exists | What it does |
 |---|---|
 | A good system made for your exact device | Installs it |
-| Nothing, but your device came with Android 8 or newer | A generic system on the maker's own kernel |
+| Nothing, but your device came with Android 9 or newer | A generic system on the maker's own kernel |
 | Nothing, but a relative has one, or the chip's maker published a kit | A port: their base, your device's screen, touch and battery values |
 | No kernel source at all | Reads the kernel file that is on your device, and takes the values from there |
 | A chip that runs ordinary Linux, and no need for Android apps | Linux |
