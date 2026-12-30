@@ -233,7 +233,7 @@ def notes(props: dict[str, str], family: str, ram_mb: int, abis: list[str], lock
     if su_files:
         found.append(Note("A `su` program exists: " + ", ".join(su_files), "The device looks rooted. copy_partitions.py --su can use it; the device may ask on its screen once."))
     if props.get("ro.treble.enabled") == "true":
-        found.append(Note("The device supports Treble.", "It came with Android 8 or newer; a generic system image may run without a port. See references/choose/routes.md."))
+        found.append(Note("The device supports Treble.", "The maker's driver files are kept apart from the system, so a generic system image may run without a port. See references/choose/routes.md."))
     if lock == "locked":
         found.append(Note("The bootloader is locked.", "A new system needs the maker's official unlock first, which erases the device. See references/protect/bootloader.md."))
     elif lock == "unlocked":

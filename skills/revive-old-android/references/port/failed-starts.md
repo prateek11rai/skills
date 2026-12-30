@@ -1,6 +1,6 @@
 # When a new system doesn't start
 
-Read this after a trial start that failed: a black screen, a logo that never ends, a restart by itself. For a device that failed before any of your work, see `references/start/when-it-doesnt-start.md`.
+Read this when a device fails to start after something new was written to it, a ready system or a trial of your own: a black screen, a logo that never ends, a restart by itself. For a device that failed before any of your work, see `references/start/when-it-doesnt-start.md`.
 
 - [The rule](#the-rule)
 - [First: get the log](#first-get-the-log)

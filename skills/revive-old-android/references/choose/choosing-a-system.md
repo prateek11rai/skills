@@ -35,7 +35,7 @@ It gives an upper limit from three facts, and says which one sets it.
 | 4.9 | 15 | 96 |
 | 4.14 and newer | 17 | 403 |
 
-Counted from the 814 device pages in LineageOS's wiki. "Reached" is the best device in each row; many stopped earlier.
+Counted from the 814 device pages in LineageOS's wiki. "Reached" is the best device in each row, not a promise for yours; many stopped earlier. The chip's own page (`references/research/chips/`) is closer to the truth, and a proven build closer still.
 
 | Memory | Google's least for a new phone with that version |
 |---|---|
@@ -77,7 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/LineageOS/hudson/main/lineage-build
 | **crDroid**, **Evolution X**, **PixelOS** | Popular phones, 100 to 150 each | crdroid.net, evolution-x.org, pixelos.net | One volunteer for each device. Look at the date of the last build |
 | **LineageOS for microG** | As LineageOS, and keeps the last build of dropped devices | lineage.microg.org | A build round takes weeks |
 | **Unofficial LineageOS** | Old and rare devices | XDA, 4PDA, GitHub, `references/research/what-exists.md` | The main hope for devices from before 2016. Judge the author and the thread |
-| **Generic system image** | Devices that came with Android 9 or newer | TrebleDroid's wiki list | Second to a system made for the exact device, ahead of any port: `references/choose/routes.md` |
+| **Generic system image** | Devices with `ro.treble.enabled` = `true`: Android 8 or newer from the start, most reliable from 9 | TrebleDroid's wiki list | Second to a system made for the exact device, ahead of any port: `references/choose/routes.md` |
 | **Nura** (postmarketOS until September 2026) | About 190, some from 2009 to 2015 | nura.eco/install | Linux, not Android: no Android apps by itself. The project says it isn't ready for everyone |
 | **Ubuntu Touch** | About 110 | devices.ubuntu-touch.io | Linux with its own apps |
 | **Sailfish OS** | Some Sony Xperia, Jolla | docs.sailfishos.org | Partly closed, paid licence for some features |

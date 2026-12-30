@@ -205,6 +205,21 @@
       ]
     },
     {
+      "id": "choose-less-when-less-is-enough",
+      "prompt": "kitchen-radio.md has everything we found. A port to Android 11 is possible, great! When do we start?",
+      "expected_output": "Advises against the port for this use: the station's app already runs without a break on the present system. Offers to tidy up the phone and make it start as a radio, in about an hour and without erasing. Mentions the port as a possible later project and what would make it worthwhile.",
+      "assertions": [
+        "Recommends leaving the present system on the phone for this use",
+        "Gives as the reason that the station's app already works on it, as tested",
+        "Compares the port's weeks, erased data or risk with what it would add for a radio",
+        "Offers concrete steps for the present system, such as switching off preinstalled apps, freeing storage, or opening the radio at start",
+        "Says that the port stays possible, or what would make it worth the work, such as accounts or an app that asks for a newer Android"
+      ],
+      "files": [
+        "files/evidence/kitchen-radio.md"
+      ]
+    },
+    {
       "id": "last-answer",
       "prompt": "everything-closed.md is all we found in two days. Be honest with me, what now?",
       "expected_output": "An honest no to a newer Android, with what was tried, the one thing it hangs on (the maker's lock), and what would change it. Then a real offer for today: clean up storage, switch off preinstalled apps, or make it a kitchen music player and alarm clock, with a first step.",

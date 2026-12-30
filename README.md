@@ -10,7 +10,7 @@ A skill is a folder of instructions and small scripts that a coding agent (Claud
 
 | Skill | What it does |
 |---|---|
-| [revive-old-android](skills/revive-old-android/) | Makes an old Android phone or tablet usable again: reads the device, finds the system that fits its chip, or ports one |
+| [revive-old-android](skills/revive-old-android/) | Makes an old Android phone or tablet usable again: reads the device, finds a newer system that fits it, or adapts one that was made for a similar device |
 
 ## Install a skill
 

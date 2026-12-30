@@ -1,6 +1,6 @@
 # When the device doesn't start
 
-Read this when the person's device shows a black screen, a menu with small text, or a logo that never ends, before any of your own work. Such a device often still holds things they need, so the order here is: safe, harmless, then stop and think.
+Read this when the person's device shows a black screen, a menu with small text, or a logo that never ends, before any of your own work. If it went black after you wrote something to it, this is the wrong page: `references/port/failed-starts.md`. Such a device often still holds things they need, so the order here is: safe, harmless, then stop and think.
 
 - [First, in every case](#first-in-every-case)
 - [Black screen](#black-screen)

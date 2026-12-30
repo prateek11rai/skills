@@ -16,10 +16,10 @@ Read this when the device report and the research are done. Pick the best route 
 | # | Route | When | Work | Risk |
 |---|---|---|---|---|
 | 1 | **A ready system** | A project, a well-used forum build, or a port someone published exists for this exact model and hardware version | Hours | Low, if their guide is followed exactly |
-| 2 | **A generic system image** | The device came with Android 8 or newer (`ro.treble.enabled` is `true`) and can be unlocked | Hours to a day | Low to medium; some parts may not work |
+| 2 | **A generic system image** | `ro.treble.enabled` is `true` (as a rule it came with Android 8 or newer) and it can be unlocked | Hours to a day | Low to medium; some parts may not work |
 | 3 | **A port** | Nothing fits this model, but something fits its chip: a sibling, the chip maker's own kit, or this device's own kernel under a newer Android | Days to weeks, many sessions | Medium; it can end without a result |
 | 4 | **Linux instead of Android** | The chip runs on the standard Linux kernel, and the person's use needs no Android apps | Hours to days | Low to medium |
-| 5 | **The present system, made pleasant** | Everything above is closed, or the person doesn't want the risk or the time | An hour | None to low |
+| 5 | **The present system, made pleasant** | What the person wants already works on it, or nearly; or they don't want the risk or the time; or everything above is closed | An hour | None to low |
 
 Routes 1 to 4 need the backup first, always. Route 5 needs it only if anything is written outside normal settings.
 
@@ -27,10 +27,14 @@ There is no route called "impossible". Before you say that word, read `reference
 
 ## How to choose
 
-First the stop signs at the end of this page. Then go down these questions; the first "yes" is the route to recommend.
+First the stop signs at the end of this page. Then ask **what the device is for**, before looking at any system: a wish like "radio in the kitchen" decides more than the chip does.
+
+**Does it do that today, or with one app and an hour of tidying up?** Then recommend route 5, even when the others are open. Test the one app first. Say in a sentence what a newer system would add, and that it stays possible later. A port of many weeks for a kitchen radio is work for you, not help for them. This doesn't hold when they will sign in to accounts, bank or shop on it: an Android without fixes is the wrong place for that.
+
+Otherwise go down these questions; the first "yes" is the route to recommend.
 
 1. Does a build exist for the exact model, and do the board and chips in its thread match the device report? Route 1. That includes a port someone published (`references/finish/repositories.md`).
-2. Did it come with Android 8 or newer, and does its maker allow the unlock? Route 2.
+2. Is `ro.treble.enabled` `true`, and does its maker allow the unlock? Route 2.
 3. Did someone port a nearly matching device, or does a relative of the chip run something newer, or did the chip's maker publish a kit, or could this device's own kernel carry a newer Android? Route 3, if the person wants to spend the time. `references/choose/choosing-a-base.md` picks the parts.
 4. Does the standard Linux kernel cover the chip, and is the use a reader, a clock, a music box, a small server? Route 4.
 5. Otherwise route 5.
@@ -61,7 +65,7 @@ Old builds that a project no longer hosts are in archives (`references/research/
 
 ## Route 2: a generic system image
 
-Devices that shipped with Android 8 or newer keep the hardware's files in their own partition and can start a generic Android on top of them. The maker's kernel and driver files stay; only the system changes.
+Devices that shipped with Android 8 or newer, and a few that got it by an update, keep the hardware's files in their own partition and can start a generic Android on top of them. The maker's kernel and driver files stay; only the system changes.
 
 - Find out what the device needs: its architecture (`arm`, `arm64`, or 64-bit hardware with 32-bit Android), and whether it has A/B slots.
 - Good starting points are the project wikis for generic images, such as TrebleDroid's.

@@ -31,7 +31,7 @@ MediaTek publishes no source tree of its own. What comes closest, best first:
 | MT6572 | MT8312C in some tablets: check the board, not the name |
 | MT6592 | MT8392 |
 | MT6735 | MT6735M, MT6735P, MT6737, MT8735 |
-| MT6580 | On its own; many phones share one board design |
+| MT6580 | No sister chips. But hundreds of phones have it, many on one board design: another MT6580 phone with a public kernel is the base to look for |
 
 A port for one is the natural base for the others. Confirm with the kernel's own chip name (`/proc/cpuinfo`, `ro.board.platform`) before relying on a row.
 

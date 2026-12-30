@@ -8,8 +8,10 @@ Counted from LineageOS's 814 device pages on 2026-12-30: the best device of each
 
 | Chip | Newest official Android | Kernel |
 |---|---|---|
-| MSM8960, MSM8930, MSM8926, APQ8064 (2012 to 2014) | 7.1 to 8.1; APQ8064T and MSM8960T 11 | 3.4 |
-| MSM8226, MSM8974 (Snapdragon 400, 800, 801) | 11 | 3.4 |
+| MSM8960, APQ8064 (S4 Plus, S4 Pro) | 8.1; APQ8064T and MSM8960T 11 | 3.4 |
+| MSM8226 (Snapdragon 400 without LTE) | 11 | 3.4 |
+| MSM8926, MSM8928 (Snapdragon 400 with LTE), MSM8930 (also sold as 400) | 7.1 | 3.4 |
+| MSM8974 (800, 801) | 11 | 3.4 |
 | MSM8916, MSM8939 (Snapdragon 410, 615) | 10 | 3.10 |
 | MSM8952 (617) | 8.1 | 3.10 |
 | MSM8956, MSM8976, MSM8992 (650, 652, 808) | 11 | 3.10 |
@@ -20,6 +22,8 @@ Counted from LineageOS's 814 device pages on 2026-12-30: the best device of each
 | SDM630, SDM636 (630, 636) | 17 | **4.19**, from Sony; others stay on 4.4 and end at 15 |
 | SDM845 (845) | 15 | 4.9 |
 | SM6115 and newer | 17 | 4.14 and newer |
+
+**"Snapdragon 400" is four chips.** Go by the number in `ro.board.platform` or on the wiki page, never by the name on the box. MSM8926 is an MSM8226 with LTE: its devices stopped at 7.1 because nobody went on, not because the chip can't. The MSM8226 devices on 11 are the siblings to look at.
 
 The bold rows are the lesson: **the same chip gets further on a sibling's newer kernel.** Before accepting a limit, look whether a sibling of the chip has one.
 

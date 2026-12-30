@@ -1,6 +1,6 @@
 # Map of the references
 
-Every page, and when to open it. Open one when its line fits what is in front of you, not before. Paths start at the skill's folder.
+Every page, and when to open it. Open one when its line fits what is in front of you, not before. Every path is written from the skill's folder, here and on every page.
 
 `SKILL.md` names the first page for each stage. This map has the rest.
 

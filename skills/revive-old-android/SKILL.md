@@ -72,7 +72,7 @@ A first session often ends after stage 6 or 7, with a report and a decision. Tha
 
 ### 1. Meet
 
-Ask the three questions from `references/start/talking-to-the-person.md`: is it yours and can you unlock it, is anything on it you still need, is anything bulging. A swollen battery, a device that isn't theirs, or one managed by an employer ends the job here. If it doesn't start, or shows only a menu or a logo, read `references/start/when-it-doesnt-start.md` first. If they bring a file to install, `references/protect/installing-safely.md` says how to check it. Tell them roughly how long things take and that you need them at the device only at the beginning.
+Ask the three questions from `references/start/talking-to-the-person.md`: is it yours and can you unlock it, is anything on it you still need, is anything bulging. A swollen battery, a device that isn't theirs, or one managed by an employer ends the job here. If it came to you not starting, or shows only a menu or a logo, read `references/start/when-it-doesnt-start.md` first; if it stops starting after a write of yours, `references/port/failed-starts.md`. If they bring a file to install, `references/protect/installing-safely.md` says how to check it. Tell them roughly how long things take and that you need them at the device only at the beginning.
 
 ### 2. Computer
 
@@ -116,7 +116,7 @@ python3 scripts/kernel_facts.py boot.img
 
 This is where the person needs you most: they can't judge any of it, so give a recommendation, not a menu.
 
-1. Pick the route with `references/choose/routes.md`.
+1. Ask what the device is for, if you don't know yet, and pick the route with `references/choose/routes.md`. If it does that job already, leaving the system alone is the best answer.
 2. How new, and which system: `references/choose/choosing-a-system.md`. LineageOS is one entry in that list, not the default. This gives the upper limit and the reason for it:
 
 ```sh
@@ -137,7 +137,7 @@ Give the warning from `references/start/talking-to-the-person.md` and wait for a
 python3 scripts/copy_partitions.py --serial SERIAL --out DEVICE_FOLDER/1-original --list
 ```
 
-`--list` shows what would be copied and copies nothing; the same command without it makes the copy and checks each file against the device. It only reads, and it takes root access only in the way you name (`--adb-root` or `--su`). Check the copy as `references/protect/backup.md` describes, then seal it:
+`--list` shows what would be copied and copies nothing. Compare it with the partition list in the device report before you go on: the script is tested on simulated devices only. The same command without `--list` makes the copy and checks each file against the device. It only reads, and it takes root access only in the way you name (`--adb-root` or `--su`). Check the copy as `references/protect/backup.md` describes, then seal it:
 
 ```sh
 python3 scripts/device_folder.py seal DEVICE_FOLDER

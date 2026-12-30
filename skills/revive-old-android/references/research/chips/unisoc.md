@@ -4,7 +4,7 @@ Chips named SC77xx, SC88xx, SC98xx, later Unisoc T-series. Cheap phones and tabl
 
 ## How far others got
 
-No device with one of these chips is among LineageOS's 814 pages. Unofficial work is thin. Devices that came with Android 9 or newer can often start a generic system image, which needs an unlocked bootloader.
+No device with one of these chips is among LineageOS's 814 pages. Unofficial work is thin. Devices that came with Android 8 or newer can often start a generic system image, which needs an unlocked bootloader.
 
 ## Closest to the chip
 

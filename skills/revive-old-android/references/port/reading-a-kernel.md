@@ -48,7 +48,15 @@ A maker's kernel often knows several screens and cameras for one model. The runn
 Most kernels carry a packed list of their own function names (kallsyms). With it, the file becomes readable:
 
 - `vmlinux-to-elf` (github.com/marin-m/vmlinux-to-elf, GPL 3.0) turns nearly any kernel, 32 or 64 bit, into a file that `objdump`, `gdb` and Ghidra open with names.
-- For 32-bit ARM kernels of version 3.x, two short scripts from the port this skill comes from do the same without anything to install: `study/kallsyms.py` and `study/make_elf.py` in github.com/prateek11rai/android_kernel_iball_7271hd70, folder `tools/iball-7271hd70`.
+- For 32-bit ARM kernels of version 3.x, two short scripts from the port this skill comes from do the same without anything to install: `study/kallsyms.py` and `study/make_elf.py` in github.com/prateek11rai/android_kernel_iball_7271hd70, folder `tools/iball-7271hd70`. They are not part of this skill. Fetch them when you get here, after telling the person, into `3-work/`:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/prateek11rai/android_kernel_iball_7271hd70 DEVICE_FOLDER/3-work/kernel-tools
+```
+
+```sh
+git -C DEVICE_FOLDER/3-work/kernel-tools sparse-checkout set tools/iball-7271hd70/study
+```
 
 Then:
 

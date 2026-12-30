@@ -25,12 +25,16 @@ Your data on the device will be erased along the way. The skill says so clearly 
 
 ## How it chooses
 
+Three words first. The **kernel** is the innermost part of the software, made for one chip. A **port** is a system that somebody adapts to a device it wasn't made for. A **generic system** is one Android that fits many newer devices, because their maker's own parts stay in place.
+
+If what you want works with what is on the device already, it says so and leaves the system alone.
+
 No system is the default, not even LineageOS. It asks what you need, then looks for what is closest to your device:
 
 | What exists | What it does |
 |---|---|
 | A good system made for your exact device | Installs it |
-| Nothing, but your device came with Android 9 or newer | A generic system on the maker's own kernel |
+| Nothing, but your device came with Android 8 or newer | A generic system on the maker's own kernel |
 | Nothing, but a relative has one, or the chip's maker published a kit | A port: their base, your device's screen, touch and battery values |
 | No kernel source at all | Reads the kernel file that is on your device, and takes the values from there |
 | A chip that runs ordinary Linux, and no need for Android apps | Linux |
@@ -44,7 +48,7 @@ Get past a screen lock, a Google account lock or a carrier lock, or work on a de
 
 ## What you need
 
-A computer with macOS, Linux or Windows, a USB cable that carries data, and for the first few minutes the device in your hands. Everything else is installed when it is needed, after asking.
+A computer with macOS, Linux or Windows, a USB cable that carries data, and for the first few minutes the device in your hands. Everything else is installed when it is needed, after asking. Only a port asks more of the computer: about 20 GB of free disk space, many hours, and Docker or something like it.
 
 ## How far it is tested
 
