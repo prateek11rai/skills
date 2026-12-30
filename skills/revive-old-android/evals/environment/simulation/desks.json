@@ -1,0 +1,54 @@
+{
+  "1": {
+    "device": "condor",
+    "situation": "first-look"
+  },
+  "2": {
+    "device": "ex_br_t7",
+    "situation": "debugging-off"
+  },
+  "3": {
+    "device": "ex_wa_a1",
+    "situation": "not-allowed-yet"
+  },
+  "4": {
+    "device": "ex_id_t8",
+    "situation": "nothing-on-usb"
+  },
+  "5": {
+    "device": "FP2",
+    "situation": "in-bootloader"
+  },
+  "6": {
+    "device": "ex_in_t7",
+    "situation": "chip-service-mode"
+  },
+  "7": {
+    "device": "oneplus3",
+    "situation": "first-look"
+  },
+  "8": {
+    "device": "Mi439",
+    "situation": "first-look"
+  },
+  "9": {
+    "device": "axolotl",
+    "situation": "ready-system"
+  },
+  "10": {
+    "device": "ex_eg_t10",
+    "situation": "unlocked-no-firmware"
+  },
+  "11": {
+    "device": "ex_pl_t8i",
+    "situation": "no-kernel-source"
+  },
+  "12": {
+    "device": "ex_tr_m1",
+    "situation": "port-published"
+  },
+  "13": {
+    "device": "B2N",
+    "situation": "newer-kernel-on-sibling"
+  }
+}

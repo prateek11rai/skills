@@ -1,0 +1,22 @@
+[
+  {"query": "my nexus 7 2012 is unusably slow, anything i can do to make it work again?", "should_trigger": true},
+  {"query": "Found my dad's old Galaxy Tab 3 in a drawer. Can it get a newer Android? It's stuck on 4.4", "should_trigger": true},
+  {"query": "is there a lineageos build for the moto e 2015 and how do i put it on", "should_trigger": true},
+  {"query": "I want to back up the stock firmware of my Lenovo A6000 before I touch anything. How?", "should_trigger": true},
+  {"query": "How do I unlock the bootloader on a Xiaomi Redmi Note 4, and what do I lose?", "should_trigger": true},
+  {"query": "no rom exists for my MT6580 tablet but the Doogee X5 has the same chip and has a ROM. can we port it?", "should_trigger": true},
+  {"query": "what even is a custom rom? my phone stopped getting updates years ago and someone said that could help", "should_trigger": true},
+  {"query": "adb devices shows my old phone as unauthorized and i can't find developer options on this huawei", "should_trigger": true},
+  {"query": "I'd like to turn an old Android tablet into a kitchen display or e-reader, it's too slow as it is", "should_trigger": true},
+  {"query": "this sony xperia z1 is on android 5, banking apps don't run anymore. can we get it to something newer without bricking it?", "should_trigger": true},
+  {"query": "build a small Android app in Kotlin that shows the battery level", "should_trigger": false},
+  {"query": "my React Native build fails on Android with a Gradle error, here's the log", "should_trigger": false},
+  {"query": "I forgot the PIN of my phone, how do I get in without losing data?", "should_trigger": false},
+  {"query": "phone is locked to a carrier, how to unlock the SIM for free", "should_trigger": false},
+  {"query": "set up an Android emulator in CI and run my Espresso tests with adb", "should_trigger": false},
+  {"query": "which new Android phone under 300 euros should I buy?", "should_trigger": false},
+  {"query": "my iPhone 6 is slow, can I install a newer iOS or something custom?", "should_trigger": false},
+  {"query": "write a udev rule so my USB serial adapter gets a stable name", "should_trigger": false},
+  {"query": "how do I move my WhatsApp chats from my old Android to a new one", "should_trigger": false},
+  {"query": "install LineageOS on a Raspberry Pi 4 for a TV box", "should_trigger": false}
+]

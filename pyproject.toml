@@ -1,0 +1,28 @@
+# Tools for the people who maintain this repository. The skills themselves need none of this.
+[project]
+name = "skills"
+version = "0.0.0"
+description = "Tests and evals for the skills in this repository."
+requires-python = ">=3.12,<3.15"
+
+[dependency-groups]
+dev = ["pyyaml==6.0.3", "ruff==0.15.12", "skillevaluator[tier3]==1.5.0"]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-23T00:00:00Z"
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ANN", "RUF"]
+ignore = ["B905", "E501", "S101", "S108", "S603", "S607", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]
