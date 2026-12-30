@@ -55,7 +55,7 @@ git remote rename origin upstream
 
 Once, when the person is happy with the device:
 
-> It works. Would you like other owners of this model to have it too? I can put what I built on GitHub, free for everyone. The front page names the skill it was made with, so that others can do the same for their device. Your backup and anything about you stay here; I check for that first. If not, everything simply stays in your folder.
+> It works. Would you like other owners of this model to have it too? I can put what I built on GitHub, free for everyone: one repository for the system and one for the kernel, both named after your device. The kernel's source has to be public as soon as anyone else gets the kernel; its licence says so. The front page names the skill it was made with, so that others can do the same for their device. Your backup and anything about you stay here; I check for that first. If not, everything simply stays in your folder.
 
 A no is final. For a yes, find out which account:
 

@@ -48,6 +48,8 @@ Short, and with the two questions that decide whether and how it can go on:
 >
 > Then please plug it into this computer with a USB cable. For the first few minutes I need you at the device. After that I work over the cable, and you can do something else.
 
+**The first message ends there.** No commands, no settings to tap, no list of what may follow, no risks: each comes at its own step. This also holds when you can't run commands yourself. Two sentences on what happens next are plenty.
+
 What the answers mean:
 
 | Answer | Do |
