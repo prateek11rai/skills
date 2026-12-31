@@ -7,6 +7,7 @@ Read this at stage 6, with the device report and the research. There is no favou
 - [Why the kernel decides](#why-the-kernel-decides)
 - [Step 2: which systems exist](#step-2-which-systems-exist)
 - [Step 3: weigh them](#step-3-weigh-them)
+- [For everyday use](#for-everyday-use)
 - [Raising the limit with a newer kernel](#raising-the-limit-with-a-newer-kernel)
 - [Why the example ended at Android 8.1](#why-the-example-ended-at-android-81)
 - [Don't recommend](#dont-recommend)
@@ -104,6 +105,22 @@ Also look for ports made with this skill, `references/finish/repositories.md` sa
 **Google's store on a system built by hand** may refuse with "device isn't certified". Google has a page where owners register their own device after signing in, google.com/android/uncertified. What it asks for at the moment is only visible there. It opens the store, not the bank apps. Without Google's apps, F-Droid and Aurora Store are the usual ways.
 
 Offer one, with the reason, and name the second best. If a project says a device's bootloader can be locked again with its system, that is worth having; never lock it again otherwise, because a locked bootloader with a foreign system can leave the device unable to start.
+
+## For everyday use
+
+Whoever wants "a normal phone" needs four things to go on working: the app shop, a browser, the messenger and the bank. Their lowest Android moves up every year, so look each up on its maker's own help page before you call a version good enough. As found in December 2026:
+
+| App | Lowest Android |
+|---|---|
+| Chrome | 10 |
+| Firefox | 8 |
+| Google Play | Press reports of July 2026 say that support for Android 6 ends; check it for the version at hand |
+| Messenger, bank | Differs for each one: ask which they use, then look it up |
+
+Two more things to say before they decide:
+
+- **Google's apps usually aren't in a volunteer system.** They are added in a step of their own, right after the installation, and the shop may still call the device "not certified". Google's page for registering it is named above.
+- **Calls and mobile data are the parts that volunteer builds miss most often.** "Phone works" in a build's list can mean 2G and 3G only. Ask which operator they have, and look for a report of VoLTE on this exact model.
 
 ## Raising the limit with a newer kernel
 

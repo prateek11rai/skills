@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -189,15 +190,31 @@ def adb_devices(adb: str) -> tuple[list[Device], str]:
     return parse_devices(answer.out), ""
 
 
+def short(serial: str) -> str:
+    """Enough of a serial number to tell two devices apart. The whole one stays off the screen and out of chats."""
+    return "..." + serial[-3:] if len(serial) > 6 else serial
+
+
+def full_name(maker: str, model: str) -> str:
+    """Many makers write their name into the model too: "Lenovo K50a40"."""
+    return model if maker and model.lower().startswith(maker.lower()) else f"{maker} {model}".strip()
+
+
+def emmc_names(listing: str) -> dict[str, str]:
+    """Area name to device file, from /proc/emmc. MediaTek writes `emmc_p7: START COUNT "boot"`, HTC `mmcblk0p7: SIZE ERASE "boot"`."""
+    found = re.findall(r'^(?:emmc_|mmcblk0)p(\d+):\s+[0-9a-fA-F]+\s+[0-9a-fA-F]+\s+"([^"]+)"', listing, flags=re.MULTILINE)
+    return {name: f"/dev/block/mmcblk0p{number}" for number, name in found}
+
+
 def choose_device(adb: str, serial: str | None) -> tuple[str, str]:
-    """The serial to work with, or "" and the reason there is none."""
+    """The serial to work with, or "" and the reason there is none. Its last characters, as doctor.py shows them, are enough."""
     devices, problem = adb_devices(adb)
     if problem:
         return "", f"adb gave no answer: {problem}"
     if serial:
-        match = [device for device in devices if device.serial == serial]
-        if not match:
-            return "", f"adb doesn't list a device with the serial {serial}. Run doctor.py."
+        match = [device for device in devices if device.serial == serial] or [device for device in devices if serial.strip(".") and device.serial.endswith(serial.strip("."))]
+        if len(match) != 1:
+            return "", f"adb lists {len(match) or 'no'} devices with the serial {short(serial)}. Run doctor.py."
         chosen = match[0]
     elif len(devices) == 1:
         chosen = devices[0]

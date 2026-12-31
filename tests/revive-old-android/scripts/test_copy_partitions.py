@@ -140,6 +140,15 @@ class CopyTest(unittest.TestCase):
         self.assertEqual((code, result["copied"]), (0, 2))
         self.assertEqual((self.out / "partitions/boot.img").stat().st_mtime_ns, before)
 
+    def test_names_from_the_emmc_list(self) -> None:
+        listing = "".join(f'emmc_p{number}: 00000400 00001800 "{name}"\n' for name, number in (("boot", 1), ("proinfo", 3)))
+        env = helpers.make_device(self.home / "device", "new", {helpers.BY_NAME: "", "cat /proc/emmc": listing}, uid=0)
+        done = helpers.run_script("copy_partitions.py", "--adb", str(helpers.FAKE), "--out", str(self.out), "--list", "--json", env=env)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        found = rows(json.loads(done.stdout)["areas"])
+        self.assertEqual((found["boot"]["goes_to"], found["boot"]["where"]), ("partitions", "/dev/block/mmcblk0p1"))
+        self.assertEqual(found["proinfo"]["goes_to"], "private")
+
     def test_old_mediatek_addresses(self) -> None:
         code, result = self.copy("old", "--adb-root", "--via-device-storage", adb_root=True)
         self.assertEqual((code, result["state"]), (0, "copied"), result)

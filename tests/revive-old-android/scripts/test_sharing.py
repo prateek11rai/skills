@@ -153,6 +153,12 @@ class Sharing(unittest.TestCase):
         self.assertIn("ro.serialno", said)
         self.assertNotIn(helpers.SERIAL, said, "the value itself is not printed")
 
+    def test_finds_a_serial_that_a_mac_wrote_as_hex(self) -> None:
+        (self.repo / "usb.txt").write_text(f'"UsbDeviceSignature" = <8317{helpers.SERIAL.encode().hex()}00>\n')
+        code, said = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("written as hex", said)
+
     def test_finds_general_patterns_and_pictures(self) -> None:
         (self.repo / "notes.txt").write_text(f"imei {IMEI}\nmac 0a:1b:2c:3d:4e:5f\nmail someone@company.test\n-----BEGIN RSA PRIVATE KEY-----\n")
         (self.repo / "shot.png").write_bytes(b"\x89PNG\0")

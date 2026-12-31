@@ -8,8 +8,10 @@ Read this at stage 2, and whenever the computer stops seeing the device. Facts c
 - [Without a package manager](#without-a-package-manager)
 - [Windows: drivers](#windows-drivers)
 - [Linux: permissions](#linux-permissions)
+- [The computer may ask first](#the-computer-may-ask-first)
 - [What the computer sees](#what-the-computer-sees)
 - [When the device isn't seen](#when-the-device-isnt-seen)
+- [When it goes silent](#when-it-goes-silent)
 
 ## Look first
 
@@ -122,6 +124,20 @@ Windows needs a driver before adb can talk to most devices. macOS needs nothing.
 - Some distributions want the user in a group, `plugdev` or `adbusers`: `sudo usermod -aG plugdev $LOGNAME`, then log out and in.
 - Don't run adb as root to get around it. Files it creates then belong to root, and the next run without root fails in new ways.
 
+## The computer may ask first
+
+Some computers let a new USB device in only after a question of their own. It comes before the device's question, and without it the device charges while the computer can say nothing about it: `doctor.py` calls that `not-opened`.
+
+| Computer | What happens | What the person does |
+|---|---|---|
+| Mac laptop with an Apple chip | "Allow accessory to connect?", for each new device, and only while the Mac is unlocked | Clicks Allow. The setting is in System Settings > Privacy & Security > Accessories. On a Mac managed by a company the administrator may have fixed it |
+| Linux with GNOME and USBGuard | A device plugged in while the screen is locked is kept out, and a notice says so | Unlocks the computer, unplugs and replugs |
+| Windows | No question. It may need a driver, see above; a company's rules can block phones altogether | Waits for the driver. A company's block isn't to be worked around |
+
+After Allow on the computer, unplug the cable and plug it back in: the device often shows its own question only then.
+
+The serial number is not needed for any of this. `doctor.py` shows its last three characters, enough to tell two devices apart, and every script takes those as `--serial`. For a plain `adb -s` command with several devices attached, `--show-serial` prints the whole one; keep that out of chats and notes.
+
 ## What the computer sees
 
 `doctor.py` ends with a state and the next step. `--wait 300` makes it look again every two seconds for five minutes, which suits the time the person spends in the device's settings.
@@ -129,9 +145,10 @@ Windows needs a driver before adb can talk to most devices. macOS needs nothing.
 | State | Meaning | Next |
 |---|---|---|
 | `no-adb` | The tool is missing | Install it, above |
-| `nothing` | Nothing on USB looks like a phone or tablet: cable, port, or the device is off | [Below](#when-the-device-isnt-seen) |
+| `nothing` | Nothing on USB looks like a phone or tablet: cable, port, or the device is off or empty | [Below](#when-the-device-isnt-seen) |
 | `debugging-off` | A phone-like device is on USB, but it doesn't offer debugging | `references/start/usb-debugging.md` |
-| `not-listed` | The device offers debugging, but adb doesn't list it | `adb kill-server`, then `adb devices`; then replug |
+| `not-opened` | The device is plugged in, but this computer hasn't connected to it yet | [The computer's own question](#the-computer-may-ask-first), then replug |
+| `not-listed` | The device offers debugging, but adb doesn't list it | [When it goes silent](#when-it-goes-silent) |
 | `driver-missing` | Windows sees the device and has no working driver for it | [Windows: drivers](#windows-drivers) |
 | `unauthorized` | Debugging is on, but the question on the device's screen wasn't answered | The person unlocks the screen and taps Allow, with "Always allow from this computer" ticked |
 | `ready` | The device answers. The report names its maker and model and the next two commands | Go on |
@@ -146,7 +163,9 @@ How sure it is about a device without debugging depends on the system. On macOS 
 
 ## When the device isn't seen
 
-In this order; each takes a minute.
+**Has it been in a drawer for months? Then it is probably empty.** An hour on a wall charger comes before everything below; `references/start/when-it-doesnt-start.md` has the reasons. An empty device can show nothing at all and stay off USB completely.
+
+Otherwise in this order; each takes a minute.
 
 1. **The cable.** Many cables only charge. Try the one that came with a phone, or one that is known to carry data.
 2. **The port.** Directly into the computer, not through a hub, a dock or a keyboard. Try another port.
@@ -154,7 +173,19 @@ In this order; each takes a minute.
 4. **The USB mode.** Pull down the notification bar on the device, tap the USB entry, choose "File transfer" (MTP). Some devices hide adb in "charging only" mode.
 5. **The maker's extras.** Xiaomi needs "USB debugging (Security settings)" as well, and a restart. Recent Samsung software has "Auto Blocker", on by default, which blocks commands over USB: Settings > Security and privacy > Auto Blocker. Huawei has "Allow ADB debugging in charge only mode".
 6. **A stale connection.** `adb kill-server`, replug, `adb devices`.
-7. **A Mac that missed the device coming back** after a restart: replug, or switch the port. macOS may also ask "Allow accessory to connect?" once for each new mode of the device.
+7. **A Mac that missed the device coming back** after a restart: replug, or switch the port. The Mac may also ask its question again for each new mode of the device.
 8. **Only one program may talk to the device.** Close phone-manager apps from the maker, Android Studio, and other terminals running adb.
 
 If the device charges but no computer ever lists it on USB, with several cables, its USB data lines may be broken. That is a hardware repair, and for this skill a stop.
+
+A phone maker's number on USB can hint at the model before debugging is on: a web search for the two numbers that `doctor.py` shows often names it. It is a hint for giving the right menu path, not a proof of the model.
+
+## When it goes silent
+
+Old devices sometimes stop answering in the middle of a long copy. The computer still lists them on USB, adb doesn't, and nothing is broken.
+
+1. Wait ten seconds and look again.
+2. `adb kill-server`, then `adb devices`.
+3. Unplug the cable and plug it back in.
+
+Without "Always allow from this computer", steps 2 and 3 bring the question on the device's screen back, so someone has to be there. Copies that run long go in small pieces that continue where they stopped; the scripts here do. And never trust a check that only counts what arrived: a copy that broke off can still say "nothing missing" when the list it is compared with was cut short too.

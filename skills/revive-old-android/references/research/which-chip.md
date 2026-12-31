@@ -45,4 +45,4 @@ It is also the most dangerous place to work in. The same tool that reads can era
 5. Never format, never "download all" with a package that wasn't proven to belong to this hardware version.
 6. Battery above half; some modes don't charge.
 7. One run per power-on, and let runs finish.
-8. If entering the mode needs a key held, plan it for the hands-on window and say exactly what to hold and for how long.
+8. If entering the mode needs a key held, plan it for a moment when the person is at the device anyway, and say exactly what to hold and for how long.

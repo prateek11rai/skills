@@ -61,7 +61,7 @@ Old devices were often sold under several names. A no-name tablet may be a rebad
 
 ## Where to look
 
-Checked in December 2026. Sites come and go; when one is gone, try the Wayback Machine before giving up. Several refuse automated readers: for those, give the person the link, ask them to open it in their browser, and work from what they paste or save.
+Checked in December 2026. Sites come and go; when one is gone, try the Wayback Machine before giving up. Several refuse automated readers, among them XDA, 4PDA, GSMArena and Lenovo's support pages. For those, give the person the exact link and say what to look for: the date of the last build, what the last two pages of replies complain about, and which version of the maker's software it wants installed first. Work from what they paste. Until then the finding is "not checked", and the recommendation says so.
 
 **Which device is it, and what is inside**
 

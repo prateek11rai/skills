@@ -10,7 +10,7 @@ Read this when the person's device shows a black screen, a menu with small text,
 
 ## First, in every case
 
-- Ask whether anything is bulging or lifting, before suggesting to charge it. If so: unplug it, don't charge it, stop.
+- Say once, before it is charged: "If its back or screen is lifting, or it gets hot, don't charge it and tell me." If it was said before, leave it out. If something is lifting: unplug it, don't charge it, stop.
 - Ask whether it is theirs, what they still need from it, and what happened just before: a fall, water, an update, a flat battery, months in a drawer.
 - Say which menu entries never to choose: wipe, erase, format, factory reset, unlock. Each can delete everything, and many guides suggest them first.
 - Don't promise that it comes back, and don't promise the files.
@@ -20,7 +20,7 @@ Read this when the person's device shows a black screen, a menu with small text,
 
 Harmless things, in this order:
 
-1. Charge it from a wall charger for an hour, on a hard surface, in sight. An empty old battery may show nothing for the first half hour, and a device that is started too early switches off again at once: leave the power key alone in that time. Still nothing? Try another charger and cable, or a computer's port. `references/finish/off-empty-and-charging.md` has the reasons.
+1. Charge it from a wall charger for an hour, on a hard surface, in sight. An empty old battery may show nothing for the first half hour, and a device that is started too early switches off again at once: leave the power key alone in that time. A phone that lay in a drawer for months is nearly always this case, so begin here and not with cables and drivers. Still nothing? Try another charger and cable, or a computer's port. `references/finish/off-empty-and-charging.md` has the reasons.
 2. Hold the power key for 15 to 30 seconds, let go, then press it normally.
 3. The same with another cable and charger.
 4. If the battery can be taken out: out for a minute, back in.

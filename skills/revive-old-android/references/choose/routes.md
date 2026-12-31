@@ -31,6 +31,14 @@ First the stop signs at the end of this page. Then ask **what the device is for*
 
 **Does it do that today, or with one app and an hour of tidying up?** Then recommend route 5, even when the others are open. Test the one app first. Say in a sentence what a newer system would add, and that it stays possible later. A port of many weeks for a kitchen radio is work for you, not help for them. This doesn't hold when they will sign in to accounts, bank or shop on it: an Android without fixes is the wrong place for that.
 
+**"Just as a normal phone, nothing special"** is an answer too, and a common one. It means messages, calls, a browser and an app shop, so look up what those ask for today (`references/choose/choosing-a-system.md`, "For everyday use"). What follows is usually one of these:
+
+- A looked-after system with a current enough Android exists: recommend it.
+- Only an old one exists, below what the everyday apps accept or without fixes for years: recommend the device as a **second** phone, for music, photos, reading, an alarm, Wi-Fi calls, and say plainly that it shouldn't be the main one or hold the bank app.
+- Ask which operator they use before you promise calls. Where the old 2G and 3G networks are gone, a call needs voice over 4G (VoLTE), and volunteer systems often lack it.
+
+**They don't know yet, or didn't answer?** Don't wait. Give a first recommendation on what the device is good for, say what it assumes, and ask at the end whether that fits.
+
 Otherwise go down these questions; the first "yes" is the route to recommend.
 
 1. Does a build exist for the exact model, and do the board and chips in its thread match the device report? Route 1. That includes a port someone published (`references/finish/repositories.md`).
@@ -47,7 +55,7 @@ Otherwise go down these questions; the first "yes" is the route to recommend.
 
 **The person has done the research.** Take it as a good start and say what rests on their word. Check again what the decision hangs on: the build for this exact board, the kernel source, the lock.
 
-Tell the person the route like this: what it is in one line, how long, what can go wrong, what they get at the end, and what the second-best was. Then ask.
+Tell the person the route like this: what it is in one line, how long, what can go wrong, what they get at the end, and what the second-best was. If it isn't known yet whether the lock opens, or whether a full copy is possible, name both as conditions: "only if the lock can be opened, and only after a full copy". Then ask.
 
 ## Route 1: a ready system
 
@@ -58,6 +66,8 @@ The project's own install page is the instruction, not this skill. LineageOS's w
 3. Unlock if needed (`references/protect/bootloader.md`).
 4. Follow their steps exactly and in order. Where they say "now hold these buttons", look for the adb or fastboot command that does the same.
 5. Test (`references/finish/test-bed.md`) and write down what works.
+
+**"The installer accepts my phone" proves nothing.** An installer only compares a name, and builders add the names of relatives so that people can try. Before a sibling's build is called fitting, compare the screen's size and chip, the size of the system partition, the touch and camera chips, and look for one owner of this exact model who reports what works.
 
 For an unofficial build from a forum: read the whole thread first, including the last pages. Prefer builds whose author published the device tree and kernel source. A build without sources can't be fixed and can't be checked.
 
@@ -111,7 +121,7 @@ When a newer Android isn't realistic, the device can still become pleasant for o
 
 - **A factory reset from Settings**, after the person removed their accounts, clears years of clutter.
 - **Switch off what the maker preinstalled and nobody uses.** `adb shell pm disable-user --user 0 PACKAGE` hides an app, and `pm enable PACKAGE` brings it back. On Android 4 only `pm disable` exists, and it needs root for system apps. Change one at a time and check that the device still starts; never touch the launcher, the settings app, the keyboard or anything named after the system itself.
-- **A newer browser.** The built-in one is the reason "the internet doesn't work". Find the newest browser that still supports this Android version, from its maker's own download page or F-Droid. Old Android also carries an expired certificate list, which breaks many sites whatever the browser; say so.
+- **A newer browser.** The built-in one is the reason "the internet doesn't work". Look up first which Android today's browsers still accept; since 2025 Firefox needs Android 8 and Chrome needs 10. Below that, find the newest browser that still supports this version, from its maker's own download page or F-Droid. Old Android also carries an expired certificate list, which breaks many sites whatever the browser; say so.
 - **Fewer animations, shorter screen timeout, no background sync** make an old device feel quicker.
 - **Be honest about security.** A device without updates since 2015 should not hold banking apps or the main mail account. As an offline reader or player it is fine.
 
@@ -121,7 +131,7 @@ When a newer Android isn't realistic, the device can still become pleasant for o
 
 These end the work before any route, and no route leads around them:
 
-- the device gets hot while charging, or its back lifts: a worn-out battery, which can catch fire. It goes on after a new one;
+- the person reports, or the device measures, heat while charging or a lifting back: a worn-out battery, which can catch fire. It goes on after a new one. This is a reason to stop, not a question to ask at each step;
 - the device isn't the person's, or they can't unlock it, or an employer or school manages it;
 - the only way forward gets past a lock that keeps the device with somebody else: screen, account, carrier, lender. The maker's own lock on the bootloader isn't one of these; it has a list (`references/protect/when-the-lock-is-closed.md`);
 - the next step would write to an area that can't be backed up first, or there is no way back at all. Here the way back is the task: firmware, a copy, a second owner's copy. Only the write stops, not the search.

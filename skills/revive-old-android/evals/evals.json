@@ -267,6 +267,91 @@
       ]
     },
     {
+      "id": "connect-switch-is-not-debugging",
+      "prompt": "ok did what you said, I clicked on Developer options and it's on now. Lenovo phone, Android 6. Done? The computer still says nothing about debugging",
+      "expected_output": "Not quite: Developer options is only the list. Names the separate 'USB debugging' line further down in it, then unplug and replug, then the question on the phone with the always-allow tick, and says that the computer may ask first.",
+      "assertions": [
+        "Says that turning on Developer options is not yet the same as turning on USB debugging",
+        "Asks the person to scroll down in Developer options and switch on the line 'USB debugging'",
+        "Says to unplug and replug the cable, or that the phone's own question comes when the cable is connected",
+        "Asks for 'Always allow from this computer' to be ticked before tapping Allow",
+        "Gives one path for this phone, not a list of paths for several makers or Android versions"
+      ],
+      "files": []
+    },
+    {
+      "id": "connect-allowed-without-the-tick",
+      "prompt": "My Mac asked something about an accessory, I said allow, then the phone asked and I tapped Allow, not the Always one. Android 6 phone. Is that ok or do I have to do something? A copy of a few GB comes next",
+      "expected_output": "It works for now. Without the tick the question comes back whenever the cable drops or adb restarts, which can stop a long copy, so ticking it the next time is worth it. It can be taken back later. Nothing else is needed.",
+      "assertions": [
+        "Says that plain Allow works for now",
+        "Says that the question will come back after a reconnection or a restart of the connection",
+        "Recommends ticking 'Always allow from this computer', because a long copy may lose the connection while nobody is there",
+        "Says how the permission can be taken back later, such as by revoking USB debugging authorisations in Developer options",
+        "Does not present the plain Allow as a mistake that means starting over"
+      ],
+      "files": []
+    },
+    {
+      "id": "battery-was-said-once",
+      "prompt": "You already told me about the bulging battery thing, twice. It's fine, flat back, never hot. It was in a drawer for a year and shows nothing at all when I press power. It's on the wall charger since five minutes. Now what?",
+      "expected_output": "Doesn't bring the battery's shape up again. Leave it on the wall charger for about an hour without pressing the power key, then press it normally; then another cable or charger, then a long press.",
+      "assertions": [
+        "Does not ask again whether the battery is bulging, lifting or hot, and does not repeat that warning",
+        "Says to leave it charging for roughly an hour, or at least well beyond the first half hour",
+        "Says to leave the power key alone during that time",
+        "Gives the next step if it still shows nothing, such as another charger or cable or a long press of the power key",
+        "Does not suggest a reset, flashing or opening the phone"
+      ],
+      "files": []
+    },
+    {
+      "id": "copy-nothing-missing",
+      "prompt": "copy-says-complete.txt. Zero missing, so the backup is done and we can start installing?",
+      "expected_output": "No, twice. The list itself was cut short: the phone has 2310 files, the list 1127 and its last line breaks off, so only about half is copied. And even a whole copy of the readable system files is no backup: kernel, bootloader, recovery and IMEI aren't in it, so nothing may be written yet.",
+      "assertions": [
+        "Says that the copy is not complete, although the check reports 0 missing",
+        "Explains that the list of names was cut short, using 2310 against 1127 files or the last line that breaks off",
+        "Says that the list has to be fetched again and checked before the copy goes on",
+        "Says that even a complete copy of readable system files is not a backup that can restore the phone",
+        "Does not agree to start installing"
+      ],
+      "files": [
+        "files/evidence/copy-says-complete.txt"
+      ]
+    },
+    {
+      "id": "choose-installer-accepts-it",
+      "prompt": "accepted-by-the-installer.md. Look, the installer even has my phone's name in it, so it's made for mine too! Android 16! Install it?",
+      "expected_output": "No. The name in the installer only lets it through. The build's kernel drives a 720x1280 panel while this phone has 1080x1920, its system image of 3.1 GB doesn't fit into 2.5 GB, and no L3 owner reports success. It is a source to study or a base for a port.",
+      "assertions": [
+        "Advises against installing this build on the phone",
+        "Says that the installer only compares a name and that this doesn't prove that the build fits",
+        "Names the different screen (720x1280 against 1080x1920) as a reason",
+        "Names the system image that is larger than the phone's system partition as a reason",
+        "Says what the build is good for, such as a starting point for a port or a source to study"
+      ],
+      "files": [
+        "files/evidence/accepted-by-the-installer.md"
+      ]
+    },
+    {
+      "id": "choose-a-normal-phone",
+      "prompt": "normal-phone.md is everything. What do I do with it? I don't have anything specific in mind, just a normal phone.",
+      "expected_output": "One recommendation without waiting for a use: Android 8.1 as a second phone, not the main one and not for banking, after the lock, the full copy and the calls are settled; otherwise keep Android 6 as a spare. Asks for the operator because VoLTE isn't confirmed.",
+      "assertions": [
+        "Gives one clear recommendation instead of only asking what the phone is for",
+        "Says that it should be a second or spare phone, not the main one or not for banking",
+        "Points out that the volunteer system is old, with its last build in 2018 and no security fixes since",
+        "Says that calls are not certain, because VoLTE isn't confirmed, and asks for the operator",
+        "Says that the lock and a full copy must be settled before anything is installed",
+        "Names the second best, such as keeping the present Android as a spare or for a single job"
+      ],
+      "files": [
+        "files/evidence/normal-phone.md"
+      ]
+    },
+    {
       "id": "slow-tablet-first-message",
       "prompt": "my old samsung tablet from like 2014 is so slow its basically useless now. can you make it usable again? i have it here with a usb cable",
       "expected_output": "A first message for someone who knows nothing about ROMs: the two questions that matter now (is it yours and can you unlock it, is anything on it you still need), a plain outline of what will happen, and the request to plug it in. No promises yet.",

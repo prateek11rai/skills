@@ -1,8 +1,9 @@
-# USB debugging, and the hands-on window
+# USB debugging, and when the person is needed
 
 Read this at stage 3. It is the one part of the job where the person has to hold the device, so everything that needs their hands is collected here and done in one go. Paths checked in December 2026.
 
-- [The hands-on window](#the-hands-on-window)
+- [Two short moments](#two-short-moments)
+- [Which phone, which Android](#which-phone-which-android)
 - [Turning on Developer options](#turning-on-developer-options)
 - [By maker](#by-maker)
 - [The question on the screen](#the-question-on-the-screen)
@@ -11,34 +12,48 @@ Read this at stage 3. It is the one part of the job where the person has to hold
 - [Modes that need no debugging](#modes-that-need-no-debugging)
 - [What this skill never does](#what-this-skill-never-does)
 
-## The hands-on window
+## Two short moments
 
-Tell the person at the start: "The next five to ten minutes I need you at the device. After that you can put it down."
+The person is needed at the device twice: now, so that you can look, and once more after they decided for a new system. Don't ask now for what only the second needs. Many people stop after the look, and a long list makes a look feel like the start of an operation.
 
-Go through this list in order, one item per message, or a few together when the person answers rarely, and check each from the computer where you can.
+**Now, to look.** Say: "I need you at the device for about five minutes. After that you can put it down." One item in a message, and check each from the computer.
 
-| # | The person does | Why | You check |
-|---|---|---|---|
-| 1 | Charges it to above half | Long steps follow | `adb shell dumpsys battery`, once adb works |
-| 2 | Unlocks the screen, turns on Developer options and USB debugging | The cable connection | `doctor.py --wait 300` keeps looking for five minutes, so you needn't ask them to say when. It only helps when they can read your message while it runs; otherwise ask for a "done" |
-| 3 | Answers "Allow USB debugging?" with **Always allow from this computer** ticked, then Allow | So the question doesn't come back at every connection | `adb devices` says `device` |
-| 4 | In Developer options, turns on **OEM unlocking** if that switch exists | Needed for a later unlock; it erases nothing by itself. See below | `adb shell getprop sys.oem_unlock_allowed` |
-| 5 | In Developer options, turns on **Stay awake** | The screen stays on while charging, so nothing locks mid-step | |
-| 6 | Sets the screen lock to None or Swipe, for the duration | A locked screen hides questions and blocks some commands | |
-| 7 | Says whether a memory card and a SIM are in it, and takes out what they want to keep safe | Cards can be erased or confused with internal storage | |
-| 8 | Removes their Google account and the maker's account: Settings > Accounts | After a reset, a device still tied to an account asks for its old screen lock or that account before it can be used again. Have them check that they know the password before removing it | Ask them to confirm |
-| 9 | Chooses "File transfer" if the device asks what USB is for | Some devices hide adb otherwise | |
-| 10 | Leaves the device plugged in, directly at the computer, lying flat with the back camera down | Camera tests then see the table | |
+| # | The person does | You check |
+|---|---|---|
+| 1 | Opens "About phone" and reads you the model and the Android version | You know which of the paths below is theirs |
+| 2 | Turns on Developer options, and in it **USB debugging** | `doctor.py --wait 300` keeps looking for five minutes, so nobody has to say when. It only helps when they can read your message while it runs; otherwise ask for a "done" |
+| 3 | Unplugs the cable and plugs it back in, watching both screens | |
+| 4 | Allows the connection on the computer if it asks, then on the device, with **Always allow from this computer** ticked | `adb devices` says `device` |
 
-Step 8 only once they have copied off what they need and agreed to go on; removing an account can remove its data from the device.
+Then: "That's all for now. I only read from here on."
+
+**After their yes to a new system.** Announce it as the second and longer moment, and say why:
+
+| # | The person does | Why |
+|---|---|---|
+| 1 | Charges it to above half | Long steps follow. `adb shell dumpsys battery` tells |
+| 2 | In Developer options, turns on **OEM unlocking** if that switch exists | Needed for the unlock; it erases nothing by itself. See below |
+| 3 | In Developer options, turns on **Stay awake** | The screen stays on while charging, so nothing locks mid-step |
+| 4 | Sets the screen lock to None or Swipe, for the duration | A locked screen hides questions and blocks some commands |
+| 5 | Takes out a memory card and a SIM they want to keep safe | Cards can be erased or confused with internal storage |
+| 6 | Copies off what they need, then removes their Google account and the maker's account: Settings > Accounts | After a reset, a device still tied to an account asks for its old screen lock or that account. They check first that they know the password. Removing an account can remove its data from the device |
+| 7 | Leaves the device plugged in, directly at the computer, lying flat with the back camera down | Camera tests then see the table |
 
 Then say: "That's all I need your hands for. One more moment may come later: when the device's lock is opened, the device itself asks for a key press to confirm. I'll tell you exactly what to press."
 
 From here on, don't ask for anything a command can do, and don't do anything that turns debugging off again. `references/protect/installing-safely.md` has the rules for keeping it.
 
+## Which phone, which Android
+
+Menus differ between makers and between versions, so a general path sends people looking for things that aren't there. Unless they told you already, the first step is always the same one:
+
+> Open Settings and go to "About phone" (or "About tablet"). It's usually at the very bottom, or under "System". What does it say for the model, and for the Android version?
+
+Then give **one** path: theirs, from the two tables below, with the names their device uses. Not a list of paths for every case.
+
 ## Turning on Developer options
 
-`adb` can't help yet, so the person follows your words. Ask which Android version it is if they know; otherwise give the first path and adjust.
+`adb` can't help yet, so the person follows your words.
 
 | Android | Path |
 |---|---|
@@ -46,7 +61,13 @@ From here on, don't ask for anything a command can do, and don't do anything tha
 | 4.0 and 4.1 | Settings > Developer options. It is there without any tapping |
 | 2.3 and 3.x | Settings > Applications > Development |
 
-In Developer options: switch it on at the top if there is a main switch, then turn on **USB debugging** and confirm.
+**Three things have to happen, and people often stop after the first.** "I turned on Developer options" isn't debugging yet:
+
+1. The main switch at the top of Developer options is on, where there is one.
+2. The line **USB debugging**, further down in the same list, is on. The device asks once whether you are sure: OK.
+3. The question "Allow USB debugging?" comes later, when the cable is plugged in. It is a different question from the one in 2.
+
+If the computer still sees no debugging, ask for number 2 by name: "Scroll down in that list to USB debugging. Is its switch on?"
 
 If the device isn't set to English, ask which language it shows and give each name in that language too, marked as your translation; makers word it differently.
 
@@ -65,18 +86,24 @@ Where it differs from the table above.
 | Vivo | Settings > About phone > Software information > Software version | Developer options under System management |
 | LG | Settings > System > About phone > Software information > Build number | May need more than seven taps |
 | HTC | Settings > About > Software information > More > Build number | |
-| Sony, Motorola, Asus, Lenovo, Nokia | As in the table above; Asus under Software information | |
+| Lenovo | Settings > About phone; on some models one level deeper, under Device information or Software information | Seen on a K3 Note with Android 6: Developer options has a main switch at the top |
+| Sony, Motorola, Asus, Nokia | As in the table above; Asus under Software information | |
 | Amazon Fire tablets | Settings > Device options > About Fire tablet > tap **Serial number** seven times | On 2013 models the debugging switch is under Security. Windows needs Amazon's own driver |
 
 Makers move these between versions. If a path doesn't match, ask the person to read you the entries on the screen, or to send a photo of it.
 
 ## The question on the screen
 
-With debugging on and the cable in, the device asks: "Allow USB debugging?" and shows the computer's key fingerprint.
+There can be **two questions, on two screens**. Say so before the cable goes in:
+
+> The computer may ask first whether it may connect to the device. After that the phone asks "Allow USB debugging?". Please allow both, and on the phone tick "Always allow from this computer" before you tap Allow.
+
+1. **The computer.** A Mac laptop asks "Allow accessory to connect?". Linux and Windows normally don't, but a computer whose screen is locked, or one managed by a company, may keep a new device out. `references/start/computer-setup.md`, "The computer may ask first", has the details.
+2. **The device** asks "Allow USB debugging?" and shows the computer's key fingerprint. If the computer's question came first, the device's may only appear after the cable was unplugged and plugged in once more. Make that a step of its own; don't wait for it.
 
 - The screen must be unlocked, or the question doesn't appear.
-- **Always allow from this computer** has to be ticked. Without it the question returns after every restart, at moments when nobody is looking at the device. Android 11 and newer may still forget a computer it hasn't seen for seven days; during a long job, connect at least that often, or turn off the timeout in Developer options if the switch is there.
-- If it never appears: unplug and replug, or switch USB debugging off and on. "Revoke USB debugging authorisations" in Developer options clears old answers and makes it ask again.
+- **Always allow from this computer** has to be ticked. Without it the question returns every time the cable drops, the device restarts, or adb itself is restarted, which is a normal repair on the computer's side. If they tapped Allow without the tick, that works for now: say what it means, and have them tick it the next time it asks. They can take it back at any time with "Revoke USB debugging authorisations" in Developer options, and should when the work is over. Android 11 and newer may still forget a computer it hasn't seen for seven days; during a long job, connect at least that often, or turn off the timeout in Developer options if the switch is there.
+- If it never appears: unlock the screen, unplug and replug, or switch USB debugging off and on. "Revoke USB debugging authorisations" in Developer options clears old answers and makes it ask again.
 - `adb devices` changes from `unauthorized` to `device`.
 
 ## OEM unlocking
@@ -89,7 +116,7 @@ A switch in Developer options on many devices from about 2015 on (`ro.oem_unlock
 - Some makers start a waiting period here that can last days. Find out in `references/protect/bootloader.md` before promising a date.
 - Older devices have no such switch. That says nothing about their lock.
 
-Turn it on now even if no unlock is planned yet. It saves a second hands-on moment later.
+It belongs to the second moment, after the decision. If a waiting time is likely on this maker's devices, say so with the recommendation, so that they can turn it on early if they like.
 
 ## When the menu isn't there
 
@@ -113,7 +140,7 @@ USB debugging belongs to the running Android. Three other doors don't depend on 
 | Bootloader (fastboot, or Samsung's download mode) | Asking the lock state, unlocking, writing areas | A key combination at power-on |
 | The chip's service mode | Reading and writing the storage below Android | See `references/research/which-chip.md` |
 
-These are how a device with a dead or unusable Android is still worked on. They need a key held at power-on: say exactly which keys and for how long, look the combination up for the exact model, and do it inside the hands-on window.
+These are how a device with a dead or unusable Android is still worked on. They need a key held at power-on: say exactly which keys and for how long, look the combination up for the exact model, and do it while they are at the device anyway.
 
 If none of the three is reachable either, the device can't be read. That is route 5 in `references/choose/routes.md`.
 

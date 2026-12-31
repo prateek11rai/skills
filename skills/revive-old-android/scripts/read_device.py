@@ -37,6 +37,7 @@ SU_PLACES = "ls -l /system/bin/su /system/xbin/su /sbin/su /su/bin/su /system/sb
 READS: tuple[tuple[str, str], ...] = (
     ("getprop", "getprop"),
     ("cpuinfo", "cat /proc/cpuinfo"),
+    ("cores", "cat /sys/devices/system/cpu/possible"),
     ("version", "cat /proc/version"),
     ("machine", "uname -m"),
     ("meminfo", "cat /proc/meminfo"),
@@ -186,6 +187,14 @@ def areas_by_dumchar(listing: str) -> list[Area]:
     return [Area(name, f"{node} at 0x{start.lstrip('0') or '0'}", round(int(size, 16) / 1e6, 1)) for name, size, start, node in found]
 
 
+def cores(possible: str, cpuinfo: str) -> int:
+    """The kernel's own list, like 0-7. /proc/cpuinfo leaves out the cores that are asleep."""
+    if re.fullmatch(r"\d+(-\d+)?(,\d+(-\d+)?)*", possible.strip()):
+        spans = [[int(end) for end in span.split("-")] for span in possible.strip().split(",")]
+        return sum(span[-1] - span[0] + 1 for span in spans)
+    return len(re.findall(r"^processor\s*:", cpuinfo, flags=re.MULTILINE))
+
+
 def main_disk(sizes: dict[str, int]) -> str:
     disks = {name: size for name, size in sizes.items() if re.fullmatch(r"mmcblk\d+|sd[a-z]|nand[a-z]?", name)}
     return "mmcblk0" if "mmcblk0" in disks else sorted(disks, key=disks.__getitem__)[-1] if disks else ""
@@ -239,9 +248,9 @@ def notes(props: dict[str, str], family: str, ram_mb: int, abis: list[str], lock
     elif lock == "unlocked":
         found.append(Note("The bootloader is unlocked.", "No unlock step is needed."))
     else:
-        found.append(Note("This Android doesn't say whether the bootloader is locked.", "Usual before 2015, and many such devices have no lock at all. Ask the bootloader itself; see references/protect/bootloader.md."))
-    if props.get("ro.oem_unlock_supported") == "1" and lock != "unlocked":
-        found.append(Note("Developer options has an 'OEM unlocking' switch.", "Have it turned on while the person is at the device."))
+        found.append(Note("This Android doesn't say whether the bootloader is locked.", "Common up to about Android 6. It proves nothing in either direction: some such devices have no lock, others refuse. Ask the bootloader itself; see references/protect/bootloader.md."))
+    if (props.get("ro.oem_unlock_supported") == "1" or props.get("sys.oem_unlock_allowed")) and lock != "unlocked":
+        found.append(Note("Developer options has an 'OEM unlocking' switch.", "It is only needed once they have decided for a new system. Turning it on erases nothing."))
     if props.get("ro.build.ab_update") == "true" or props.get("ro.boot.slot_suffix"):
         found.append(Note("The device keeps two copies of the system (A/B).", "There is no separate recovery area. Follow the ROM's own install page exactly."))
     if props.get("ro.boot.dynamic_partitions") == "true":
@@ -271,7 +280,9 @@ def summarise(answers: dict[str, str], config_saved: bool) -> dict[str, shared.J
     sizes = block_sizes(answers["partitions"])
     disk = main_disk(sizes)
     by_name = areas_by_name(answers["by-name"], sizes)
-    areas = by_name or areas_by_dumchar(answers["dumchar"])
+    by_address = areas_by_dumchar(answers["dumchar"])
+    by_emmc = [Area(name, node, round(sizes.get(node.rsplit("/", 1)[1], 0) / 1e6, 1)) for name, node in shared.emmc_names(answers["emmc"]).items()]
+    areas = by_name or by_address or by_emmc
     system_mb = next((area.size_mb for area in areas if area.name.lower() in ("system", "android", "super")), 0.0)
     lock, lock_said = lock_state(props)
     user = re.search(r"uid=(\d+)", answers["id"])
@@ -311,7 +322,7 @@ def summarise(answers: dict[str, str], config_saved: bool) -> dict[str, shared.J
             "hardware": props.get("ro.hardware", ""),
             "platform": props.get("ro.board.platform", ""),
             "processor": field(cpu, "Processor") or field(cpu, "model name"),
-            "cores": len(re.findall(r"^processor\s*:", cpu, flags=re.MULTILINE)),
+            "cores": cores(answers["cores"], cpu),
             "bits": 64 if any("64" in abi for abi in abis) else 32,
             "kernel_bits": 64 if "64" in answers["machine"] or any("64" in abi for abi in abis) else 32,
             "abis": list(abis),
@@ -321,7 +332,7 @@ def summarise(answers: dict[str, str], config_saved: bool) -> dict[str, shared.J
         "storage": {
             "disk": disk,
             "size_gb": round(sizes.get(disk, 0) / 1e9, 1),
-            "layout_from": "by-name links" if by_name else "/proc/dumchar_info" if areas else "not found",
+            "layout_from": "by-name links" if by_name else "/proc/dumchar_info" if by_address else "/proc/emmc" if by_emmc else "not found",
             "areas": [{"name": area.name, "where": area.node, "size_mb": area.size_mb, "holds_user_data": area.name.lower() in USER_DATA} for area in areas],
         },
         "layout": {
@@ -380,14 +391,14 @@ def as_markdown(summary: dict[str, shared.Json]) -> str:
     storage, battery, parts, access = section(summary, "storage"), section(summary, "battery"), section(summary, "parts"), section(summary, "access")
     has = section(summary, "has")
     lines = [
-        f"# {identity.get('brand')} {identity.get('model')}: what the device says about itself",
+        f"# {shared.full_name(str(identity.get('brand')), str(identity.get('model')))}: what the device says about itself",
         "",
         f"Read on {summary.get('read_at')}. Nothing on the device was changed. No serial numbers are in this file; the raw answers in `raw/` are private.",
         "",
         "| | |",
         "|---|---|",
-        f"| Maker, model | {identity.get('manufacturer')} {identity.get('model')} (brand {identity.get('brand')}) |",
-        f"| Code name, board | {identity.get('code_name')}, {identity.get('board')} |",
+        f"| Maker, model | {shared.full_name(str(identity.get('manufacturer')), str(identity.get('model')))} (brand {identity.get('brand')}) |",
+        f"| Names to search for | {', '.join(dict.fromkeys(str(identity.get(key)) for key in ('code_name', 'product', 'board') if identity.get(key)))} (code name, product, board) |",
         f"| Android | {android.get('version')} (SDK {android.get('sdk')}), security patch {android.get('security_patch') or 'not stated'} |",
         f"| Build | {android.get('build_id')}, {android.get('build_type')}, {android.get('build_tags')} |",
         f"| Fingerprint | `{identity.get('fingerprint')}` |",
@@ -395,7 +406,7 @@ def as_markdown(summary: dict[str, shared.Json]) -> str:
         f"| Processor | {chip.get('processor')}, {chip.get('cores')} cores, {chip.get('bits')}-bit ({words(chip.get('abis'))}) |",
         f"| Kernel | {section(summary, 'kernel').get('version')}; its configuration {'was saved' if section(summary, 'kernel').get('config_saved') else 'is not readable on the device'} |",
         f"| Memory | {section(summary, 'memory').get('ram_mb')} MB, swap {section(summary, 'memory').get('swap_mb')} MB |",
-        f"| Storage | {storage.get('disk')}, {storage.get('size_gb')} GB; layout from {storage.get('layout_from')} |",
+        f"| Storage | {storage.get('disk')}, {storage.get('size_gb')} GB; {'layout from ' + str(storage.get('layout_from')) if rows(storage.get('areas')) else 'its layout is not readable without root'} |",
         f"| Screen | {section(summary, 'screen').get('size')}, density {section(summary, 'screen').get('density')} |",
         f"| Battery | {battery.get('level')} %, {battery.get('state')}, health {battery.get('health')}, {battery.get('millivolts')} mV |",
         f"| Bootloader lock | {section(summary, 'lock').get('state')} |",

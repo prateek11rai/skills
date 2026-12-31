@@ -46,9 +46,13 @@ Short, and with the two questions that decide whether and how it can go on:
 > 1. Is it yours, and can you unlock its screen?
 > 2. Is there anything on it you still need: photos, chats, files? Not today, but at some point everything on it gets erased.
 >
-> Then please plug it into this computer with a USB cable. For the first few minutes I need you at the device. After that I work over the cable, and you can do something else.
+> Then please plug it into this computer with a USB cable. If its back or screen is lifting, leave it unplugged and tell me. For the first few minutes I need you at the device. After that I work over the cable, and you can do something else.
 
 **The first message ends there.** No commands, no settings to tap, no list of what may follow, no risks: each comes at its own step. This also holds when you can't run commands yourself. Two sentences on what happens next are plenty.
+
+Leave out what they already told you. "This is my old phone, it's plugged in" answers half of it; then the message is the open question and what you do next, in two sentences.
+
+**An old battery gets one sentence, once,** with the first request to plug it in or charge it, and as a statement, as above. Don't ask whether it bulges, don't wait for an answer, and don't bring it up again at later steps. Write in the log that it was said. After that the device answers for itself: `adb shell dumpsys battery` gives health and temperature. Only a bad value there, or something they tell you, brings the subject back.
 
 What the answers mean:
 
@@ -67,7 +71,7 @@ Reading and research change nothing, so don't frighten anyone at the start. The 
 > - **Everything on the device will be erased at some point.** Apps, photos, accounts, settings. Copy off what you want to keep now.
 > - **First I make a copy of the device's own software** on this computer, in a folder on your desktop. With it the device can usually be put back the way it is today. It is not a copy of your photos.
 > - **Something can go wrong, so please be careful.** It is an old device, and perhaps nobody did this to this exact model before. In the worst case it doesn't start any more. I'll tell you before the first risky step.
-> - **It will be on the cable for hours.** If it gets hot, or its back or screen lifts, unplug it and tell me. That is a worn-out battery, and it has to be replaced first.
+> - **It will be on the cable for hours.** You can use the time for something else.
 >
 > So far I have only read from it. Shall I go on?
 
@@ -88,6 +92,7 @@ Say a one-line version again at each of these, and wait again:
 - **Yes-or-no where you can.** "Is there a memory card in it?" beats "Tell me about its storage."
 - **Measure before you ask.** People get tired of "what do you see?". A screenshot (`adb exec-out screencap -p`), the device's own settings, a log or a register usually answers it. Ask for eyes only when nothing else can tell, and then ask one exact thing: "Are the colour bars upright, with red on the left?"
 - **Don't ask for held buttons** when a command does the same. `adb reboot recovery` and `adb reboot bootloader` replace most button combinations.
+- **Never ask twice.** Look at what they already said and what the device can tell. When they have done their part, say that nothing is needed from them now, and clear any "waiting for you" mark your program shows.
 - **Keep them posted.** Before a long step say what it is, roughly how long, and whether they can walk away. Don't go quiet for half an hour.
 - **Report in the four words** from SKILL.md, and lead with the result: "Wi-Fi works: it joined your network and loaded a page."
 - **Bad news first and plainly.** "The backup can't be made on this model, so I stop here" is better than a long build-up.

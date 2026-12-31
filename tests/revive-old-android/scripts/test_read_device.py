@@ -58,6 +58,21 @@ class ReportTest(unittest.TestCase):
         self.assertIn("wm-size", json.dumps(summary["unanswered"]))
         self.assertNotIn(b"\r", (self.out / "raw/getprop.txt").read_bytes().replace(b"\r\n", b"\n") if os.name == "nt" else (self.out / "raw/getprop.txt").read_bytes(), "old Android's line ends are cleaned")
 
+    def test_names_and_sizes_from_the_emmc_list(self) -> None:
+        listing = 'partno:    start_sect   nr_sects  partition_name\nemmc_p1: 00000400 00001800 "proinfo"\nemmc_p3: 00003800 00000800 "boot"\n'
+        summary = self.read("old", {"cat /proc/emmc": listing, "cat /proc/dumchar_info": "", "cat /sys/devices/system/cpu/possible": "0-7\n"})
+        self.assertEqual(part(summary, "storage")["layout_from"], "/proc/emmc")
+        self.assertIn("proinfo", json.dumps(part(summary, "storage")["areas"]))
+        self.assertEqual(part(summary, "chip")["cores"], 8, "sleeping cores are missing in cpuinfo")
+
+    def test_no_layout_is_said_in_words(self) -> None:
+        self.read("old", {"cat /proc/dumchar_info": ""})
+        self.assertIn("not readable without root", (self.out / "summary.md").read_text())
+
+    def test_two_batteries_the_first_is_the_real_one(self) -> None:
+        summary = self.read("old", {"dumpsys battery": "Current Battery Service state:\n  level: 64\n  voltage: 3900\n  level: 0\n  voltage: 0\n"})
+        self.assertEqual((part(summary, "battery")["level"], part(summary, "battery")["millivolts"]), (64, 3900))
+
     def test_newer_qualcomm_phone(self) -> None:
         summary = self.read("new")
         self.assertEqual(part(summary, "chip")["family"], "Qualcomm")

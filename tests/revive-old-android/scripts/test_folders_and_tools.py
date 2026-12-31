@@ -53,6 +53,16 @@ class WhereThingsGo(Scratch):
         self.assertEqual([(one.serial, one.state) for one in found], [("ABC123", "device"), ("ZZ9", "no permissions"), ("QQ1", "unauthorized")])
         self.assertEqual(found[0].details["model"], "Tab_7")
 
+    def test_a_serial_is_shown_by_its_end(self) -> None:
+        self.assertEqual(shared.short("SECRETSERIAL0001"), "...001")
+        self.assertEqual((shared.full_name("Lenovo", "Lenovo K50a40"), shared.full_name("samsung", "GT-P3100")), ("Lenovo K50a40", "samsung GT-P3100"))
+
+    def test_both_kinds_of_emmc_list(self) -> None:
+        mediatek = 'partno:    start_sect   nr_sects  partition_name\nemmc_p7: 0000b400 00008000 "boot"\n'
+        htc = 'dev:        size     erasesize name\nmmcblk0p17: 00040000 00000200 "boot"\n'
+        self.assertEqual(shared.emmc_names(mediatek), {"boot": "/dev/block/mmcblk0p7"})
+        self.assertEqual(shared.emmc_names(htc), {"boot": "/dev/block/mmcblk0p17"})
+
     def test_answers_that_mean_absent(self) -> None:
         for answer in ("", "\n", "/system/bin/sh: wm: not found\n", "cat: /proc/mtd: No such file or directory\n", "ls: /dev/block: Permission denied\n"):
             self.assertTrue(shared.missing(answer), answer)

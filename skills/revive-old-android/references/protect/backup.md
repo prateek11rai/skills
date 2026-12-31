@@ -6,6 +6,7 @@ A copy of the device's own software, made before anything is written. It is the 
 - [Where it lives](#where-it-lives)
 - [What to copy](#what-to-copy)
 - [Ways to read the storage](#ways-to-read-the-storage), with [the copy script](#the-copy-script)
+- [No root, but the system can be read](#no-root-but-the-system-can-be-read)
 - [Checking the copy](#checking-the-copy)
 - [The second copy](#the-second-copy)
 - [When no full copy can be made](#when-no-full-copy-can-be-made)
@@ -70,6 +71,8 @@ Identity areas go into `1-original/private/`. They are never opened for writing 
 
 ## Ways to read the storage
 
+Find out which of these is open **before** the person decides on a route, because it belongs into the recommendation: "a full copy is possible" and "a full copy needs the lock opened first, which erases" are different offers. Finding out only reads.
+
 Try them in this order. The first that works is enough.
 
 | Situation | Way | Notes |
@@ -77,7 +80,7 @@ Try them in this order. The first that works is enough.
 | The device is rooted, or `adb root` works (a `userdebug` or `eng` build) | `scripts/copy_partitions.py`, see [below](#the-copy-script) | Reads through adb and checks every copy |
 | A recovery with adb exists for this exact model and the bootloader can start it from memory without writing it (`fastboot boot recovery.img`) | Start it, then the same script | Nothing is written. The maker's own recovery rarely has adb, or only accepts update files, so look at `adb devices` there before counting on it. Most bootloaders allow this only when unlocked, and unlocking erases the user's data, which is acceptable here because that data is not part of this backup |
 | Android 4.x from the maker, signed with test keys (`ro.build.tags=test-keys`) | A small app signed with the public platform test key from Android's source runs as the `system` user, and that user may read the storage device | This is how the tablet behind this skill was copied, without root and without any button. It depends on the maker having used the test keys, and on an Android without enforcing SELinux |
-| The chip has a service mode that reads storage without Android | The chip family's tool, see `references/research/which-chip.md` | Works on a device that doesn't even start. The mode may need a button held at power-on: plan that for the hands-on window |
+| The chip has a service mode that reads storage without Android | The chip family's tool, see `references/research/which-chip.md` | Works on a device that doesn't even start. The mode may need a button held at power-on: plan that for a moment when the person is at the device anyway |
 | None of these | See [below](#when-no-full-copy-can-be-made) | |
 
 ### The copy script
@@ -85,7 +88,7 @@ Try them in this order. The first that works is enough.
 Look first; this copies nothing and shows every area, its size and where its copy would go:
 
 ```sh
-python3 scripts/copy_partitions.py --serial SERIAL --out DEVICE_FOLDER/1-original --list --adb-root
+python3 scripts/copy_partitions.py --out DEVICE_FOLDER/1-original --list --adb-root
 ```
 
 Then the same without `--list`. How it gets root is your choice, and it takes none by itself:
@@ -94,7 +97,7 @@ Then the same without `--list`. How it gets root is your choice, and it takes no
 |---|---|---|
 | none | adb already runs as root: a recovery, or after `adb root` | |
 | `--adb-root` | `userdebug` and `eng` builds | adb on the device stays root until its next restart |
-| `--su` | A rooted device with a `su` program | The device may ask on its screen once. Do it in the hands-on window |
+| `--su` | A rooted device with a `su` program | The device may ask on its screen once. Do it while they are at the device |
 
 What it copies: every named area except the person's data and the cache, the storage chip's two boot areas, and the first megabyte of the storage. `--whole` takes one image of the whole storage instead, `--with-data` adds the person's areas, `--only boot,recovery` picks. Identity areas and anything with the person's data land in `private/`.
 
@@ -112,6 +115,22 @@ Things that went wrong before:
 - **USB drops during long copies**, especially on a Mac. A copy has to continue where it stopped and be checked afterwards, not started again in hope.
 - **Service modes can erase as easily as read.** The first command in such a mode is always a read. Never choose "format" in a maker's flashing tool.
 - **Keep the battery above half.** Some service modes don't charge the device while they run.
+
+## No root, but the system can be read
+
+A normal phone lets any program read most of the maker's system files, though not the storage below them. Copying those files is worth the ten minutes: they hold the driver files a port needs, and no download has to be trusted for them.
+
+```sh
+python3 scripts/copy_system_files.py --out DEVICE_FOLDER/1-original
+```
+
+It fetches every readable file, compares each with a checksum taken on the device, packs them into pieces, waits when the cable drops, and goes on where it stopped when it is started again. On a real phone with Android 6 this way of copying took seven minutes for 2.3 GB.
+
+**It is not a backup, and must never be called one.** The kernel, the bootloader, the recovery and the IMEI aren't in it, and it can't bring a device back. Don't seal the folder for it. Tell the person: "I have a copy of the readable system files. It helps later work, but it can't restore your phone."
+
+If it says that this Android can't list its files, `adb pull /system FOLDER` is the way by hand. Compare the number and the sizes afterwards with `adb shell ls -lR /system`, because old adb reports success for everything.
+
+By hand, two limits of old devices cut copies short without a word: adb on Android 6 and older breaks when a command is longer than about 4,000 characters, and the device's own `tar` may drop everything after the first name of 100 characters or more.
 
 ## Checking the copy
 
@@ -139,6 +158,7 @@ Be exact about what is missing, because it decides what may be written later.
 |---|---|
 | Everything, checked | Any route |
 | Firmware areas, but not the identity areas | Routes that never write near the identity areas. The maker's firmware plus your copy is the way back for `boot`, `recovery` and `system` |
+| The readable system files, copied without root | Nothing may be written because of them. They are a reference and a source of driver files, so read the next two rows for what else is there |
 | Only the maker's firmware from a download, no copy from the device | The same, weaker: it must be proven to belong to this hardware version first (`references/research/what-exists.md`). The identity areas are unprotected, so nothing that formats, repartitions or "flashes all" is allowed |
 | Nothing: no copy, no firmware | Route 5 in `references/choose/routes.md`; route 4 only if it starts from a memory card and writes nothing inside |
 

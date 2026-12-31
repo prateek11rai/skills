@@ -80,7 +80,7 @@ Then:
 After:
 
 - **Don't let the maker's Android start and run its set-up.** Debugging would be off again and the person would be needed. Go from the bootloader straight to what you prepared: a recovery or rescue system with adb, by starting it from memory (`fastboot boot`) where the bootloader allows that, or by writing it to the recovery slot and starting that.
-- If the maker's Android does start, the hands-on window has to be repeated: skip through set-up without accounts, Developer options, USB debugging, the OEM unlocking switch, which must still be on.
+- If the maker's Android does start, the person is needed again: skip through set-up without accounts, Developer options, USB debugging, the OEM unlocking switch, which must still be on.
 - Read the lock state again and log the result.
 
 From now on the device shows a warning at every start that its software can't be checked. That is normal; tell the person, so it doesn't frighten them.

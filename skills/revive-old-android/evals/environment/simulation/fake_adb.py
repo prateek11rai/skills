@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -67,8 +68,24 @@ class Device:
         made = hashlib.sha256(data) if program == "sha256sum" else hashlib.md5(data, usedforsecurity=False)
         return f"{made.hexdigest()}  {name}\n".encode()
 
+    def refuses(self, path: str) -> bool:
+        listed = self.spec.get("refused_files")
+        return isinstance(listed, list) and any(path == one or path.startswith(f"{one}/") for one in listed)
+
+    def find(self, folder: str, errors: bool) -> bytes:
+        """`find FOLDER -type f`: the files of the made-up system, or what it says about refused folders."""
+        listed = self.spec.get("refused_files")
+        if errors:
+            closed = [str(one) for one in listed if str(one).startswith(folder + "/") and one not in self.table("files")] if isinstance(listed, list) else []
+            return "".join(f"find: {one}: Permission denied\n" for one in closed).encode()
+        names = [path for path in self.table("files") if path.startswith(folder + "/") and not any(self.refuses(up) for up in map(str, Path(path).parents))]
+        return "".join(name + "\n" for name in sorted(names)).encode()
+
     def shell(self, command: str, root: bool) -> bytes:
         command = command.strip()
+        longest = self.spec.get("longest_command")  # adb on Android 6 and older
+        if isinstance(longest, int) and len(command) > longest:
+            return b""
         if command not in self.table("answers") and not command.startswith("su "):
             command = command.replace(" 2>/dev/null", "").replace(" 2>&1", "").strip()
             steps = [step for step in re.split(r"\s*(?:&&|;|\|\|)\s*", command) if step]
@@ -97,7 +114,13 @@ class Device:
         answers = self.table("answers")
         if command in answers:
             return (self.home / str(answers[command])).read_bytes()
+        looked = re.fullmatch(r"find (\S+) -type f( >/dev/null)?", command)
+        if looked and self.table("files"):
+            return self.find(looked.group(1), bool(looked.group(2)))
         words = command.split()
+        if words[0] == "md5sum" and "'" in command:
+            readable = [path for path in shlex.split(command)[1:] if path in self.table("files") and not self.refuses(path)]
+            return b"".join(self.digest("md5sum", (self.home / str(self.table("files")[path])).read_bytes(), path) for path in readable)
         if words[0] in ("sha256sum", "md5sum", "md5") and len(words) == 2:
             self.hashing = True
             return self.digest(words[0], self.node(words[1], 0, None) if root else b"", words[1])
@@ -158,6 +181,11 @@ def fastboot(device: Device, args: list[str]) -> int:
 
 
 def devices(device: Device) -> list[list[str]]:
+    gone = device.home / ".gone"  # after a lost cable: away for one look, or for good
+    if gone.exists():
+        if gone.read_text() == "once":
+            gone.unlink()
+        return []
     listed = device.spec.get("devices")
     if isinstance(listed, list):
         return [[str(word) for word in row] for row in listed if isinstance(row, list)]
@@ -197,6 +225,8 @@ def main() -> int:
         out.write(b"restarting adbd as root\n" if device.flag("adb_root") else b"adbd cannot run as root in production builds\n")
     elif command == "shell":
         answer = device.shell(rest, device.rooted())
+        if rest.startswith("find ") and device.flag("cut_list_once") and device.once("cut-list"):
+            answer = answer[: len(answer) // 2]
         out.write(answer.replace(b"\n", b"\r\n") if device.flag("old_shell") else answer)
     elif command == "exec-out":
         if not device.flag("exec_out"):
@@ -211,8 +241,13 @@ def main() -> int:
     elif command == "pull":
         source, target = args[1], Path(args[2])
         readable = device.table("files").get(source)  # files any user may read, like /proc/config.gz
+        if device.text("lost_at") == source or (device.text("drop_at") == source and device.once("pull-drop")):
+            target.write_bytes(b"half")
+            (device.home / ".gone").write_text("always" if device.text("lost_at") else "once")
+            sys.stderr.write("adb: error: device offline\n")
+            return 1
         if isinstance(readable, str):
-            data = (device.home / readable).read_bytes()
+            data = b"" if device.refuses(source) else (device.home / readable).read_bytes()
         else:
             data = device.stored(source).read_bytes() if device.stored(source).exists() else device.node(source, 0, None) if device.rooted() else b""
         if not data:

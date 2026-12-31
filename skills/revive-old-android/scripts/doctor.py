@@ -2,7 +2,7 @@
 """Say what this computer has and what state the attached Android device is in.
 
 Usage:
-  python3 scripts/doctor.py [--json] [--wait SECONDS] [--adb PATH] [--base FOLDER]
+  python3 scripts/doctor.py [--json] [--wait SECONDS] [--show-serial] [--adb PATH] [--base FOLDER]
 
 Reads only: the system, whether adb and fastboot are here, which installers exist, what is on the
 USB ports, and what adb and fastboot list. Asking adb for its list starts adb's background
@@ -13,7 +13,10 @@ Prints a short report, or with --json one object with the keys computer, adb, fa
 installers, revival_folder, usb, adb_devices, fastboot_devices, device, notes, state, serial, next.
 
 state is one of: no-adb, ready, several, unauthorized, offline, no-permissions, recovery,
-sideload, bootloader, service-mode, driver-missing, not-listed, debugging-off, nothing.
+sideload, bootloader, service-mode, driver-missing, not-listed, not-opened, debugging-off, nothing.
+
+Serial numbers are shown by their last three characters, which every script here accepts as --serial.
+--show-serial prints them whole, for a plain adb command while several devices are attached.
 
 --wait SECONDS looks again every two seconds until the state is "ready" or the time is over.
 
@@ -79,9 +82,9 @@ WINDOWS_USB = (
 )
 ADVICE = {
     "no-adb": "adb is not on this computer. Say what it is, ask, then install it{how}. Without a package manager: Google's zip, by the commands in references/start/computer-setup.md.",
-    "ready": "The device answers; the person can put it down. Make its folder: python3 scripts/device_folder.py create --brand \"{brand}\" --model \"{model}\". Then read it: python3 scripts/read_device.py --serial {serial} --out DEVICE_FOLDER/1-original/report",
-    "several": "More than one device is attached. Unplug the others, or name the serial in every command (adb -s SERIAL).",
-    "unauthorized": "The device asks on its screen whether to allow this computer. The person unlocks the screen, ticks 'Always allow from this computer' and taps Allow. See references/start/usb-debugging.md.",
+    "ready": "The device answers; the person can put it down. Make its folder: python3 scripts/device_folder.py create --brand \"{brand}\" --model \"{model}\". Then read it: python3 scripts/read_device.py --out DEVICE_FOLDER/1-original/report",
+    "several": "More than one device is attached. Unplug the others, or name the one you mean: every script here takes the last characters of its serial number as --serial.",
+    "unauthorized": "The device asks on its screen whether to allow this computer. The person unlocks the screen, ticks 'Always allow from this computer' and taps Allow. No question there? Unplug the cable and plug it back in. See references/start/usb-debugging.md.",
     "offline": "The device is connected but doesn't answer yet. Wait a few seconds and look again; then 'adb kill-server' and 'adb devices'; then replug the cable.",
     "no-permissions": "This user may not open the USB device. See 'Linux: permissions' in references/start/computer-setup.md. Don't run adb as root.",
     "recovery": "The device is in its recovery system and answers adb. Reading works here; 'adb reboot' returns to Android.",
@@ -89,9 +92,10 @@ ADVICE = {
     "bootloader": "The device is in its bootloader (fastboot). 'fastboot reboot' returns to Android. If it comes back here, see references/start/when-it-doesnt-start.md. See references/protect/bootloader.md before any other fastboot command.",
     "service-mode": "A device in {what} is attached. That is a factory mode below Android, often shown by a device that can't start. Read references/start/when-it-doesnt-start.md first, and references/research/which-chip.md before any tool touches it.",
     "driver-missing": "Windows sees the device but has no working driver for it ({what}). See 'Windows: drivers' in references/start/computer-setup.md.",
-    "not-listed": "{what} offers USB debugging, but adb doesn't list it. Run 'adb kill-server', then 'adb devices'. If it stays away: replug the cable, or try another port.",
+    "not-listed": "{what} offers USB debugging, but adb doesn't list it. Look again after ten seconds. Then 'adb kill-server' and 'adb devices', then replug the cable. The device may ask for permission again after that. See 'When it goes silent' in references/start/computer-setup.md.",
+    "not-opened": "{what} is plugged in, but this computer hasn't connected to it yet, so nothing can be said about USB debugging. A Mac laptop asks first: the person clicks Allow at 'Allow accessory to connect?'. Then they unplug the cable, plug it back in, and watch both screens. See 'The computer may ask first' in references/start/computer-setup.md.",
     "debugging-off": "{what} is on USB but doesn't offer debugging. USB debugging is off, or the USB mode hides it. Work through references/start/usb-debugging.md with the person.",
-    "nothing": "Nothing that looks like a phone or tablet is on the USB ports. Cable (many only charge), port, and whether the device is on: see 'When the device isn't seen' in references/start/computer-setup.md.",
+    "nothing": "Nothing that looks like a phone or tablet is on the USB ports. Cable (many only charge), port, and whether the device is on: see 'When the device isn't seen' in references/start/computer-setup.md. After months in a drawer it may be empty: an hour on a wall charger first, see references/start/when-it-doesnt-start.md.",
 }
 
 
@@ -102,6 +106,7 @@ class Usb(NamedTuple):
     maker: str
     interfaces: tuple[str, ...]  # class/subclass/protocol, two hex digits each; empty when unknown
     problem: str  # Windows: what has no working driver
+    unopened: bool = False  # listed, but the computer hasn't opened any of its functions
 
 
 class Seen(NamedTuple):
@@ -153,7 +158,7 @@ def ioreg_devices(node: object) -> list[Usb]:
     own: list[Usb] = []
     if node.get("IOObjectClass") == "IOUSBHostDevice" and isinstance(node.get("idVendor"), int):
         interfaces = tuple(dict.fromkeys(ioreg_interfaces(children)))
-        own = [Usb(hex4(node["idVendor"]), hex4(node.get("idProduct")), as_text(node.get("USB Product Name")), as_text(node.get("USB Vendor Name")), interfaces, "")]
+        own = [Usb(hex4(node["idVendor"]), hex4(node.get("idProduct")), as_text(node.get("USB Product Name")), as_text(node.get("USB Vendor Name")), interfaces, "", not interfaces and not node.get("kUSBCurrentConfiguration"))]
     return own + ioreg_devices(children)
 
 
@@ -206,7 +211,7 @@ def scan_linux(root: Path) -> tuple[str, str, list[Usb]]:
         beside = sorted(root.glob(folder.name + ":*"))
         triples = ["/".join(read_first(one / key).lower() for key in ("bInterfaceClass", "bInterfaceSubClass", "bInterfaceProtocol")) for one in beside]
         interfaces = tuple(dict.fromkeys(triple for triple in triples if len(triple) == 8))
-        found.append(Usb(vendor, read_first(folder / "idProduct").lower(), read_first(folder / "product"), read_first(folder / "manufacturer"), interfaces, ""))
+        found.append(Usb(vendor, read_first(folder / "idProduct").lower(), read_first(folder / "product"), read_first(folder / "manufacturer"), interfaces, "", not interfaces and read_first(folder / "bConfigurationValue") in ("", "0")))
     return "sysfs", "", found
 
 
@@ -256,6 +261,8 @@ def classify(usb: Usb) -> Seen:
         return Seen(usb, "service-mode", "looks like Rockchip's loader or mask ROM mode")
     if not maker:
         return Seen(usb, "other", "")
+    if usb.unopened:
+        return Seen(usb, "not-opened", f"carries a phone maker's number ({maker}); this computer hasn't connected to it yet")
     if usb.interfaces and all(triple.startswith(NOT_A_PHONE) for triple in usb.interfaces):
         return Seen(usb, "other", "")
     if any(triple.startswith(("06", "ff")) for triple in usb.interfaces):
@@ -274,7 +281,7 @@ def scan_usb(sysfs: Path) -> Scan:
 
 
 def label(seen: Seen) -> str:
-    words = " ".join(part for part in (seen.usb.maker, seen.usb.name) if part)
+    words = shared.full_name(seen.usb.maker, seen.usb.name)
     return f"{words} ({seen.usb.vendor}:{seen.usb.product})" if words else f"The device {seen.usb.vendor}:{seen.usb.product}"
 
 
@@ -299,14 +306,14 @@ def decide(adb: str, listed: list[shared.Device], in_fastboot: list[shared.Devic
     if real:
         named = {"device": "ready", "no permissions": "no-permissions", "rescue": "sideload"}.get(real[0].state, real[0].state)
         state = named if named in ("ready", "unauthorized", "no-permissions", "recovery", "sideload", "bootloader") else "offline"
-        return Verdict(state, real[0].serial, ADVICE[state].format(serial=real[0].serial, brand=brand, model=model))
+        return Verdict(state, real[0].serial, ADVICE[state].format(brand=brand, model=model))
     by_kind = {seen.kind: seen for seen in reversed(scan.devices)}
     broken = [seen for seen in scan.devices if seen.usb.problem and seen.kind != "other"]
     if "service-mode" in by_kind:
         return Verdict("service-mode", "", ADVICE["service-mode"].format(what=by_kind["service-mode"].note.replace("looks like ", "")))
     if broken:
         return Verdict("driver-missing", "", ADVICE["driver-missing"].format(what=broken[0].usb.problem))
-    for kind, state in (("adb", "not-listed"), ("fastboot", "not-listed"), ("phone", "debugging-off"), ("maybe-phone", "debugging-off")):
+    for kind, state in (("adb", "not-listed"), ("fastboot", "not-listed"), ("phone", "debugging-off"), ("not-opened", "not-opened"), ("maybe-phone", "debugging-off")):
         if kind in by_kind:
             return Verdict(state, "", ADVICE[state].format(what=label(by_kind[kind])))
     unseen = f" The USB ports couldn't be read ({scan.problem})." if scan.problem else ""
@@ -324,7 +331,11 @@ def system_version() -> str:
     return platform.release()
 
 
-def check(adb_given: str | None, base_given: str | None, sysfs: Path) -> dict[str, shared.Json]:
+def as_shown(serial: str, whole: bool) -> str:
+    return serial if whole else shared.short(serial)
+
+
+def check(adb_given: str | None, base_given: str | None, sysfs: Path, whole: bool = False) -> dict[str, shared.Json]:
     base = shared.revival_base(base_given)
     adb = shared.find_tool("adb", adb_given, base.path)
     fastboot = shared.find_tool("fastboot", adb_given, base.path)
@@ -365,12 +376,12 @@ def check(adb_given: str | None, base_given: str | None, sysfs: Path) -> dict[st
             ],
             "others": sum(1 for seen in scan.devices if seen.kind == "other"),
         },
-        "adb_devices": [{"serial": device.serial, "state": device.state, "model": device.details.get("model", ""), "device": device.details.get("device", "")} for device in listed],
-        "fastboot_devices": [{"serial": device.serial, "state": device.state} for device in in_fastboot],
+        "adb_devices": [{"serial": as_shown(device.serial, whole), "state": device.state, "model": device.details.get("model", ""), "device": device.details.get("device", "")} for device in listed],
+        "fastboot_devices": [{"serial": as_shown(device.serial, whole), "state": device.state} for device in in_fastboot],
         "device": {"brand": brand, "model": model},
         "notes": notes,
         "state": verdict.state,
-        "serial": verdict.serial,
+        "serial": as_shown(verdict.serial, whole),
         "next": verdict.next,
     }
 
@@ -399,7 +410,7 @@ def report(result: dict[str, shared.Json]) -> str:
         ("USB", lines_of(usb.get("devices"), f"no phone or tablet seen ({usb.get('others')} other devices)", ("number", "maker", "name", "note"))),
         ("adb lists", lines_of(result["adb_devices"], "nothing", ("serial", "state", "model"))),
         ("fastboot", lines_of(result["fastboot_devices"], "nothing", ("serial", "state"))),
-        ("Device", [" ".join(str(word) for word in result["device"].values() if word)] if isinstance(result["device"], dict) and any(result["device"].values()) else []),
+        ("Device", [shared.full_name(*(str(word) for word in result["device"].values()))] if isinstance(result["device"], dict) and any(result["device"].values()) else []),
         ("Notes", [str(note) for note in result["notes"]] if isinstance(result["notes"], list) else []),
         ("State", [str(result["state"])]),
         ("Next", [str(result["next"])]),
@@ -411,15 +422,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Say what this computer has and what state the attached Android device is in. Changes nothing.")
     parser.add_argument("--json", action="store_true", help="print one JSON object instead of the report")
     parser.add_argument("--wait", type=float, default=0, metavar="SECONDS", help="look again every two seconds until the device is ready or the time is over")
+    parser.add_argument("--show-serial", action="store_true", help="print serial numbers whole; keep them out of chats and files")
     parser.add_argument("--adb", metavar="PATH", help="the adb program to use, when it isn't in PATH")
     parser.add_argument("--base", metavar="FOLDER", help="the revival folder, when it isn't the default")
     parser.add_argument("--sysfs", default=os.environ.get("ANDROID_REVIVAL_SYSFS", str(SYSFS)), help=argparse.SUPPRESS)
     args = parser.parse_args()
     until = time.monotonic() + args.wait
-    result = check(args.adb, args.base, Path(args.sysfs))
+    result = check(args.adb, args.base, Path(args.sysfs), args.show_serial)
     while result["state"] != "ready" and time.monotonic() < until:
         time.sleep(2)
-        result = check(args.adb, args.base, Path(args.sysfs))
+        result = check(args.adb, args.base, Path(args.sysfs), args.show_serial)
     print(json.dumps(result, indent=2) if args.json else report(result))
     return 0
 

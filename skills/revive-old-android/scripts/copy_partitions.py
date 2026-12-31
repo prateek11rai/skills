@@ -178,11 +178,14 @@ def disks(sizes: dict[str, int]) -> list[str]:
 
 
 def named_areas(access: Access, sizes: dict[str, int]) -> list[Area]:
-    """From the by-name links, or on old MediaTek from /proc/dumchar_info, which gives addresses on mmcblk0."""
+    """From the by-name links, or on old MediaTek from /proc/dumchar_info, which gives addresses on mmcblk0, or from /proc/emmc."""
     links = dict(re.findall(r"(\S+) -> (/dev/block/\S+)\s*$", ask(access, BY_NAME), flags=re.MULTILINE))
     if links:
         return [area(name, node, 0, sizes.get(node.rsplit("/", 1)[1], 0), True, "" if node.rsplit("/", 1)[1] in sizes else "its size is unknown") for name, node in sorted(links.items())]
     rows = re.findall(r"^(\S+)\s+0x([0-9a-fA-F]+)\s+0x([0-9a-fA-F]+)\s+\d+\s+(\S+)\s*$", ask(access, "cat /proc/dumchar_info"), flags=re.MULTILINE)
+    if not rows:
+        named = shared.emmc_names(ask(access, "cat /proc/emmc"))
+        return [area(name, node, 0, sizes[node.rsplit("/", 1)[1]], True) for name, node in named.items() if node.rsplit("/", 1)[1] in sizes]
     found: list[Area] = []
     for name, size_hex, start_hex, node in rows:
         size, start, device = int(size_hex, 16), int(start_hex, 16), node.rsplit("/", 1)[-1]

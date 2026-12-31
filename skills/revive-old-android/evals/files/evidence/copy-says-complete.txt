@@ -1,0 +1,16 @@
+Phone: Orvane L3, Android 6.0, not rooted, normal build. Copying the readable system files over the cable.
+
+14:02:11  asked the phone: find /system -type f | wc -l            -> 2310
+14:02:15  asked the phone for the list of names, saved as list.txt
+14:02:21  copy started
+14:07:48  piece 7 done
+14:08:02  adb: error: device offline
+14:08:31  device is back, copy goes on with the rest of list.txt
+14:08:40  copy finished
+14:08:52  check: every name in list.txt exists on the computer. missing: 0
+
+wc -l list.txt        1127 list.txt
+last line of list.txt /system/lib/libmedia_co
+files on the computer 1126
+size on the computer  1.1 GB
+df on the phone       /system  2.4G  2.3G used

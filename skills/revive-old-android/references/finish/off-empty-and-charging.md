@@ -94,4 +94,4 @@ For `plug=none`, change one thing at a time: the socket's switch, the cable, the
 
 **"Too much voltage" is rarely it.** A USB charger gives 5 V until a device asks for more, and old devices can't ask. The ampere number on it is the most it can give; the device takes only what it wants. A damaged charger, or one that isn't USB, is another matter: don't use it.
 
-Swelling, heat or a smell: unplug it, and stop.
+If swelling, heat or a smell is reported or measured: unplug it, and stop. The warning itself is given once, at the start; don't repeat it here.

@@ -37,7 +37,8 @@ def of_the_device(folder: Path) -> list[Secret]:
         for part in value.split(","):
             if len(part.strip()) >= 5 and not EMPTY.match(part.strip()) and (NUMBER_KEYS.search(key) or NAME_KEYS.search(key)):
                 found.append(Secret(f"the device's {key}", part.strip()))
-    return found
+    # A Mac's USB list writes the serial number a second time, as hex.
+    return found + [Secret(f"{one.kind}, written as hex", one.value.encode().hex()) for one in found]
 
 
 def of_the_computer() -> list[Secret]:

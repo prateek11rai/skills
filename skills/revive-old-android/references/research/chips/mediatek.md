@@ -31,6 +31,7 @@ MediaTek publishes no source tree of its own. What comes closest, best first:
 | MT6572 | MT8312C in some tablets: check the board, not the name |
 | MT6592 | MT8392 |
 | MT6735 | MT6735M, MT6735P, MT6737, MT8735 |
+| MT6752 | MT6732 is the closest by its parts (Cortex-A53, Mali-T760). MT6735 and MT6753 look alike by name and have another graphics chip (Mali-T720), so their graphics drivers don't fit. One developer published Android 9 to 16 for a Lenovo P70-A with this chip in 2026: a source to study, not a build for another phone |
 | MT6580 | No sister chips. But hundreds of phones have it, many on one board design: another MT6580 phone with a public kernel is the base to look for |
 
 A port for one is the natural base for the others. Confirm with the kernel's own chip name (`/proc/cpuinfo`, `ro.board.platform`) before relying on a row.
