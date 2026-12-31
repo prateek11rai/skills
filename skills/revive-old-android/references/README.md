@@ -10,6 +10,7 @@ Every page, and when to open it. Open one when its line fits what is in front of
 |---|---|
 | `references/start/talking-to-the-person.md` | At the very beginning, and before every warning or bad news |
 | `references/start/computer-setup.md` | adb is missing, or USB makes trouble on the computer's side |
+| `references/start/tools.md` | The person asks what will be installed, or something besides adb is needed |
 | `references/start/usb-debugging.md` | The device has to be made to answer |
 | `references/start/reading-the-device.md` | The device answers |
 | `references/start/when-it-doesnt-start.md` | The person's device shows black, a menu, or an endless logo, before any work of yours |

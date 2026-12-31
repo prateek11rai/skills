@@ -67,7 +67,18 @@ Get past a screen lock, a Google account lock or a carrier lock, or work on a de
 
 ## What you need
 
-A computer with macOS, Linux or Windows, a USB cable that carries data, and for the first few minutes the device in your hands. Everything else is installed when it is needed, after asking. Only a port asks more of the computer: about 20 GB of free disk space, many hours, and Docker or something like it.
+A computer with macOS, Linux or Windows, a USB cable that carries data, and for the first few minutes the device in your hands. The agent installs the rest when it is needed, and asks before each one:
+
+| Tool | Needed? | For |
+|---|---|---|
+| adb, with fastboot | Required | Talking to the device |
+| Python 3.9 or newer | Recommended | The helper scripts; the same steps can be done by hand |
+| The chip's own tool, such as mtkclient or Heimdall | Only for some devices | Reaching a device when the normal ways don't work |
+| Git, LLVM, and Docker on Linux, Colima on a Mac or WSL 2 on Windows | Only for a port | Building the kernel, and reading the original one |
+| [gh](https://cli.github.com) | Optional | Sharing your port, and sending reports |
+| [REA](https://github.com/morluto/rea), another skill | Optional | A deeper look into closed files |
+
+The scripts need no Python packages. A port also takes about 20 GB of free disk space and many hours.
 
 ## How far it is tested
 

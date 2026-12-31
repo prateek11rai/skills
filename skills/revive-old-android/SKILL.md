@@ -14,13 +14,14 @@ description: >-
   screen lock, a Google account lock or a carrier lock.
 license: MIT
 compatibility: >-
-  Needs a computer (macOS, Linux or Windows) with a USB port, a shell and internet access. adb is
-  installed during the flow, with consent. Python 3.9 or newer runs the helper scripts; the steps
-  also work by hand. Ports also need Git and Docker on Linux, Colima or WSL 2. Optional: gh, and
-  the reverse-engineer-anything skill.
+  Needs a computer (macOS, Linux or Windows) with a USB port, a shell and internet access. Required:
+  adb and fastboot, installed during the flow, with consent. Recommended: Python 3.9 or newer for
+  the helper scripts; the steps also work by hand. Only for ports: Git, LLVM, and Docker on Linux,
+  Colima or WSL 2. Some chips need their own tool. Optional: gh, and the
+  reverse-engineer-anything skill.
 metadata:
   author: prateek11rai
-  version: "0.0.2"
+  version: "0.0.3"
 ---
 
 # Revive an old Android device
@@ -78,7 +79,7 @@ Ask the two questions from `references/start/talking-to-the-person.md`: is it yo
 
 ### 2. Computer
 
-Find out which computer this is, and whether `adb version` answers. If adb is missing, tell the person what it is and ask: shall you install it, or will they? Use what the computer has: winget on Windows, Homebrew on a Mac, the package manager on Linux, and otherwise Google's own zip with `curl`. `references/start/computer-setup.md` has each command. Don't install Python just to get adb.
+Find out which computer this is, and whether `adb version` answers. If adb is missing, tell the person what it is and ask: shall you install it, or will they? Use what the computer has: winget on Windows, Homebrew on a Mac, the package manager on Linux, and otherwise Google's own zip with `curl`. `references/start/computer-setup.md` has each command. Every other tool, and whether it is required, is in `references/start/tools.md`. Don't install Python just to get adb.
 
 ```sh
 python3 scripts/doctor.py

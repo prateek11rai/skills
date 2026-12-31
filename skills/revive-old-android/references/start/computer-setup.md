@@ -41,7 +41,7 @@ Say it before installing anything:
 
 > To talk to your device over the cable I need one small program from Google, called adb. It is the standard tool for this and it's free. It isn't on this computer yet. I would install it with [Homebrew / winget / your system's package manager], which takes a minute. Is that OK?
 
-Install nothing without a yes. Don't install a package manager just for this; use the folder method below instead.
+If they ask what else will come, `references/start/tools.md` has the whole list. Install nothing without a yes. Don't install a package manager just for this; use the folder method below instead.
 
 ## Installing it
 

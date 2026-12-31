@@ -10,18 +10,7 @@ Only a port (route 3), or rebuilding someone's port, needs this. Everything befo
 
 ## What needs what
 
-Ask before each install, and only when its stage comes. `doctor.py` shows which of these are here already.
-
-| Tool | Needed for | When |
-|---|---|---|
-| **adb**, fastboot | Everything | Stage 2 |
-| **Python** 3.9 or newer | The helper scripts. Without it the same steps can be done by hand | Stage 2 |
-| **curl** | Research, downloads. Part of macOS, Windows 10 and newer, and nearly every Linux | Always there |
-| **Git** | Keeping a port's history; forks | Stage 10, ports |
-| **A Linux environment with Docker** | Building a kernel, making system images | Stage 10, ports |
-| **LLVM** (`llvm-objdump`) | Reading the original kernel's drivers | Stage 10, ports |
-| **gh**, GitHub's program | Publishing, forks, reports | Stage 13, if the person wants it |
-| **REA**, the `reverse-engineer-anything` skill | Optional: a deeper look into closed files | Stage 10, if `llvm-objdump` isn't enough |
+A port needs Git, a Linux environment with Docker, and LLVM. The list of all tools, with the stage each belongs to, is in `references/start/tools.md`. Ask before each install, and only when its stage comes.
 
 Room: about 20 GB for a kernel and an assembled system; 200 GB or more, and 16 GB of memory, only if Android itself is compiled, which `references/port/porting.md` avoids.
 
